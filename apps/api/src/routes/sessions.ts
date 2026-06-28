@@ -1,6 +1,7 @@
 import { CreateSessionInput, PatchSessionInput } from '@oche/shared';
 import { Hono } from 'hono';
 import type { Env } from '../env.js';
+import { enrichSession, enrichSummary } from '../lib/enrich-media.js';
 import { readJsonBody, validationError } from '../lib/errors.js';
 import { getDb } from '../lib/db.js';
 import { parseListQuery } from '../lib/pagination.js';
@@ -28,8 +29,10 @@ sessions.get('/', async (c) => {
   const { limit, cursor } = parseListQuery(c.req.url);
   const db = getDb(c.env);
   const result = await listSessions(db, c.get('ownerId'), { limit, cursor });
+  const origin = new URL(c.req.url).origin;
+  const data = await Promise.all(result.data.map((s) => enrichSummary(origin, c.env, s)));
   c.header('Cache-Control', 'private, max-age=15');
-  return c.json(result);
+  return c.json({ data, nextCursor: result.nextCursor });
 });
 
 /** Must be registered before `/:id` so `live` is not captured as an id. */
@@ -41,7 +44,9 @@ sessions.get('/:id/live', (c) => {
 sessions.get('/:id', async (c) => {
   const db = getDb(c.env);
   const session = await getSession(db, c.get('ownerId'), c.req.param('id'));
-  return session ? c.json(session) : c.json({ error: 'Session not found' }, 404);
+  if (!session) return c.json({ error: 'Session not found' }, 404);
+  const origin = new URL(c.req.url).origin;
+  return c.json(await enrichSession(origin, c.env, session));
 });
 
 sessions.post('/', async (c) => {
@@ -50,7 +55,8 @@ sessions.post('/', async (c) => {
 
   const db = getDb(c.env);
   const created = await createSession(db, c.get('ownerId'), parsed.data);
-  return c.json(created, 201);
+  const origin = new URL(c.req.url).origin;
+  return c.json(await enrichSession(origin, c.env, created), 201);
 });
 
 sessions.patch('/:id', async (c) => {

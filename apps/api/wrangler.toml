@@ -17,6 +17,11 @@ class_name = "SessionRoom"
 tag = "v1"
 new_sqlite_classes = ["SessionRoom"]
 
+# Local R2 (wrangler dev simulates the bucket)
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "oche-media-dev"
+
 # ---------------- Staging ----------------
 [env.staging]
 name = "oche-api-staging"

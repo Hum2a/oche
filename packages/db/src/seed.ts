@@ -66,8 +66,12 @@ async function main() {
         ownerId: r.owner,
         title: r.title,
         status: r.status,
-        videoUrl: r.hasVideo ? 'https://oche-media.example/clips/demo.mp4' : null,
-        videoPoster: r.hasVideo ? 'https://oche-media.example/posters/demo.avif' : null,
+        videoUrl: r.hasVideo
+          ? 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4'
+          : null,
+        videoPoster: r.hasVideo
+          ? 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg'
+          : null,
       })
       .returning();
 

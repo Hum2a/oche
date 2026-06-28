@@ -8,7 +8,7 @@ export const openApiDocument = {
       'Game Session Dashboard API. All /sessions routes require header `x-oche-owner` (take-home stand-in for JWT auth).',
   },
   servers: [{ url: 'http://localhost:8787', description: 'Local wrangler dev' }],
-  tags: [{ name: 'sessions' }],
+  tags: [{ name: 'sessions' }, { name: 'media' }],
   components: {
     securitySchemes: {
       OcheOwner: { type: 'apiKey', in: 'header', name: 'x-oche-owner' },
@@ -87,8 +87,8 @@ export const openApiDocument = {
         properties: {
           title: { type: 'string', minLength: 1, maxLength: 160 },
           status: { type: 'string', enum: ['active', 'completed'], default: 'active' },
-          videoUrl: { type: 'string', format: 'uri' },
-          videoPoster: { type: 'string', format: 'uri' },
+          videoUrl: { type: 'string', description: 'HTTPS URL or R2 key (photos/… or videos/…)' },
+          videoPoster: { type: 'string', description: 'HTTPS URL or R2 key' },
           players: {
             type: 'array',
             minItems: 1,
@@ -99,11 +99,20 @@ export const openApiDocument = {
               properties: {
                 name: { type: 'string' },
                 score: { type: 'integer', default: 0 },
-                photoUrl: { type: 'string', format: 'uri' },
+                photoUrl: { type: 'string', description: 'HTTPS URL or R2 key' },
                 position: { type: 'integer', default: 0 },
               },
             },
           },
+        },
+      },
+      MediaUploadResponse: {
+        type: 'object',
+        required: ['key', 'kind', 'url'],
+        properties: {
+          key: { type: 'string' },
+          kind: { type: 'string', enum: ['photo', 'video'] },
+          url: { type: 'string', format: 'uri' },
         },
       },
       PatchSessionInput: {
@@ -233,6 +242,61 @@ export const openApiDocument = {
         summary: 'WebSocket upgrade for live score/status stream',
         parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string', format: 'uuid' } }],
         responses: { '101': { description: 'Switching Protocols' } },
+      },
+    },
+    '/media/upload': {
+      post: {
+        tags: ['media'],
+        summary: 'Upload photo or video to R2 (content-addressed key)',
+        requestBody: {
+          required: true,
+          content: {
+            'image/jpeg': { schema: { type: 'string', format: 'binary' } },
+            'image/png': { schema: { type: 'string', format: 'binary' } },
+            'image/webp': { schema: { type: 'string', format: 'binary' } },
+            'video/mp4': { schema: { type: 'string', format: 'binary' } },
+            'video/webm': { schema: { type: 'string', format: 'binary' } },
+          },
+        },
+        responses: {
+          '201': {
+            description: 'Uploaded',
+            content: { 'application/json': { schema: { $ref: '#/components/schemas/MediaUploadResponse' } } },
+          },
+          '401': {
+            description: 'Unauthorised',
+            content: { 'application/json': { schema: { $ref: '#/components/schemas/ApiError' } } },
+          },
+          '422': {
+            description: 'Validation error',
+            content: { 'application/json': { schema: { $ref: '#/components/schemas/ApiError' } } },
+          },
+        },
+      },
+    },
+    '/media/{key}': {
+      get: {
+        tags: ['media'],
+        security: [],
+        summary: 'Serve media from R2 (signed URL required)',
+        parameters: [
+          { name: 'key', in: 'path', required: true, schema: { type: 'string' } },
+          { name: 'exp', in: 'query', required: true, schema: { type: 'integer' } },
+          { name: 'sig', in: 'query', required: true, schema: { type: 'string' } },
+          { name: 'Range', in: 'header', schema: { type: 'string' } },
+        ],
+        responses: {
+          '200': { description: 'Full object' },
+          '206': { description: 'Partial content (byte-range)' },
+          '403': {
+            description: 'Invalid signature',
+            content: { 'application/json': { schema: { $ref: '#/components/schemas/ApiError' } } },
+          },
+          '404': {
+            description: 'Not found',
+            content: { 'application/json': { schema: { $ref: '#/components/schemas/ApiError' } } },
+          },
+        },
       },
     },
   },

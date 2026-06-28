@@ -7,6 +7,8 @@ export interface Env {
   DATABASE_URL?: string;
   SESSION_ROOM: DurableObjectNamespace;
   MEDIA: R2Bucket;
+  /** HMAC secret for signed media URLs (Wrangler secret in staging/prod). */
+  MEDIA_SIGNING_SECRET?: string;
   APP_ORIGIN: string;
   ENVIRONMENT: 'development' | 'staging' | 'production';
 }

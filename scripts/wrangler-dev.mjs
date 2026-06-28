@@ -18,6 +18,9 @@ if (!databaseUrl) {
 
 const apiDir = resolve(repoRoot, 'apps/api');
 const args = ['wrangler', 'dev', '--var', `DATABASE_URL:${databaseUrl}`];
+if (process.env.MEDIA_SIGNING_SECRET) {
+  args.push('--var', `MEDIA_SIGNING_SECRET:${process.env.MEDIA_SIGNING_SECRET}`);
+}
 
 const child = spawn('npx', args, {
   cwd: apiDir,
