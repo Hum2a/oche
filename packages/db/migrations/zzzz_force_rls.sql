@@ -17,5 +17,13 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO oche_app;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public
   GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO oche_app;
 
+-- Allow the migration/login role to SET ROLE oche_app at request time (Worker uses withPrincipal).
+DO $$
+DECLARE r name;
+BEGIN
+  SELECT current_user INTO r;
+  EXECUTE format('GRANT oche_app TO %I', r);
+END$$;
+
 -- The app role must never bypass RLS (attribute is set at CREATE; re-assert after drizzle role sync):
 ALTER ROLE oche_app NOBYPASSRLS;

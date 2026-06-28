@@ -2,7 +2,7 @@
  * Seed two distinct owners so RLS isolation is demonstrable (test:rls relies on this).
  * Connects directly (DATABASE_URL) and bypasses RLS as the table owner for seeding.
  */
-import '../load-env.js';
+import './load-env.js';
 import { createDb } from './client.js';
 import { players, scoreEvents, sessions } from './schema.js';
 

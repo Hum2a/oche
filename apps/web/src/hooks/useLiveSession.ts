@@ -1,14 +1,16 @@
-import { WsServerMessage } from '@oche/shared';
-import { useEffect, useRef } from 'react';
+import { WsServerMessage, type WsServerMessage as WsMessage } from '@oche/shared';
+import { useEffect, useRef, useState } from 'react';
 import { api } from '@/lib/api';
 
 /**
  * Subscribe to a session's live updates via WebSocket, with auto-reconnect.
- * Falls back to TanStack Query polling if the socket can't connect (handled by caller).
+ * Returns `connected` so callers can enable TanStack Query polling as a fallback
+ * when the socket is down (see docs/PERFORMANCE.md).
  */
-export function useLiveSession(sessionId: string, onMessage: (m: WsServerMessage) => void) {
+export function useLiveSession(sessionId: string, onMessage: (m: WsMessage) => void) {
   const onMsg = useRef(onMessage);
   onMsg.current = onMessage;
+  const [connected, setConnected] = useState(false);
 
   useEffect(() => {
     let ws: WebSocket | null = null;
@@ -17,21 +19,30 @@ export function useLiveSession(sessionId: string, onMessage: (m: WsServerMessage
 
     const connect = () => {
       ws = new WebSocket(api.wsUrl(sessionId));
-      ws.onopen = () => (retry = 0);
+      ws.onopen = () => {
+        retry = 0;
+        setConnected(true);
+      };
       ws.onmessage = (e) => {
-        const parsed = WsServerMessage.safeParse(JSON.parse(e.data));
+        const parsed = WsServerMessage.safeParse(JSON.parse(String(e.data)));
         if (parsed.success) onMsg.current(parsed.data);
       };
       ws.onclose = () => {
+        setConnected(false);
         if (closed) return;
         retry = Math.min(retry + 1, 5);
-        setTimeout(connect, retry * 1000); // backoff; caller polls in the meantime
+        setTimeout(connect, retry * 1000);
       };
+      ws.onerror = () => ws?.close();
     };
+
     connect();
     return () => {
       closed = true;
+      setConnected(false);
       ws?.close();
     };
   }, [sessionId]);
+
+  return { connected };
 }

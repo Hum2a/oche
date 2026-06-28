@@ -2,7 +2,7 @@
  * Drop and recreate schema for local/staging only.
  * Refuses to run if DATABASE_URL looks like production.
  */
-import '../load-env.js';
+import './load-env.js';
 import { createDb } from './client.js';
 import { sql } from 'drizzle-orm';
 

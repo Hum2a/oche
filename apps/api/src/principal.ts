@@ -13,6 +13,7 @@ const DEMO_OWNERS: Record<string, string> = {
 };
 
 export function resolvePrincipal(c: Context): string | null {
-  const key = c.req.header('x-oche-owner') ?? 'demo-key-a';
+  const key = c.req.header('x-oche-owner') ?? c.req.query('key');
+  if (!key) return null;
   return DEMO_OWNERS[key] ?? null;
 }

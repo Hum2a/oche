@@ -1,9 +1,12 @@
 import type { DurableObjectNamespace, Hyperdrive, R2Bucket } from '@cloudflare/workers-types';
 
 export interface Env {
-  HYPERDRIVE: Hyperdrive;
+  /** Hyperdrive in staging/production; optional locally. */
+  HYPERDRIVE?: Hyperdrive;
+  /** Direct Neon URL for local wrangler dev (.dev.vars). */
+  DATABASE_URL?: string;
   SESSION_ROOM: DurableObjectNamespace;
   MEDIA: R2Bucket;
   APP_ORIGIN: string;
-  ENVIRONMENT: 'staging' | 'production';
+  ENVIRONMENT: 'development' | 'staging' | 'production';
 }

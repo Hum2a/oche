@@ -16,7 +16,7 @@
   "scripts": {
     "dev": "concurrently -n web,api -c blue,magenta \"npm:dev:web\" \"npm:dev:api\"",
     "dev:web": "npm run dev -w apps/web",
-    "dev:api": "npm run dev -w apps/api",
+    "dev:api": "node scripts/wrangler-dev.mjs",
     "preview": "npm run preview -w apps/web",
     "build": "npm run build --workspaces --if-present",
     "build:web": "npm run build -w apps/web",

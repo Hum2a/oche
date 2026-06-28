@@ -28,6 +28,8 @@ export async function withPrincipal<T>(
   fn: (tx: Parameters<Parameters<Db['transaction']>[0]>[0]) => Promise<T>,
 ): Promise<T> {
   return db.transaction(async (tx) => {
+    // Assume the least-privileged app role so RLS policies (TO oche_app) apply.
+    await tx.execute(sql`set local role oche_app`);
     // set_config(name, value, is_local=true) === SET LOCAL, but parameterised (safe).
     await tx.execute(sql`select set_config('app.current_owner', ${ownerId}, true)`);
     return fn(tx);
