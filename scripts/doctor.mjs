@@ -22,7 +22,13 @@ try {
 rows.push([
   '.env',
   existsSync('.env') ? 'present' : 'missing',
-  existsSync('.env') ? 'ok' : 'cp .env.example .env',
+  existsSync('.env') ? 'ok' : 'npm run setup:env',
+]);
+
+rows.push([
+  'apps/api/.dev.vars',
+  existsSync('apps/api/.dev.vars') ? 'present' : 'missing',
+  existsSync('apps/api/.dev.vars') ? 'ok' : 'npm run setup:dev-vars',
 ]);
 
 console.log('\n  Oche doctor');

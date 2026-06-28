@@ -9,6 +9,8 @@ export interface Env {
   MEDIA: R2Bucket;
   /** HMAC secret for signed media URLs (Wrangler secret in staging/prod). */
   MEDIA_SIGNING_SECRET?: string;
+  /** JSON map of api-key → owner uuid (local dev; from .oche-keys.json). */
+  OCHE_API_KEYS?: string;
   APP_ORIGIN: string;
   ENVIRONMENT: 'development' | 'staging' | 'production';
 }

@@ -1,4 +1,5 @@
 import type { Context } from 'hono';
+import type { Env } from './env.js';
 
 /**
  * Resolve the request principal (owner id).
@@ -12,8 +13,24 @@ const DEMO_OWNERS: Record<string, string> = {
   'demo-key-b': '22222222-2222-2222-2222-222222222222',
 };
 
-export function resolvePrincipal(c: Context): string | null {
+function extraOwners(env: Env): Record<string, string> {
+  if (!env.OCHE_API_KEYS) return {};
+  try {
+    const parsed = JSON.parse(env.OCHE_API_KEYS) as unknown;
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+    return Object.fromEntries(
+      Object.entries(parsed).filter(
+        ([k, v]) => typeof k === 'string' && typeof v === 'string' && k.length > 0 && v.length > 0,
+      ),
+    );
+  } catch {
+    return {};
+  }
+}
+
+export function resolvePrincipal(c: Context<{ Bindings: Env }>): string | null {
   const key = c.req.header('x-oche-owner') ?? c.req.query('key');
   if (!key) return null;
-  return DEMO_OWNERS[key] ?? null;
+  const owners = { ...DEMO_OWNERS, ...extraOwners(c.env) };
+  return owners[key] ?? null;
 }
