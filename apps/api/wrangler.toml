@@ -34,7 +34,7 @@ id = "28996c3eb80d497bac9e39b295e776d4"   # -> Neon `staging` branch
 
 [[env.staging.r2_buckets]]
 binding = "MEDIA"
-bucket_name = "oche-media-staging"
+bucket_name = "oche-media-r2-staging"
 
 [[env.staging.durable_objects.bindings]]
 name = "SESSION_ROOM"
@@ -52,7 +52,7 @@ id = "d126821baab0488cae059c168ab5c8bc"      # -> Neon `main` branch
 
 [[env.production.r2_buckets]]
 binding = "MEDIA"
-bucket_name = "oche-media"
+bucket_name = "oche-media-r2-prod"
 
 [[env.production.durable_objects.bindings]]
 name = "SESSION_ROOM"
