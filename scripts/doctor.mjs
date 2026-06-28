@@ -31,6 +31,16 @@ rows.push([
   existsSync('apps/api/.dev.vars') ? 'ok' : 'npm run setup:dev-vars',
 ]);
 
+const wranglerToml = existsSync('apps/api/wrangler.toml')
+  ? readFileSync('apps/api/wrangler.toml', 'utf8')
+  : '';
+const hyperdrivePlaceholder = /<HYPERDRIVE_ID_/.test(wranglerToml);
+rows.push([
+  'hyperdrive ids',
+  hyperdrivePlaceholder ? 'placeholder' : 'set',
+  hyperdrivePlaceholder ? 'replace <HYPERDRIVE_ID_*> in apps/api/wrangler.toml' : 'ok',
+]);
+
 console.log('\n  Oche doctor');
 for (const [k, v, note] of rows) console.log('  ' + k.padEnd(14) + String(v).padEnd(12) + note);
 console.log('');
