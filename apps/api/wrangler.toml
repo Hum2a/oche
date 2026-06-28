@@ -30,7 +30,7 @@ routes = [{ pattern = "oche-api-staging.humza-butt.space", custom_domain = true 
 
 [[env.staging.hyperdrive]]
 binding = "HYPERDRIVE"
-id = "<HYPERDRIVE_ID_STAGING>"   # -> Neon `staging` branch
+id = "28996c3eb80d497bac9e39b295e776d4"   # -> Neon `staging` branch
 
 [[env.staging.r2_buckets]]
 binding = "MEDIA"
@@ -48,7 +48,7 @@ routes = [{ pattern = "oche-api.humza-butt.space", custom_domain = true }]
 
 [[env.production.hyperdrive]]
 binding = "HYPERDRIVE"
-id = "<HYPERDRIVE_ID_PROD>"      # -> Neon `main` branch
+id = "d126821baab0488cae059c168ab5c8bc"      # -> Neon `main` branch
 
 [[env.production.r2_buckets]]
 binding = "MEDIA"
