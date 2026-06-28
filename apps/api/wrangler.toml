@@ -3,6 +3,11 @@ main = "src/index.ts"
 compatibility_date = "2025-01-01"
 compatibility_flags = ["nodejs_compat"]
 
+# Local dev defaults — DATABASE_URL goes in apps/api/.dev.vars (see scripts/wrangler-dev.mjs)
+[vars]
+ENVIRONMENT = "development"
+APP_ORIGIN = "http://localhost:5173"
+
 # Durable Object: SQLite backend is required for the free plan.
 [[durable_objects.bindings]]
 name = "SESSION_ROOM"
@@ -12,6 +17,11 @@ class_name = "SessionRoom"
 tag = "v1"
 new_sqlite_classes = ["SessionRoom"]
 
+# Local R2 (wrangler dev simulates the bucket)
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "oche-media-dev"
+
 # ---------------- Staging ----------------
 [env.staging]
 name = "oche-api-staging"
@@ -20,11 +30,11 @@ routes = [{ pattern = "oche-api-staging.humza-butt.space", custom_domain = true 
 
 [[env.staging.hyperdrive]]
 binding = "HYPERDRIVE"
-id = "<HYPERDRIVE_ID_STAGING>"   # -> Neon `staging` branch
+id = "28996c3eb80d497bac9e39b295e776d4"   # -> Neon `staging` branch
 
 [[env.staging.r2_buckets]]
 binding = "MEDIA"
-bucket_name = "oche-media-staging"
+bucket_name = "oche-media-r2-staging"
 
 [[env.staging.durable_objects.bindings]]
 name = "SESSION_ROOM"
@@ -38,11 +48,11 @@ routes = [{ pattern = "oche-api.humza-butt.space", custom_domain = true }]
 
 [[env.production.hyperdrive]]
 binding = "HYPERDRIVE"
-id = "<HYPERDRIVE_ID_PROD>"      # -> Neon `main` branch
+id = "d126821baab0488cae059c168ab5c8bc"      # -> Neon `main` branch
 
 [[env.production.r2_buckets]]
 binding = "MEDIA"
-bucket_name = "oche-media"
+bucket_name = "oche-media-r2-prod"
 
 [[env.production.durable_objects.bindings]]
 name = "SESSION_ROOM"

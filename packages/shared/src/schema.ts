@@ -6,6 +6,12 @@ export type SessionStatus = z.infer<typeof SessionStatus>;
 
 export const TrendSchema = z.enum(['up', 'down', 'flat']);
 
+/** Stored R2 key or absolute URL accepted on write paths. */
+export const MediaRefInput = z.union([
+  z.string().url(),
+  z.string().regex(/^(photos|videos)\/[a-f0-9]{64}\.[a-z0-9]+$/),
+]);
+
 export const PlayerSchema = z.object({
   id: z.string().uuid(),
   name: z.string().min(1).max(80),
@@ -53,14 +59,14 @@ export const CreateSessionInput = z
   .object({
     title: z.string().min(1).max(160),
     status: SessionStatus.default('active'),
-    videoUrl: z.string().url().optional(),
-    videoPoster: z.string().url().optional(),
+    videoUrl: MediaRefInput.optional(),
+    videoPoster: MediaRefInput.optional(),
     players: z
       .array(
         z.object({
           name: z.string().min(1).max(80),
           score: z.number().int().default(0),
-          photoUrl: z.string().url().optional(),
+          photoUrl: MediaRefInput.optional(),
           position: z.number().int().nonnegative().default(0),
         }),
       )

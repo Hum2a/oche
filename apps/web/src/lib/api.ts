@@ -19,5 +19,5 @@ export const api = {
   getSession: (id: string) => req<Session>(`/sessions/${id}`),
   patchScores: (id: string, scores: Array<{ playerId: string; delta?: number; set?: number }>) =>
     req<{ ok: true }>(`/sessions/${id}`, { method: 'PATCH', body: JSON.stringify({ scores }) }),
-  wsUrl: (id: string) => `${BASE.replace(/^http/, 'ws')}/sessions/${id}/live`,
+  wsUrl: (id: string) => `${BASE.replace(/^http/, 'ws')}/sessions/${id}/live?key=demo-key-a`,
 };

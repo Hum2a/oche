@@ -2,32 +2,45 @@ import { useQuery } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
 import { api } from '@/lib/api';
 
-/** Session detail: scoreboard + the game video (poster + metadata-only preload). */
+/** Session detail: scoreboard + game video (poster, metadata preload, byte-range via CDN). */
 export function SessionDetail() {
   const { id = '' } = useParams();
-  const { data: session, isLoading } = useQuery({
+  const {
+    data: session,
+    isLoading,
+    error,
+  } = useQuery({
     queryKey: ['session', id],
     queryFn: () => api.getSession(id),
   });
+
   if (isLoading) return <p className="text-[var(--color-muted)]">Loading…</p>;
-  if (!session) return <p className="text-[var(--color-amber)]">Session not found.</p>;
+  if (error || !session) return <p className="text-[var(--color-amber)]">Session not found.</p>;
 
   return (
     <article className="grid gap-6">
-      <h1 className="text-2xl font-semibold">{session.title}</h1>
+      <header>
+        <h1 className="text-2xl font-semibold">{session.title}</h1>
+        <p className="text-sm text-[var(--color-muted)] capitalize">{session.status}</p>
+      </header>
+
       {session.videoUrl ? (
         <video
-          className="aspect-video w-full rounded-lg bg-black"
+          className="aspect-video w-full max-w-3xl rounded-lg bg-black"
           controls
           preload="metadata"
+          width={1280}
+          height={720}
           poster={session.videoPoster ?? undefined}
         >
           {session.hlsUrl ? <source src={session.hlsUrl} type="application/vnd.apple.mpegurl" /> : null}
           <source src={session.videoUrl} type="video/mp4" />
+          <track kind="captions" />
         </video>
       ) : (
         <p className="text-[var(--color-muted)]">No video recorded for this session.</p>
       )}
+
       <ul className="grid gap-2">
         {session.players.map((p) => (
           <li

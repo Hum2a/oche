@@ -33,6 +33,9 @@ worker-configuration.d.ts
 !.env.example
 .dev.vars
 .dev.vars.*
+!.dev.vars.example
+.oche-keys.json
+!.oche-keys.example.json
 *.pem
 *.key
 *.p12

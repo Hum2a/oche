@@ -2,7 +2,7 @@
  * Seed two distinct owners so RLS isolation is demonstrable (test:rls relies on this).
  * Connects directly (DATABASE_URL) and bypasses RLS as the table owner for seeding.
  */
-import '../load-env.js';
+import './load-env.js';
 import { createDb } from './client.js';
 import { players, scoreEvents, sessions } from './schema.js';
 
@@ -66,8 +66,12 @@ async function main() {
         ownerId: r.owner,
         title: r.title,
         status: r.status,
-        videoUrl: r.hasVideo ? 'https://oche-media.example/clips/demo.mp4' : null,
-        videoPoster: r.hasVideo ? 'https://oche-media.example/posters/demo.avif' : null,
+        videoUrl: r.hasVideo
+          ? 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4'
+          : null,
+        videoPoster: r.hasVideo
+          ? 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg'
+          : null,
       })
       .returning();
 

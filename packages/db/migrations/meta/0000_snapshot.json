@@ -70,12 +70,8 @@
           "name": "players_session_id_sessions_id_fk",
           "tableFrom": "players",
           "tableTo": "sessions",
-          "columnsFrom": [
-            "session_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["session_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -87,27 +83,21 @@
           "name": "players_select",
           "as": "PERMISSIVE",
           "for": "SELECT",
-          "to": [
-            "oche_app"
-          ],
+          "to": ["oche_app"],
           "using": "exists (select 1 from sessions s where s.id = \"players\".\"session_id\" and s.owner_id = current_setting('app.current_owner', true)::uuid)"
         },
         "players_insert": {
           "name": "players_insert",
           "as": "PERMISSIVE",
           "for": "INSERT",
-          "to": [
-            "oche_app"
-          ],
+          "to": ["oche_app"],
           "withCheck": "exists (select 1 from sessions s where s.id = \"players\".\"session_id\" and s.owner_id = current_setting('app.current_owner', true)::uuid)"
         },
         "players_update": {
           "name": "players_update",
           "as": "PERMISSIVE",
           "for": "UPDATE",
-          "to": [
-            "oche_app"
-          ],
+          "to": ["oche_app"],
           "using": "exists (select 1 from sessions s where s.id = \"players\".\"session_id\" and s.owner_id = current_setting('app.current_owner', true)::uuid)",
           "withCheck": "exists (select 1 from sessions s where s.id = \"players\".\"session_id\" and s.owner_id = current_setting('app.current_owner', true)::uuid)"
         },
@@ -115,9 +105,7 @@
           "name": "players_delete",
           "as": "PERMISSIVE",
           "for": "DELETE",
-          "to": [
-            "oche_app"
-          ],
+          "to": ["oche_app"],
           "using": "exists (select 1 from sessions s where s.id = \"players\".\"session_id\" and s.owner_id = current_setting('app.current_owner', true)::uuid)"
         }
       },
@@ -183,12 +171,8 @@
           "name": "score_events_player_id_players_id_fk",
           "tableFrom": "score_events",
           "tableTo": "players",
-          "columnsFrom": [
-            "player_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["player_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -200,18 +184,14 @@
           "name": "score_events_select",
           "as": "PERMISSIVE",
           "for": "SELECT",
-          "to": [
-            "oche_app"
-          ],
+          "to": ["oche_app"],
           "using": "exists (\n      select 1 from players p join sessions s on s.id = p.session_id\n      where p.id = \"score_events\".\"player_id\" and s.owner_id = current_setting('app.current_owner', true)::uuid)"
         },
         "score_events_insert": {
           "name": "score_events_insert",
           "as": "PERMISSIVE",
           "for": "INSERT",
-          "to": [
-            "oche_app"
-          ],
+          "to": ["oche_app"],
           "withCheck": "exists (\n      select 1 from players p join sessions s on s.id = p.session_id\n      where p.id = \"score_events\".\"player_id\" and s.owner_id = current_setting('app.current_owner', true)::uuid)"
         }
       },
@@ -306,27 +286,21 @@
           "name": "sessions_select",
           "as": "PERMISSIVE",
           "for": "SELECT",
-          "to": [
-            "oche_app"
-          ],
+          "to": ["oche_app"],
           "using": "\"sessions\".\"owner_id\" = current_setting('app.current_owner', true)::uuid"
         },
         "sessions_insert": {
           "name": "sessions_insert",
           "as": "PERMISSIVE",
           "for": "INSERT",
-          "to": [
-            "oche_app"
-          ],
+          "to": ["oche_app"],
           "withCheck": "\"sessions\".\"owner_id\" = current_setting('app.current_owner', true)::uuid"
         },
         "sessions_update": {
           "name": "sessions_update",
           "as": "PERMISSIVE",
           "for": "UPDATE",
-          "to": [
-            "oche_app"
-          ],
+          "to": ["oche_app"],
           "using": "\"sessions\".\"owner_id\" = current_setting('app.current_owner', true)::uuid",
           "withCheck": "\"sessions\".\"owner_id\" = current_setting('app.current_owner', true)::uuid"
         },
@@ -334,9 +308,7 @@
           "name": "sessions_delete",
           "as": "PERMISSIVE",
           "for": "DELETE",
-          "to": [
-            "oche_app"
-          ],
+          "to": ["oche_app"],
           "using": "\"sessions\".\"owner_id\" = current_setting('app.current_owner', true)::uuid"
         }
       },

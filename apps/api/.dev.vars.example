@@ -1,0 +1,4 @@
+﻿# Wrangler local dev secrets (gitignored).
+# Populated automatically: npm run setup:dev-vars:sync (reads root .env)
+DATABASE_URL=""
+MEDIA_SIGNING_SECRET="dev-media-signing-secret-change-in-prod"

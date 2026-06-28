@@ -22,7 +22,23 @@ try {
 rows.push([
   '.env',
   existsSync('.env') ? 'present' : 'missing',
-  existsSync('.env') ? 'ok' : 'cp .env.example .env',
+  existsSync('.env') ? 'ok' : 'npm run setup:env',
+]);
+
+rows.push([
+  'apps/api/.dev.vars',
+  existsSync('apps/api/.dev.vars') ? 'present' : 'missing',
+  existsSync('apps/api/.dev.vars') ? 'ok' : 'npm run setup:dev-vars',
+]);
+
+const wranglerToml = existsSync('apps/api/wrangler.toml')
+  ? readFileSync('apps/api/wrangler.toml', 'utf8')
+  : '';
+const hyperdrivePlaceholder = /<HYPERDRIVE_ID_/.test(wranglerToml);
+rows.push([
+  'hyperdrive ids',
+  hyperdrivePlaceholder ? 'placeholder' : 'set',
+  hyperdrivePlaceholder ? 'replace <HYPERDRIVE_ID_*> in apps/api/wrangler.toml' : 'ok',
 ]);
 
 console.log('\n  Oche doctor');

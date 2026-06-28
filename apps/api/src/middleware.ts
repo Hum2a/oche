@@ -6,7 +6,17 @@ export const securityHeaders: MiddlewareHandler = async (c, next) => {
   c.header('X-Frame-Options', 'DENY');
   c.header('Referrer-Policy', 'strict-origin-when-cross-origin');
   c.header('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  c.header('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'; base-uri 'none'");
 };
+
+/** Reject oversized JSON bodies before parsing. */
+export const bodySizeLimit =
+  (maxBytes = 32_768): MiddlewareHandler =>
+  async (c, next) => {
+    const len = Number(c.req.header('content-length') ?? 0);
+    if (len > maxBytes) return c.json({ error: 'Request body too large' }, 413);
+    await next();
+  };
 
 /** Tiny in-memory token bucket per colo. Production: use a Durable Object or KV. */
 const buckets = new Map<string, { tokens: number; ts: number }>();
