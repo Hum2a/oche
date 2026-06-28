@@ -1,0 +1,49 @@
+name = "oche-api"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Durable Object: SQLite backend is required for the free plan.
+[[durable_objects.bindings]]
+name = "SESSION_ROOM"
+class_name = "SessionRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SessionRoom"]
+
+# ---------------- Staging ----------------
+[env.staging]
+name = "oche-api-staging"
+vars = { ENVIRONMENT = "staging", APP_ORIGIN = "https://oche-staging.humza-butt.space" }
+routes = [{ pattern = "oche-api-staging.humza-butt.space", custom_domain = true }]
+
+[[env.staging.hyperdrive]]
+binding = "HYPERDRIVE"
+id = "<HYPERDRIVE_ID_STAGING>"   # -> Neon `staging` branch
+
+[[env.staging.r2_buckets]]
+binding = "MEDIA"
+bucket_name = "oche-media-staging"
+
+[[env.staging.durable_objects.bindings]]
+name = "SESSION_ROOM"
+class_name = "SessionRoom"
+
+# ---------------- Production ----------------
+[env.production]
+name = "oche-api"
+vars = { ENVIRONMENT = "production", APP_ORIGIN = "https://oche.humza-butt.space" }
+routes = [{ pattern = "oche-api.humza-butt.space", custom_domain = true }]
+
+[[env.production.hyperdrive]]
+binding = "HYPERDRIVE"
+id = "<HYPERDRIVE_ID_PROD>"      # -> Neon `main` branch
+
+[[env.production.r2_buckets]]
+binding = "MEDIA"
+bucket_name = "oche-media"
+
+[[env.production.durable_objects.bindings]]
+name = "SESSION_ROOM"
+class_name = "SessionRoom"

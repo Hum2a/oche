@@ -1,0 +1,8 @@
+---
+description: Security baseline
+globs: "**/*.{ts,tsx}"
+---
+- Input validation (Zod), RLS backstop, parameterised queries (Drizzle), signed short-lived R2 URLs.
+- Security headers + CSP; secrets via wrangler per env (never committed).
+- Player names + photos are personal data → GDPR: minimise, set retention, support erasure.
+- Treat staging data as disposable; never copy prod data into staging or tests.

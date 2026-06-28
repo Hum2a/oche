@@ -1,0 +1,11 @@
+{
+  "name": "@oche/config",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./eslint": "./eslint/base.js",
+    "./tsconfig/base.json": "./tsconfig/base.json",
+    "./tailwind/theme.css": "./tailwind/theme.css"
+  }
+}

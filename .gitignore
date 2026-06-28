@@ -1,0 +1,136 @@
+# =============================================================================
+# Oche — .gitignore
+# npm workspaces · Vite · Wrangler · Neon · Drizzle · Playwright · Vitest
+# =============================================================================
+
+# --- Dependencies ---
+node_modules/
+
+# --- Build & compile outputs (all workspaces) ---
+dist/
+dist-types/
+build/
+out/
+*.tsbuildinfo
+
+# TypeScript emit from composite projects (per-package)
+apps/*/dist/
+apps/*/dist-types/
+packages/*/dist/
+
+# Vite
+apps/web/dist/
+.vite/
+
+# Wrangler / Cloudflare Workers & Pages
+.wrangler/
+.mf/
+worker-configuration.d.ts
+
+# --- Secrets & environment (never commit) ---
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+.secrets/
+
+# Wrangler secrets pulled locally (if you add env:pull output)
+.wrangler-secrets/
+
+# --- Database (local only; migrations ARE committed) ---
+.pglite/
+*.sqlite
+*.sqlite3
+*.db
+.drizzle/
+
+# --- Test, coverage & QA artifacts ---
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+.vitest/
+**/__screenshots__/
+**/__snapshots__/**/*.received.*
+
+# --- Generated documentation ---
+docs/api/
+
+# --- Agent rule mirrors (source of truth: .cursor/rules — sync via npm run rules:sync) ---
+.claude/rules/
+.agents/rules/
+
+# --- Logs & debug ---
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.eslintcache
+.stylelintcache
+
+# --- Caches & temp ---
+.cache/
+.turbo/
+tmp/
+temp/
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# --- Media pipeline (local FFmpeg / upload scratch — artifacts go to R2, not git) ---
+uploads/
+scratch/
+.transcode/
+*.mp4
+*.webm
+*.mov
+*.mkv
+*.m3u8
+# HLS transport-stream segments (not TypeScript — scoped to scratch dirs only)
+.transcode/**/*.ts
+uploads/**/*.ts
+scratch/**/*.ts
+
+# --- OS & editor (local machine cruft) ---
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msm
+*.msp
+
+# IDE — ignore personal settings; commit shared .vscode/extensions.json if added later
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json.example
+
+# --- Optional tooling ---
+.vercel/
+.netlify/
+.terraform/
+*.tfstate
+*.tfstate.*
+.changeset/pre.json
+
+# --- Changesets (keep config; ignore local pre-release state if generated) ---
+# .changeset/ is committed; only ignore transient release artifacts if any appear

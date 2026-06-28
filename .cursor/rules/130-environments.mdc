@@ -1,0 +1,6 @@
+---
+description: Environment isolation
+globs: "**/*"
+---
+- Two environments only: staging + production. Each has its own Neon branch, Worker env, R2 bucket, secrets.
+- Never reference prod bindings from staging or vice versa. Migrations run per env via the matching DATABASE_URL.

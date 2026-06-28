@@ -1,0 +1,12 @@
+---
+description: Oche project overview, stack, environments and golden rules
+alwaysApply: true
+---
+# Oche — project rules (always)
+Game Session Dashboard for the 501 Cloud Developer take-home. React SPA + Hono API + Neon Postgres on Cloudflare, with staging + production.
+Golden rules:
+- Core before polish: the brief (sessions list, editable live scores, match history + video, the 4 REST endpoints, a DB) must work and be deployed to staging before adding breadth.
+- Every DB call goes through `withPrincipal()` so RLS enforces per-owner isolation.
+- Validate all input with Zod (strict). Never leak secrets or stack traces to clients.
+- staging and production are isolated (Neon branch, Worker env, R2 bucket per env). Never mix secrets.
+- Don't add anything you can't explain in the follow-up interview.

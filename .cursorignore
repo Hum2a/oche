@@ -1,0 +1,23 @@
+﻿# =============================================================================
+# Oche — .cursorignore  (HARD BLOCK)
+# Files the AI must never read, index, or @-mention.
+# For search/index noise only, use .cursorindexingignore instead.
+# =============================================================================
+
+# --- Secrets & credentials (never expose to the model) ---
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+.secrets/
+.wrangler-secrets/
+
+# --- Local database URLs / connection files if stored outside .env ---
+*.credentials.json
+**/neon-credentials*

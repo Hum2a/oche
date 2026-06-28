@@ -1,0 +1,8 @@
+---
+description: Styling — Tailwind v4 + shadcn only
+globs: "apps/web/**/*.{ts,tsx,css}"
+---
+- Tailwind utilities + shadcn/ui components only. No ad-hoc CSS files.
+- Theme tokens live once in `src/index.css` (`@theme`). Identity = "live scoreboard":
+  deep slate canvas, chalk text, single `--color-oche` accent, condensed tabular `.score` numerals.
+- Don't ship default-looking shadcn; keep the deliberate accent + spacing rhythm.

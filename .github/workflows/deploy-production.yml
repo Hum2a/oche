@@ -1,0 +1,20 @@
+name: deploy-production
+on:
+  push: { tags: ['v*'] }
+concurrency: { group: production, cancel-in-progress: false }
+env:
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+  DATABASE_URL_PROD: ${{ secrets.DATABASE_URL_PROD }}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production # add a required-reviewer protection rule in GitHub
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm run db:migrate:prod
+      - run: npm run deploy -w apps/api -- --env production
+      - run: npm run build -w apps/web && npm run deploy:prod -w apps/web

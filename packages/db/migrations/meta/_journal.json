@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1782653963195,
+      "tag": "0000_material_jamie_braddock",
+      "breakpoints": true
+    }
+  ]
+}

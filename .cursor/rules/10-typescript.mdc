@@ -1,0 +1,8 @@
+---
+description: TypeScript conventions
+globs: "**/*.{ts,tsx}"
+---
+- strict everywhere; no `any` (use `unknown` + narrowing). `noUncheckedIndexedAccess` is on.
+- Named exports (the React route components and the DO class are the exceptions).
+- `import type` for type-only imports (verbatimModuleSyntax).
+- JSDoc every exported function/type. Exhaustive switches use a `never` check.

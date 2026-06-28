@@ -1,0 +1,140 @@
+# =============================================================================
+# Oche — .cursorindexingignore  (INDEXING ONLY)
+# Excluded from codebase indexing & semantic search, but still @-mentionable.
+# Use for build output, lockfiles, binaries, and duplicate docs you may open on demand.
+# Secrets belong in .cursorignore (hard block), not here.
+# =============================================================================
+
+# --- Dependencies (Cursor also skips via defaults; explicit for clarity) ---
+node_modules/
+**/node_modules/
+
+# --- Lockfiles (large, low signal — @-mention if you need to debug a resolution) ---
+package-lock.json
+**/package-lock.json
+pnpm-lock.yaml
+yarn.lock
+bun.lock
+bun.lockb
+
+# --- Build, bundle & compile outputs ---
+dist/
+dist-types/
+build/
+out/
+*.tsbuildinfo
+apps/*/dist/
+apps/*/dist-types/
+packages/*/dist/
+.wrangler/
+.mf/
+.vite/
+
+# --- Source maps & minified bundles ---
+**/*.js.map
+**/*.css.map
+**/*.mjs.map
+**/*.cjs.map
+**/dist/**/*.js
+**/dist/**/*.css
+**/dist/**/*.html
+**/*.min.js
+**/*.min.css
+**/*.bundle.js
+
+# --- Generated TypeScript from tsc emit ---
+**/*.config.js
+**/*.config.d.ts
+**/drizzle.config.js
+**/drizzle.config.d.ts
+**/vite.config.js
+**/vite.config.d.ts
+
+# --- Test, coverage & QA artifacts ---
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+.vitest/
+**/__screenshots__/
+**/__snapshots__/
+
+# --- Generated docs (TypeDoc — @-mention a specific symbol doc if needed) ---
+docs/api/
+
+# --- Agent rule mirrors (.cursor/rules is the source of truth) ---
+.claude/
+.agents/
+.claude/rules/
+.agents/rules/
+
+# --- Git internals ---
+.git/
+
+# --- Logs, caches & temp ---
+logs/
+*.log
+.cache/
+.turbo/
+tmp/
+temp/
+.eslintcache
+*.tmp
+
+# --- Database local state ---
+.pglite/
+*.sqlite
+*.sqlite3
+*.db
+.drizzle/
+
+# --- Media & binary assets (R2 in prod; @-mention if debugging a specific asset) ---
+uploads/
+scratch/
+.transcode/
+**/*.mp4
+**/*.webm
+**/*.mov
+**/*.mkv
+**/*.avi
+**/*.m4v
+**/*.m3u8
+.transcode/**/*.ts
+uploads/**/*.ts
+scratch/**/*.ts
+**/*.wav
+**/*.mp3
+**/*.zip
+**/*.tar
+**/*.tar.gz
+**/*.gz
+**/*.br
+**/*.woff
+**/*.woff2
+**/*.ttf
+**/*.eot
+**/*.ico
+**/*.pdf
+**/*.avif
+**/*.webp
+**/*.png
+**/*.jpg
+**/*.jpeg
+**/*.gif
+**/*.svg
+
+# --- Duplicate / reference copies (canonical sources in packages/) ---
+/schema.ts
+/PROMPTS.md
+
+# --- CI / infra state ---
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# --- OS cruft ---
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,5 @@
+{
+  "entryPoints": ["packages/shared/src/index.ts", "packages/db/src/index.ts"],
+  "out": "docs/api",
+  "excludePrivate": true
+}

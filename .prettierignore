@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-types/
+.wrangler/
+coverage/
+docs/api/
+**/*.config.js
+**/*.config.d.ts

@@ -1,0 +1,6 @@
+---
+description: Documentation expectations
+globs: "**/*.md"
+---
+- Keep the README's five graded sections accurate to the code (perf, media, scale, security, prod).
+- Record decisions as ADRs in docs/adr. Document every public surface. Wrong docs are worse than none.

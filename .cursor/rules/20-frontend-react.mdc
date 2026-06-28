@@ -1,0 +1,8 @@
+---
+description: React / Vite / data-fetching conventions
+globs: "apps/web/**/*.{ts,tsx}"
+---
+- All server state via TanStack Query. Score edits are optimistic with rollback on error.
+- Route components are lazy-loaded (code splitting). No global store.
+- Live updates via the `useLiveSession` WebSocket hook; polling is the documented fallback.
+- API base URL comes from `import.meta.env.VITE_API_BASE` (per-env).

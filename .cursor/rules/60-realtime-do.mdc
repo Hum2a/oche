@@ -1,0 +1,7 @@
+---
+description: Durable Object realtime conventions
+globs: "apps/api/src/session-room.ts"
+---
+- `SessionRoom` is SQLite-backed (`new_sqlite_classes`) — required for the free plan.
+- Use hibernatable WebSockets (`ctx.acceptWebSocket`, `webSocketMessage`, `webSocketClose`).
+- Messages are typed from `@oche/shared`. Keep frames small. Simulate mode via `storage.setAlarm`.

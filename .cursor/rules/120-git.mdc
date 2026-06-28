@@ -1,0 +1,6 @@
+---
+description: Git + release flow
+globs: "**/*"
+---
+- Conventional commits. Branches: `develop` -> staging, `main` -> production (tag `v*` to release).
+- Small PRs; CI must pass (typecheck, lint, rules:check, tests, a11y, e2e) before merge.

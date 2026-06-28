@@ -1,0 +1,7 @@
+---
+description: Image/video handling
+globs: "**/*.{ts,tsx}"
+---
+- Photos: responsive AVIF/WebP via srcset/sizes, width/height set (no CLS), lazy + async decode.
+- Video: poster + preload="metadata"; byte-range from R2; optional HLS with MP4 fallback + Media Capabilities.
+- Immutable hashed media keys + long cache; signed URLs for private assets.

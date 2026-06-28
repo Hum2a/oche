@@ -1,0 +1,8 @@
+---
+description: Database + Row-Level Security (mandatory)
+globs: "packages/db/**/*.ts"
+---
+- EVERY table has RLS policies (Drizzle `pgPolicy`) for the `oche_app` role and is FORCE'd.
+- The app connects as `oche_app` (NOBYPASSRLS). Access keyed on `app.current_owner` GUC.
+- `score_events` is append-only (no UPDATE/DELETE policy).
+- Migrations are reviewed; run `db:rls:check` after generating. Document JWT upgrade in docs/RLS.md.
