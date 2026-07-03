@@ -12,8 +12,8 @@ Every **text input**, **select**, **textarea**, and **file picker** in the SPA m
 2. **`tooltip` is required** (TypeScript-enforced on form field components) — short, plain-English guidance for venue staff.
 3. **Triple exposure** (all three):
    - Native `title` on the control (hover fallback)
-   - `aria-describedby` → tooltip element id
-   - Visible **?** control (`FieldTooltipIcon`) beside the label; bubble also shows when the field has focus (`.field-root:focus-within`)
+   - `aria-describedby` → tooltip element id (screen readers)
+   - Visible **?** control (`FieldTooltipIcon`) beside the label — bubble shows on **? hover/focus only**, not when the field is focused
 4. **Copy lives in** `apps/web/src/content/field-tooltips.ts` — add new keys there; do not inline long tooltip strings in JSX.
 
 ## Components

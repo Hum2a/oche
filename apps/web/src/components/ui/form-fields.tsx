@@ -5,13 +5,12 @@ import { cn } from '@/lib/utils';
 const inputClass =
   'oche-interactive w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 focus:border-[var(--color-oche)]/50';
 
-/** Info control — hover/focus reveals tooltip bubble; links to `tipId` for aria-describedby. */
+/** Info control — hover or focus on ? reveals the tooltip bubble. */
 export function FieldTooltipIcon({ tipId, text }: { tipId: string; text: string }) {
   return (
     <span className="field-tooltip group/icon relative inline-flex">
       <button
         type="button"
-        tabIndex={0}
         className="oche-press flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[var(--color-line)] bg-[var(--color-canvas)] text-[10px] font-bold text-[var(--color-muted)] hover:border-[var(--color-oche)]/50 hover:text-[var(--color-chalk)]"
         aria-label={`Help: ${text}`}
         aria-describedby={tipId}
@@ -21,7 +20,7 @@ export function FieldTooltipIcon({ tipId, text }: { tipId: string; text: string 
       <span
         role="tooltip"
         id={tipId}
-        className="pointer-events-none absolute left-1/2 top-full z-20 mt-2 w-56 -translate-x-1/2 rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-xs leading-snug text-[var(--color-chalk)] opacity-0 shadow-lg transition-opacity duration-[var(--duration-fast)] group-hover/icon:opacity-100 group-focus-within/icon:opacity-100 [.field-root:focus-within_&]:opacity-100"
+        className="pointer-events-none absolute left-1/2 top-full z-20 mt-2 w-56 -translate-x-1/2 rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-xs leading-snug text-[var(--color-chalk)] opacity-0 shadow-lg transition-opacity duration-[var(--duration-fast)] group-hover/icon:opacity-100 group-focus-within/icon:opacity-100"
       >
         {text}
       </span>
