@@ -3,19 +3,41 @@
     "liveSessions": "Live sessions",
     "matchHistory": "Match history",
     "newSession": "New session",
-    "apiKeys": "API keys",
-    "apiDocs": "API docs",
+    "apiKeys": "Tablet keys",
+    "apiDocs": "Developer docs",
     "source": "Source"
   },
   "offline": {
-    "banner": "You’re offline — showing cached data. Score edits and uploads are disabled."
+    "banner": "You’re offline — showing your last saved matches. Score changes and uploads need a connection."
+  },
+  "createSession": {
+    "subtitle": "Set up tonight’s game, name your players, and optionally add a photo — then we’ll put it live on the board."
+  },
+  "overview": {
+    "loadError": "The scoreboard’s having a moment — check your connection and try again.",
+    "sessionLoadError": "Couldn’t load this game. Try again in a tick.",
+    "liveConnected": "Live on the oche",
+    "liveReconnecting": "Reconnecting… scores refresh every few seconds until we’re live again."
   },
   "sessionDetail": {
-    "notFound": "Session not found or couldn’t be loaded.",
+    "notFound": "We couldn’t find that match — it may have been removed or you don’t have access.",
     "backToHistory": "Back to history",
     "exportScorecard": "Export scorecard",
-    "noVideo": "No video recorded for this session.",
+    "noVideo": "No video for this one — just the scores and the memories.",
     "scoreHistory": "Score history"
+  },
+  "apiKeys": {
+    "title": "Tablet keys",
+    "subtitle": "Issue login keys for lane tablets. Each key is shown once — copy it somewhere safe. Revoke any key that’s lost or retired.",
+    "emptyHint": "Create a key for each lane tablet you want on the scoreboard.",
+    "loadError": "Couldn’t load your keys. Try again?"
+  },
+  "media": {
+    "sectionTitle": "Photos & video",
+    "noVideoYet": "No video yet — upload a clip or poster below.",
+    "videoHint": "MP4 or WebM · up to 100 MB",
+    "posterHint": "JPEG, PNG, WebP, or AVIF · up to 5 MB",
+    "savedNotice": "Saved to this match."
   },
   "scorecard": {
     "title": "Scorecard",

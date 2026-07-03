@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { QueryEmpty, QueryError } from '@/components/QueryFeedback';
 import { Button } from '@/components/ui/button';
@@ -9,6 +10,7 @@ import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 
 export function ApiKeys() {
+  const { t } = useTranslation();
   const { ownerId } = useAuth();
   const qc = useQueryClient();
   const [label, setLabel] = useState('');
@@ -37,11 +39,8 @@ export function ApiKeys() {
     <div className="oche-enter-up oche-surface rounded-xl border border-[var(--color-line)] p-6">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="score text-2xl">API keys</h1>
-          <p className="mt-1 max-w-xl text-sm text-[var(--color-muted)]">
-            Create hashed keys for venue devices. Keys are shown once — store them securely. Revoked keys stop
-            working immediately.
-          </p>
+          <h1 className="score text-2xl">{t('apiKeys.title')}</h1>
+          <p className="mt-1 max-w-xl text-sm text-[var(--color-muted)]">{t('apiKeys.subtitle')}</p>
         </div>
         <Button variant="outline" size="sm" asChild>
           <Link to="/">← Back to live</Link>
@@ -83,7 +82,7 @@ export function ApiKeys() {
           role="status"
         >
           <p className="font-medium text-[var(--color-chalk)]">
-            Copy this key now — it will not be shown again.
+            Copy this key now — it won’t be shown again.
           </p>
           <code className="mt-2 block break-all font-mono text-xs">{revealedKey}</code>
           <Button
@@ -101,11 +100,11 @@ export function ApiKeys() {
       {keysQuery.isLoading ? <p className="text-sm text-[var(--color-muted)]">Loading keys…</p> : null}
 
       {keysQuery.isError ? (
-        <QueryError message="Couldn’t load API keys." onRetry={() => void keysQuery.refetch()} />
+        <QueryError message={t('apiKeys.loadError')} onRetry={() => void keysQuery.refetch()} />
       ) : null}
 
       {keysQuery.isSuccess && keysQuery.data.data.length === 0 ? (
-        <QueryEmpty title="No API keys yet" hint="Create a key for each lane tablet or integration." />
+        <QueryEmpty title="No keys yet" hint={t('apiKeys.emptyHint')} />
       ) : null}
 
       {keysQuery.data?.data.length ? (

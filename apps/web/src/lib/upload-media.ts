@@ -45,7 +45,7 @@ export function uploadMedia(
 
     xhr.onerror = () => {
       opts?.signal?.removeEventListener('abort', onAbort);
-      reject(new Error('Network error during upload'));
+      reject(new Error('Upload failed — check your connection.'));
     };
 
     xhr.onabort = () => {

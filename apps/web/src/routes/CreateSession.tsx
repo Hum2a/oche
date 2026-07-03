@@ -1,6 +1,7 @@
 import type { CreateSessionInput } from '@oche/shared';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
 import { GameGuideCard } from '@/components/GameGuideCard';
 import { Button } from '@/components/ui/button';
@@ -24,8 +25,9 @@ function titleForGuide(gameId: GameId, rawTitle: string): string {
   return `${GAME_GUIDES[gameId].name} — ${trimmed}`;
 }
 
-/** Create a session + players (POST /sessions), with optional player photo uploads. */
+/** Create a session with players and optional photos. */
 export function CreateSession() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const qc = useQueryClient();
   const [gameId, setGameId] = useState<GameId>('501');
@@ -99,7 +101,7 @@ export function CreateSession() {
         players: withPhotos,
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Photo upload failed.');
+      setError(err instanceof Error ? err.message : 'Photo upload didn’t work — try a smaller image.');
     } finally {
       setUploading(false);
     }
@@ -110,10 +112,7 @@ export function CreateSession() {
   return (
     <section className="oche-enter-up mx-auto max-w-lg">
       <h1 className="text-2xl font-semibold">New session</h1>
-      <p className="mt-1 text-sm text-[var(--color-muted)]">
-        Creates a session via <code className="text-xs">POST /sessions</code>. Optional player photos upload
-        to R2 first.
-      </p>
+      <p className="mt-1 text-sm text-[var(--color-muted)]">{t('createSession.subtitle')}</p>
 
       <form onSubmit={(e) => void submit(e)} className="mt-6 grid gap-4">
         <SelectField

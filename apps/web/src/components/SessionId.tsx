@@ -18,7 +18,7 @@ export function SessionId({ id }: { id: string }) {
   return (
     <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[var(--color-muted)]">
       <span>
-        Session ID:{' '}
+        Match ref:{' '}
         <code className="rounded bg-[var(--color-surface)] px-1.5 py-0.5 font-mono text-[var(--color-chalk)]">
           {short}
         </code>
@@ -27,7 +27,7 @@ export function SessionId({ id }: { id: string }) {
         type="button"
         onClick={copy}
         className="oche-press oche-interactive rounded border border-[var(--color-line)] px-2 py-0.5 text-[10px] uppercase tracking-wide hover:border-[var(--color-oche)] active:border-[var(--color-oche)]"
-        aria-label={`Copy session ID ${id}`}
+        aria-label={`Copy match reference ${id}`}
       >
         {copied ? 'Copied' : 'Copy'}
       </button>

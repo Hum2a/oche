@@ -1,11 +1,13 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FIELD_TOOLTIPS } from '@/content/field-tooltips';
 import { MediaUpload } from '@/components/MediaUpload';
 import { api } from '@/lib/api';
 
-/** Upload game video / poster and attach to a session via PATCH. */
+/** Upload game video / poster and attach to a session. */
 export function SessionMediaSection({ sessionId, hasVideo }: { sessionId: string; hasVideo: boolean }) {
+  const { t } = useTranslation();
   const qc = useQueryClient();
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -15,23 +17,23 @@ export function SessionMediaSection({ sessionId, hasVideo }: { sessionId: string
     await qc.invalidateQueries({ queryKey: ['session', sessionId] });
     await qc.invalidateQueries({ queryKey: ['sessions'] });
     await qc.invalidateQueries({ queryKey: ['sessions', 'history'] });
-    setNotice('Media attached to this session.');
+    setNotice(t('media.savedNotice'));
   }
 
   return (
     <section className="grid gap-3" aria-labelledby="session-media-heading">
       <h2 id="session-media-heading" className="text-lg font-semibold">
-        Session media
+        {t('media.sectionTitle')}
       </h2>
       {!hasVideo ? (
-        <p className="text-sm text-[var(--color-muted)]">No video yet — upload a clip or poster below.</p>
+        <p className="text-sm text-[var(--color-muted)]">{t('media.noVideoYet')}</p>
       ) : null}
 
       <MediaUpload
         accept="video/mp4,video/webm"
         label="Game video"
         tooltip={FIELD_TOOLTIPS.gameVideo}
-        hint="MP4 or WebM · max 100 MB · stored in R2 with signed URLs"
+        hint={t('media.videoHint')}
         onUploaded={async (result) => attach({ videoUrl: result.key })}
       />
 
@@ -39,7 +41,7 @@ export function SessionMediaSection({ sessionId, hasVideo }: { sessionId: string
         accept="image/jpeg,image/png,image/webp,image/avif"
         label="Poster frame"
         tooltip={FIELD_TOOLTIPS.posterFrame}
-        hint="JPEG, PNG, WebP, or AVIF · max 5 MB"
+        hint={t('media.posterHint')}
         onUploaded={async (result) => attach({ videoPoster: result.key })}
       />
 

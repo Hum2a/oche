@@ -2,6 +2,7 @@ import type { Session } from '@oche/shared';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { AnimatedPanel } from '@/components/motion/AnimatedPanel';
 import { GameGuideCard } from '@/components/GameGuideCard';
 import { AnimatedScore } from '@/components/AnimatedScore';
@@ -19,6 +20,7 @@ import { cn } from '@/lib/utils';
 
 /** Primary screen: active sessions with picker, editable live scores, and end-session. */
 export function Overview() {
+  const { t } = useTranslation();
   const { data, isLoading, error, refetch, isRefetching } = useQuery({
     queryKey: ['sessions'],
     queryFn: () => api.listSessions(),
@@ -38,7 +40,7 @@ export function Overview() {
   if (error) {
     return (
       <QueryError
-        message="Couldn’t load sessions. Check the API is running."
+        message={t('overview.loadError')}
         onRetry={() => void refetch()}
         retrying={isRefetching}
       />
@@ -73,6 +75,7 @@ export function Overview() {
 }
 
 function SessionPanel({ id }: { id: string }) {
+  const { t } = useTranslation();
   const qc = useQueryClient();
   const [pulse, setPulse] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -118,7 +121,7 @@ function SessionPanel({ id }: { id: string }) {
       await api.patchScores(id, [{ playerId, delta }]);
     } catch {
       qc.invalidateQueries({ queryKey: ['session', id] });
-      setSaveError('Score update failed — reverted.');
+      setSaveError('Couldn’t save that score — we’ve put the numbers back.');
     }
   }
 
@@ -130,7 +133,7 @@ function SessionPanel({ id }: { id: string }) {
       await qc.invalidateQueries({ queryKey: ['sessions'] });
       await qc.invalidateQueries({ queryKey: ['sessions', 'history'] });
     } catch {
-      setSaveError('Could not end session — try again.');
+      setSaveError('Couldn’t finish the game — give it another go.');
     } finally {
       setEnding(false);
     }
@@ -140,7 +143,7 @@ function SessionPanel({ id }: { id: string }) {
   if (error || !session) {
     return (
       <QueryError
-        message="Couldn’t load this session."
+        message={t('overview.sessionLoadError')}
         onRetry={() => void refetch()}
         retrying={isRefetching}
       />
@@ -154,7 +157,7 @@ function SessionPanel({ id }: { id: string }) {
           <h1 className="text-2xl font-semibold">{session.title}</h1>
           <SessionId id={session.id} />
           <p className="mt-1 text-xs text-[var(--color-muted)]">
-            {connected ? 'Live' : 'Polling every 5s (WebSocket reconnecting…)'}
+            {connected ? t('overview.liveConnected') : t('overview.liveReconnecting')}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">

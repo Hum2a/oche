@@ -1,18 +1,19 @@
 /** Tooltip copy for form fields — single source of truth. See docs/FIELD-TOOLTIPS.md */
 export const FIELD_TOOLTIPS = {
   gameMode:
-    'Choose the ruleset for this session. It controls the “How to play” guide and helps name the session correctly.',
+    'Pick the rules for tonight. We’ll show the right “how to play” guide on the board.',
   sessionTitle:
-    'A short label shown on the live board and in match history — e.g. lane number, event name, or group.',
+    'What appears on the live board and in match history — lane, event, or group name.',
   playerName:
-    'Display name on the scoreboard (max 80 characters). Use the name players call each other at the oche.',
+    'The name everyone sees on the scoreboard (up to 80 characters). Nicknames welcome.',
   playerPhoto:
-    'Optional avatar JPEG, PNG, WebP, or AVIF (max 5 MB). Uploaded to R2 and shown next to the score.',
+    'Optional mugshot for the board. JPEG, PNG, WebP, or AVIF — up to 5 MB.',
   gameVideo:
-    'MP4 or WebM game clip (max 100 MB). Stored in R2 with a signed URL for playback in match history.',
-  posterFrame: 'Still image shown before the video plays — JPEG, PNG, WebP, or AVIF (max 5 MB).',
+    'A clip from the oche for match history. MP4 or WebM, up to 100 MB.',
+  posterFrame:
+    'Still image shown before the video plays — JPEG, PNG, WebP, or AVIF, up to 5 MB.',
   venueOwner:
-    'Switch between demo venues to see RLS isolation — Venue A and Venue B each have their own sessions.',
+    'Demo venues only: switch between Venue A and Venue B — each sees its own games.',
   apiKeyLabel:
-    'A friendly name for this key (e.g. “Lane 3 tablet”). Shown in the list; the secret is only shown once when created.',
+    'A name you’ll recognise later, e.g. “Lane 3 tablet”. The secret is only shown once when created.',
 } as const;
