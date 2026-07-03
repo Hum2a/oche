@@ -13,7 +13,7 @@ Tier 5 production patterns implemented or documented for interview “extend it�
 
 ### KV session list cache (5.2)
 
-- `CACHE` KV namespace caches `GET /sessions` responses (15s TTL).
+- `CACHE` KV namespace caches `GET /sessions` responses (KV TTL **60s** minimum; HTTP `max-age=15`).
 - Version key per owner (`sessions:ver:<ownerId>`) bumped on `POST` / `PATCH` → instant invalidation.
 - Response headers: `X-Cache: HIT|MISS`, `Cache-Control: private, max-age=15`.
 

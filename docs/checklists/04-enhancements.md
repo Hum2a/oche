@@ -73,26 +73,26 @@ Legend: **Impact** (interviewer signal) · **Effort** (S/M/L)
 
 ## Tier 6 — Quality & DX
 
-|     | Enhancement                   | Impact          | Effort | Notes                                               |
-| --- | ----------------------------- | --------------- | ------ | --------------------------------------------------- |
-| [ ] | SPA component tests (RTL)     | Coverage        | M      | Overview score bump, History nav                    |
-| [ ] | Contract tests vs OpenAPI     | API drift guard | M      | `tests/contracts` stub                              |
-| [ ] | Visual regression (`@visual`) | UI stability    | M      | Playwright screenshots                              |
-| [ ] | `npm run deploy:staging:full` | One command     | S      | setup → build → migrate → force-rls → seed → deploy |
-| [ ] | Update README quick start     | Onboarding      | S      | `setup`, `db:prepare`, Windows notes                |
-| [ ] | Wrangler 4 upgrade            | Maintenance     | M      | DevDeps bump + test deploy                          |
+|     | Enhancement                   | Impact          | Effort | Notes                                            |
+| --- | ----------------------------- | --------------- | ------ | ------------------------------------------------ |
+| [x] | SPA component tests (RTL)     | Coverage        | M      | `Overview.test.tsx`, `History.test.tsx`          |
+| [x] | Contract tests vs OpenAPI     | API drift guard | M      | `tests/contracts/openapi.contract.test.ts`       |
+| [x] | Visual regression (`@visual`) | UI stability    | M      | `tests/e2e/visual.spec.ts`                       |
+| [x] | `npm run deploy:staging:full` | One command     | S      | migrate → force-rls → rls check → seed → deploy  |
+| [x] | Update README quick start     | Onboarding      | S      | Windows notes, `db:prepare`, deploy:staging:full |
+| [x] | Wrangler 4 upgrade            | Maintenance     | M      | wrangler ^4 in apps/api + apps/web               |
 
 ---
 
 ## Tier 7 — Nice extras (time permitting)
 
-|     | Enhancement                    | Notes                        |
-| --- | ------------------------------ | ---------------------------- |
-| [ ] | PWA / offline read-only cache  | Service worker for history   |
-| [ ] | Export session PDF/scorecard   | Hospitality venue feature    |
-| [ ] | i18n (EN first)                | 501 global footprint         |
-| [ ] | Analytics (privacy-preserving) | Plausible / CF Web Analytics |
-| [ ] | OpenAPI Swagger UI at `/docs`  | Static Redoc on Pages        |
+|     | Enhancement                    | Notes                                          |
+| --- | ------------------------------ | ---------------------------------------------- |
+| [x] | PWA / offline read-only cache  | Workbox + React Query persist + offline banner |
+| [x] | Export session PDF/scorecard   | Print-ready scorecard on SessionDetail         |
+| [x] | i18n (EN first)                | i18next + en.json; guides/tooltips deferred    |
+| [x] | Analytics (privacy-preserving) | Plausible / CF Web Analytics via VITE_*        |
+| [x] | OpenAPI Swagger UI at `/docs`  | Redoc + export:openapi → public/openapi.json   |
 
 ---
 

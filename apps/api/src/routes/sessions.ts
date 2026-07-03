@@ -6,7 +6,13 @@ import { enrichSession, enrichSummary } from '../lib/enrich-media.js';
 import { readJsonBody, validationError } from '../lib/errors.js';
 import { getDb } from '../lib/db.js';
 import { parseListQuery } from '../lib/pagination.js';
-import { bumpSessionListCache, getCachedSessionList, putCachedSessionList } from '../lib/session-cache.js';
+import { isSessionId } from '../lib/session-id.js';
+import {
+  bumpSessionListCache,
+  getCachedSessionList,
+  LIST_HTTP_MAX_AGE_SEC,
+  putCachedSessionList,
+} from '../lib/session-cache.js';
 import {
   createSession,
   getSession,
@@ -35,7 +41,7 @@ sessions.get('/', async (c) => {
   if (c.env.CACHE) {
     const cached = await getCachedSessionList(c.env.CACHE, ownerId, cursorKey, limit);
     if (cached) {
-      c.header('Cache-Control', 'private, max-age=15');
+      c.header('Cache-Control', `private, max-age=${LIST_HTTP_MAX_AGE_SEC}`);
       c.header('X-Cache', 'HIT');
       return c.json(cached);
     }
@@ -49,7 +55,7 @@ sessions.get('/', async (c) => {
 
   if (c.env.CACHE) await putCachedSessionList(c.env.CACHE, ownerId, cursorKey, limit, payload);
 
-  c.header('Cache-Control', 'private, max-age=15');
+  c.header('Cache-Control', `private, max-age=${LIST_HTTP_MAX_AGE_SEC}`);
   c.header('X-Cache', 'MISS');
   return c.json(payload);
 });
@@ -61,8 +67,11 @@ sessions.get('/:id/live', (c) => {
 });
 
 sessions.get('/:id', async (c) => {
+  const id = c.req.param('id');
+  if (!isSessionId(id)) return c.json({ error: 'Session not found' }, 404);
+
   const db = getDb(c.env);
-  const session = await getSession(db, c.get('ownerId'), c.req.param('id'));
+  const session = await getSession(db, c.get('ownerId'), id);
   if (!session) return c.json({ error: 'Session not found' }, 404);
   const origin = new URL(c.req.url).origin;
   return c.json(await enrichSession(origin, c.env, session));
@@ -86,6 +95,8 @@ sessions.patch('/:id', async (c) => {
   if (!parsed.success) return validationError(c, parsed.error);
 
   const id = c.req.param('id');
+  if (!isSessionId(id)) return c.json({ error: 'Session not found' }, 404);
+
   const ownerId = c.get('ownerId');
   const db = getDb(c.env);
   const result = await patchSession(db, ownerId, id, parsed.data);

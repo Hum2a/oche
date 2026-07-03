@@ -1,7 +1,11 @@
 import type { KVNamespace } from '@cloudflare/workers-types';
 import type { SessionSummary } from '@oche/shared';
 
-const LIST_TTL_SEC = 15;
+/** Browser `Cache-Control: max-age` for list responses. */
+export const LIST_HTTP_MAX_AGE_SEC = 15;
+
+/** Cloudflare KV minimum `expirationTtl` is 60 seconds. */
+const KV_LIST_TTL_SEC = 60;
 
 export type SessionListPayload = {
   data: SessionSummary[];
@@ -22,7 +26,11 @@ export async function getListCacheVersion(kv: KVNamespace, ownerId: string): Pro
 
 /** Bump list cache version so prior list keys become stale. */
 export async function bumpSessionListCache(kv: KVNamespace, ownerId: string): Promise<void> {
-  await kv.put(versionKey(ownerId), String(Date.now()), { expirationTtl: 86_400 });
+  try {
+    await kv.put(versionKey(ownerId), String(Date.now()), { expirationTtl: 86_400 });
+  } catch {
+    /* best-effort */
+  }
 }
 
 export async function getCachedSessionList(
@@ -31,10 +39,10 @@ export async function getCachedSessionList(
   cursorKey: string,
   limit: number,
 ): Promise<SessionListPayload | null> {
-  const ver = await getListCacheVersion(kv, ownerId);
-  const raw = await kv.get(listKey(ownerId, ver, cursorKey, limit));
-  if (!raw) return null;
   try {
+    const ver = await getListCacheVersion(kv, ownerId);
+    const raw = await kv.get(listKey(ownerId, ver, cursorKey, limit));
+    if (!raw) return null;
     return JSON.parse(raw) as SessionListPayload;
   } catch {
     return null;
@@ -48,8 +56,12 @@ export async function putCachedSessionList(
   limit: number,
   payload: SessionListPayload,
 ): Promise<void> {
-  const ver = await getListCacheVersion(kv, ownerId);
-  await kv.put(listKey(ownerId, ver, cursorKey, limit), JSON.stringify(payload), {
-    expirationTtl: LIST_TTL_SEC,
-  });
+  try {
+    const ver = await getListCacheVersion(kv, ownerId);
+    await kv.put(listKey(ownerId, ver, cursorKey, limit), JSON.stringify(payload), {
+      expirationTtl: KV_LIST_TTL_SEC,
+    });
+  } catch {
+    /* KV cache is best-effort — never fail the API response */
+  }
 }

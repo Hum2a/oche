@@ -12,7 +12,7 @@
 
 - Indexes on `players(session_id)`, `score_events(player_id)`, `sessions(owner_id)`.
 - Hyperdrive pools connections + caches reads at the edge.
-- `GET /sessions` uses keyset/cursor pagination; edge KV cache (15s TTL) — see [SCALE.md](./SCALE.md).
+- `GET /sessions` uses keyset/cursor pagination; edge KV cache (60s KV / 15s HTTP) — see [SCALE.md](./SCALE.md).
 - **Read replica path (documented):** route read-only list/detail to a Neon replica via second Hyperdrive binding; writes on primary. See [SCALE.md](./SCALE.md#hyperdrive--read-replicas-54).
 
 ## Realtime
