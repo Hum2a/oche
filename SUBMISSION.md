@@ -19,3 +19,13 @@ Frontend performance · efficient image/video handling · what changes at scale 
 ## Notable extras
 
 RLS on every table (proven by `npm run test:rls`) · SQLite Durable Object websockets · two isolated environments on a custom domain · full docs hub + ADRs + diagrams.
+
+## Systematic checklists
+
+Work through before submit / interview:
+
+- [docs/checklists/README.md](docs/checklists/README.md) — index
+- [01-homework-rubric.md](docs/checklists/01-homework-rubric.md) — spec coverage
+- [02-pre-submission.md](docs/checklists/02-pre-submission.md) — manual verification
+- [03-known-gaps.md](docs/checklists/03-known-gaps.md) — fix or explain
+- [04-enhancements.md](docs/checklists/04-enhancements.md) — post-submit backlog
