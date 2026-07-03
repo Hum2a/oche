@@ -28,7 +28,7 @@ function extraOwners(env: Env): Record<string, string> {
   }
 }
 
-export function resolvePrincipal(c: Context<{ Bindings: Env }>): string | null {
+export function resolvePrincipal<E extends { Bindings: Env }>(c: Context<E>): string | null {
   const key = c.req.header('x-oche-owner') ?? c.req.query('key');
   if (!key) return null;
   const owners = { ...DEMO_OWNERS, ...extraOwners(c.env) };
