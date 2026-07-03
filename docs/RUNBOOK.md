@@ -2,7 +2,7 @@
 
 ## Deploy
 
-- Staging: merge to `develop` (auto). Production: tag `v*` on `main`, approve the environment gate.
+- Staging: merge to **`main`** (auto) or **Actions → Deploy staging**. Production: tag `v*` on `main`, approve the environment gate.
 
 ## Rollback
 

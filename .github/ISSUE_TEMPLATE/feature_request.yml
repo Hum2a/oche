@@ -1,0 +1,37 @@
+name: Feature request
+description: Propose an enhancement (venue UX, API, scale, etc.)
+title: '[feat]: '
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / user story
+      description: Who is this for (venue staff, player, operator) and what pain does it solve?
+      placeholder: As a venue operator, I want … so that …
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Optional — what else did you think about?
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Likely touch points
+      options:
+        - label: Frontend (apps/web)
+        - label: API / Worker (apps/api)
+        - label: Database / migrations
+        - label: Docs / ADR
+        - label: CI / deploy

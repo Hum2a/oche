@@ -2,12 +2,20 @@
 
 A live scoreboard for competitive-socialising sessions (darts, golf, and friends): see players and scores update in real time, edit scores, browse past matches, and watch the game video. Built for the **501 Cloud Developer** take-home.
 
-[![ci](https://img.shields.io/badge/ci-passing-c6f135)](.github/workflows/ci.yml)
-[![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![env](https://img.shields.io/badge/env-staging%20%2B%20production-171b22)](docs/ENVIRONMENTS.md)
+[![CI](https://github.com/humza-butt/oche/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/humza-butt/oche/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/humza-butt/oche/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/humza-butt/oche/actions/workflows/codeql.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Node](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)](package.json)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
+[![Neon Postgres](https://img.shields.io/badge/Neon-Postgres-00E599?logo=postgresql&logoColor=white)](https://neon.tech/)
 
-- **Live:** https://oche.humza-butt.space · **Staging:** https://oche-staging.humza-butt.space
-- **API:** https://oche-api.humza-butt.space
+|                  |                                                                                                      |
+| ---------------- | ---------------------------------------------------------------------------------------------------- |
+| **Live app**     | https://oche.humza-butt.space                                                                        |
+| **Staging**      | https://oche-staging.humza-butt.space                                                                |
+| **API**          | https://oche-api.humza-butt.space · [OpenAPI `/docs`](https://oche.humza-butt.space/docs/)           |
+| **Contributing** | [CONTRIBUTING.md](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) |
 
 ## Stack
 
@@ -76,4 +84,8 @@ Cursor pagination + composite indexes instead of `limit 50`; Postgres read repli
 
 ## Project layout & docs
 
-`apps/web` (SPA) · `apps/api` (Hono Worker + Durable Object) · `packages/db` (schema + RLS) · `packages/shared` (Zod + WS types) · `scripts` (DX) · `docs/` (ADRs, diagrams, **[roadmap & checklists](docs/README.md)**). Build it phase-by-phase with [docs/PROMPTS.md](docs/PROMPTS.md). License: MIT.
+`apps/web` (SPA) · `apps/api` (Hono Worker + Durable Object) · `packages/db` (schema + RLS) · `packages/shared` (Zod + WS types) · `scripts` (DX) · `docs/` (ADRs, diagrams, **[roadmap & checklists](docs/README.md)**). Build it phase-by-phase with [docs/PROMPTS.md](docs/PROMPTS.md).
+
+**Community:** [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [.github/SUPPORT.md](.github/SUPPORT.md) · [SECURITY.md](SECURITY.md)
+
+License: [MIT](LICENSE).

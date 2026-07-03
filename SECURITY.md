@@ -20,4 +20,17 @@ Real authentication + RBAC (then RLS via JWT `auth.user_id()`), WAF/bot manageme
 
 ## Reporting
 
-This is an interview project; in production, security contact + disclosure policy would live here.
+This is an interview / portfolio project, not a production service with a formal SLA.
+
+| Severity                      | Channel                                                                                                                                    |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Vulnerability**             | [GitHub Security Advisories](https://github.com/humza-butt/oche/security/advisories/new) (private) — please do **not** open a public issue |
+| **General security question** | Issue with label `security` or contact via GitHub profile                                                                                  |
+
+We aim to acknowledge reports within **72 hours** and provide a fix or mitigation plan for confirmed issues affecting deployed staging/production.
+
+### Scope
+
+In scope: cross-tenant data exposure, auth bypass, injection, unsafe media upload, secret leakage in repo or responses.
+
+Out of scope: social engineering, physical attacks, third-party Cloudflare/Neon platform bugs (report to those vendors directly).

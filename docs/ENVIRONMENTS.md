@@ -4,7 +4,7 @@ Two long-lived environments, fully isolated.
 
 |             | Staging                              | Production                      |
 | ----------- | ------------------------------------ | ------------------------------- |
-| Git trigger | push to `develop`                    | push tag `v*`                   |
+| Git trigger | push to `main` (+ manual)            | push tag `v*`                   |
 | Neon        | `staging` branch                     | `main` branch                   |
 | Worker      | `oche-api-staging` (`[env.staging]`) | `oche-api` (`[env.production]`) |
 | Hyperdrive  | → staging Neon                       | → prod Neon                     |

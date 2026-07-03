@@ -66,7 +66,7 @@ Run this checklist before sharing the repo or doing the live walkthrough. Tick w
 | [ ] | Migrate staging DB      | `npm run db:migrate:staging`                                                           |
 | [ ] | Force RLS on staging    | `node scripts/with-env.mjs DATABASE_URL_STAGING npm run db:force-rls -w packages/db`   |
 | [ ] | Seed staging (optional) | `npm run db:seed:staging`                                                              |
-| [ ] | Deploy                  | `npm run deploy:staging` **or** CI on `develop` push                                   |
+| [ ] | Deploy                  | `npm run deploy:staging:full` **or** CI on `main` push                                 |
 | [ ] | API health              | `curl https://oche-api-staging.humza-butt.space/health`                                |
 | [ ] | SPA loads               | Open `https://oche-staging.humza-butt.space`                                           |
 | [ ] | SPA talks to API        | No CORS errors in DevTools; sessions load                                              |
@@ -90,11 +90,11 @@ Run this checklist before sharing the repo or doing the live walkthrough. Tick w
 
 ## 7. CI / GitHub
 
-|     | Workflow                | Trigger                 | Verified               |
-| --- | ----------------------- | ----------------------- | ---------------------- |
-| [ ] | `ci.yml`                | PR / push main, develop | Green on latest commit |
-| [ ] | `deploy-staging.yml`    | push `develop`          | Successful deploy      |
-| [ ] | `deploy-production.yml` | tag `v*`                | Optional until release |
+|     | Workflow                | Trigger     | Verified               |
+| --- | ----------------------- | ----------- | ---------------------- |
+| [ ] | `ci.yml`                | push `main` | Green on latest commit |
+| [ ] | `deploy-staging.yml`    | push `main` | Successful deploy      |
+| [ ] | `deploy-production.yml` | tag `v*`    | Optional until release |
 
 **CI gaps to check:** `ci.yml` runs `test:e2e` — ensure `DATABASE_URL` (or skip e2e in CI until secrets configured).
 

@@ -2,5 +2,5 @@
 description: Git + release flow
 globs: "**/*"
 ---
-- Conventional commits. Branches: `develop` -> staging, `main` -> production (tag `v*` to release).
-- Small PRs; CI must pass (typecheck, lint, rules:check, tests, a11y, e2e) before merge.
+- Conventional commits. **`main`** → full CI + staging deploy; tag **`v*`** on `main` → production release.
+- Small PRs; run `npm run check` locally before merge (full CI runs on `main` only to save Actions minutes).

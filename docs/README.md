@@ -33,6 +33,7 @@ Central index for the **501 Cloud Developer** take-home. Start here before imple
 | [SCALE.md](./SCALE.md)                   | Rate limits, KV cache, observability |
 | [ENVIRONMENTS.md](./ENVIRONMENTS.md)     | Staging vs production                |
 | [DEPLOYMENT.md](./DEPLOYMENT.md)         | One-time Cloudflare setup            |
+| [GITHUB.md](./GITHUB.md)                 | Actions, Dependabot, repo hygiene    |
 | [RUNBOOK.md](./RUNBOOK.md)               | Ops troubleshooting                  |
 
 ## ADRs (`docs/adr/`)
