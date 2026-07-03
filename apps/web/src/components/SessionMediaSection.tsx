@@ -1,5 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
+import { FIELD_TOOLTIPS } from '@/content/field-tooltips';
 import { MediaUpload } from '@/components/MediaUpload';
 import { api } from '@/lib/api';
 
@@ -29,6 +30,7 @@ export function SessionMediaSection({ sessionId, hasVideo }: { sessionId: string
       <MediaUpload
         accept="video/mp4,video/webm"
         label="Game video"
+        tooltip={FIELD_TOOLTIPS.gameVideo}
         hint="MP4 or WebM · max 100 MB · stored in R2 with signed URLs"
         onUploaded={async (result) => attach({ videoUrl: result.key })}
       />
@@ -36,6 +38,7 @@ export function SessionMediaSection({ sessionId, hasVideo }: { sessionId: string
       <MediaUpload
         accept="image/jpeg,image/png,image/webp,image/avif"
         label="Poster frame"
+        tooltip={FIELD_TOOLTIPS.posterFrame}
         hint="JPEG, PNG, WebP, or AVIF · max 5 MB"
         onUploaded={async (result) => attach({ videoPoster: result.key })}
       />

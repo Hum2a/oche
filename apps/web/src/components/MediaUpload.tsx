@@ -1,22 +1,26 @@
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
+import { FieldTooltipIcon } from '@/components/ui/form-fields';
 import { Button } from '@/components/ui/button';
 import { uploadMedia, type UploadProgress } from '@/lib/upload-media';
 
 type MediaUploadProps = {
   accept: string;
   label: string;
+  /** Required tooltip for the file field (native title + accessible description). */
+  tooltip: string;
   hint?: string;
   disabled?: boolean;
   onUploaded: (result: { key: string; kind: 'photo' | 'video' }) => void | Promise<void>;
 };
 
 /** File picker with upload progress bar and cancel (XHR abort). */
-export function MediaUpload({ accept, label, hint, disabled, onUploaded }: MediaUploadProps) {
+export function MediaUpload({ accept, label, tooltip, hint, disabled, onUploaded }: MediaUploadProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const abortRef = useRef<AbortController | null>(null);
   const [progress, setProgress] = useState<UploadProgress | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const tipId = useId();
 
   async function onFileChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -52,10 +56,13 @@ export function MediaUpload({ accept, label, hint, disabled, onUploaded }: Media
   }
 
   return (
-    <div className="oche-surface oche-enter-up grid gap-2 rounded-lg border border-dashed border-[var(--color-line)] p-4">
+    <div className="field-root oche-surface oche-enter-up grid gap-2 rounded-lg border border-dashed border-[var(--color-line)] p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p className="text-sm font-medium">{label}</p>
+          <p className="flex items-center gap-1.5 text-sm font-medium">
+            {label}
+            <FieldTooltipIcon tipId={tipId} text={tooltip} />
+          </p>
           {hint ? <p className="text-xs text-[var(--color-muted)]">{hint}</p> : null}
         </div>
         <Button
@@ -63,6 +70,7 @@ export function MediaUpload({ accept, label, hint, disabled, onUploaded }: Media
           variant="outline"
           size="sm"
           disabled={disabled || busy}
+          title={tooltip}
           onClick={() => inputRef.current?.click()}
         >
           {busy ? 'Uploading…' : 'Choose file'}
@@ -73,6 +81,9 @@ export function MediaUpload({ accept, label, hint, disabled, onUploaded }: Media
         ref={inputRef}
         type="file"
         accept={accept}
+        title={tooltip}
+        aria-describedby={tipId}
+        aria-label={label}
         className="sr-only"
         disabled={disabled || busy}
         onChange={(e) => void onFileChange(e)}

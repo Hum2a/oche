@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { GameGuideCard } from '@/components/GameGuideCard';
 import { Button } from '@/components/ui/button';
+import { FileField, SelectField, TextField } from '@/components/ui/form-fields';
+import { FIELD_TOOLTIPS } from '@/content/field-tooltips';
 import { GAME_GUIDES, GAME_OPTIONS, type GameId, resolveGameId } from '@/content/game-guides';
 import { api } from '@/lib/api';
 import { uploadMedia } from '@/lib/upload-media';
@@ -114,69 +116,71 @@ export function CreateSession() {
       </p>
 
       <form onSubmit={(e) => void submit(e)} className="mt-6 grid gap-4">
-        <label className="grid gap-1.5 text-sm">
-          <span className="font-medium">Game mode</span>
-          <select
-            value={gameId}
-            onChange={(e) => {
-              const next = e.target.value as GameId;
-              setGameId(next);
-              if (!title.trim()) setTitle(TITLE_HINTS[next]);
-            }}
-            className="oche-interactive rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 focus:border-[var(--color-oche)]/50"
-          >
-            {GAME_OPTIONS.map((g) => (
-              <option key={g.id} value={g.id}>
-                {g.label}
-              </option>
-            ))}
-          </select>
-        </label>
+        <SelectField
+          label="Game mode"
+          tooltip={FIELD_TOOLTIPS.gameMode}
+          value={gameId}
+          onChange={(e) => {
+            const next = e.target.value as GameId;
+            setGameId(next);
+            if (!title.trim()) setTitle(TITLE_HINTS[next]);
+          }}
+        >
+          {GAME_OPTIONS.map((g) => (
+            <option key={g.id} value={g.id}>
+              {g.label}
+            </option>
+          ))}
+        </SelectField>
 
         <GameGuideCard gameId={gameId} defaultOpen className="mb-1" />
 
-        <label className="grid gap-1.5 text-sm">
-          <span className="font-medium">Title</span>
-          <input
-            type="text"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            maxLength={160}
-            required
-            className="oche-interactive rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 focus:border-[var(--color-oche)]/50"
-            placeholder={TITLE_HINTS[gameId]}
-          />
-        </label>
+        <TextField
+          label="Title"
+          tooltip={FIELD_TOOLTIPS.sessionTitle}
+          type="text"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          maxLength={160}
+          required
+          placeholder={TITLE_HINTS[gameId]}
+        />
 
         <fieldset className="grid gap-2">
           <legend className="text-sm font-medium">Players</legend>
           {names.map((name, i) => (
             <div key={i} className="oche-surface grid gap-2 rounded-md border border-[var(--color-line)] p-3">
               <div className="flex gap-2">
-                <input
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(i, e.target.value)}
-                  maxLength={80}
-                  className="oche-interactive min-w-0 flex-1 rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm focus:border-[var(--color-oche)]/50"
-                  placeholder={`Player ${i + 1}`}
-                  aria-label={`Player ${i + 1} name`}
-                />
+                <div className="min-w-0 flex-1">
+                  <TextField
+                    label={`Player ${i + 1}`}
+                    tooltip={FIELD_TOOLTIPS.playerName}
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(i, e.target.value)}
+                    maxLength={80}
+                    placeholder={`Player ${i + 1}`}
+                    className="text-sm"
+                  />
+                </div>
                 {names.length > 1 ? (
-                  <Button type="button" variant="outline" size="sm" onClick={() => removePlayer(i)}>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="self-end"
+                    onClick={() => removePlayer(i)}
+                  >
                     Remove
                   </Button>
                 ) : null}
               </div>
-              <label className="text-xs text-[var(--color-muted)]">
-                Photo (optional)
-                <input
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp,image/avif"
-                  className="mt-1 block w-full text-xs"
-                  onChange={(e) => setPhoto(i, e.target.files?.[0] ?? null)}
-                />
-              </label>
+              <FileField
+                label="Photo (optional)"
+                tooltip={FIELD_TOOLTIPS.playerPhoto}
+                accept="image/jpeg,image/png,image/webp,image/avif"
+                onChange={(e) => setPhoto(i, e.target.files?.[0] ?? null)}
+              />
             </div>
           ))}
           {names.length < 12 ? (
