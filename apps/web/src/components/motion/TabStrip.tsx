@@ -54,7 +54,7 @@ export function TabStrip({ items, activeId, ariaLabel, className, onSelect }: Ta
 
   const tabClass = (selected: boolean) =>
     cn(
-      'oche-press oche-interactive relative z-10 max-w-full truncate rounded-md px-3 py-1.5 text-sm font-medium',
+      'oche-press oche-interactive relative z-10 max-w-full truncate rounded-md px-3 py-2 text-xs font-medium sm:text-sm',
       selected ? 'text-[var(--color-chalk)]' : 'text-[var(--color-muted)] hover:text-[var(--color-chalk)]',
     );
 

@@ -2,8 +2,10 @@ import { useId, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-const inputClass =
-  'oche-interactive w-full rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 focus:border-[var(--color-oche)]/50';
+export const fieldControlClass =
+  'oche-interactive rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] focus:border-[var(--color-oche)]/50';
+
+const inputClass = cn(fieldControlClass, 'w-full px-3 py-2');
 
 /** Info control — hover or focus on ? reveals the tooltip bubble. */
 export function FieldTooltipIcon({ tipId, text }: { tipId: string; text: string }) {
