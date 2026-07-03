@@ -7,6 +7,7 @@ import { RouteSkeleton } from '@/components/motion/RouteSkeleton';
 import App from './App';
 import './index.css';
 import { queryClient } from './lib/query';
+import { AuthProvider } from './lib/auth';
 
 const Overview = lazy(() => import('./routes/Overview').then((m) => ({ default: m.Overview })));
 const History = lazy(() => import('./routes/History').then((m) => ({ default: m.History })));
@@ -16,6 +17,7 @@ const CreateSession = lazy(() =>
 const SessionDetail = lazy(() =>
   import('./routes/SessionDetail').then((m) => ({ default: m.SessionDetail })),
 );
+const ApiKeys = lazy(() => import('./routes/ApiKeys').then((m) => ({ default: m.ApiKeys })));
 
 function Page({ children }: { children: React.ReactNode }) {
   return <Suspense fallback={<RouteSkeleton />}>{children}</Suspense>;
@@ -58,6 +60,14 @@ const router = createBrowserRouter([
           </Page>
         ),
       },
+      {
+        path: 'settings/keys',
+        element: (
+          <Page>
+            <ApiKeys />
+          </Page>
+        ),
+      },
     ],
   },
 ]);
@@ -65,7 +75,9 @@ const router = createBrowserRouter([
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
+      <AuthProvider>
+        <RouterProvider router={router} />
+      </AuthProvider>
     </QueryClientProvider>
   </StrictMode>,
 );

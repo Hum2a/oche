@@ -49,12 +49,12 @@ Legend: **Impact** (interviewer signal) · **Effort** (S/M/L)
 
 ## Tier 4 — Auth & multi-tenant (interview “extend it”)
 
-|     | Enhancement                              | Impact          | Effort | Notes                             |
-| --- | ---------------------------------------- | --------------- | ------ | --------------------------------- |
-| [ ] | JWT auth (Neon Auth / Clerk / CF Access) | Production path | L      | Replace `x-oche-owner`            |
-| [ ] | RLS via `auth.user_id()`                 | Neon native     | L      | Drop GUC; see [RLS.md](../RLS.md) |
-| [ ] | Owner switcher in dev                    | Demo RLS        | S      | Toggle demo-key-a / demo-key-b    |
-| [ ] | API key management UI                    | Venue operators | L      | Store hashed keys in DB           |
+|     | Enhancement                              | Impact          | Effort | Notes                                                 |
+| --- | ---------------------------------------- | --------------- | ------ | ----------------------------------------------------- |
+| [x] | JWT auth (Neon Auth / Clerk / CF Access) | Production path | L      | HS256 JWT + `/auth/token`; Neon upgrade in AUTH.md |
+| [x] | RLS via `auth.user_id()`                 | Neon native     | L      | Documented + example SQL; GUC kept for take-home   |
+| [x] | Owner switcher in dev                    | Demo RLS        | S      | `OwnerSwitcher` in header                          |
+| [x] | API key management UI                    | Venue operators | L      | `/settings/keys` + `api_keys` table                |
 
 ---
 

@@ -29,6 +29,7 @@ Central index for the **501 Cloud Developer** take-home. Start here before imple
 | [MEDIA.md](./MEDIA.md)                   | Images, video, R2, transcoding      |
 | [GAME-GUIDES.md](./GAME-GUIDES.md)       | How-to-play copy for each game mode |
 | [FIELD-TOOLTIPS.md](./FIELD-TOOLTIPS.md) | Form field tooltip copy             |
+| [AUTH.md](./AUTH.md)                     | JWT, API keys, RLS upgrade path     |
 | [ENVIRONMENTS.md](./ENVIRONMENTS.md)     | Staging vs production               |
 | [DEPLOYMENT.md](./DEPLOYMENT.md)         | One-time Cloudflare setup           |
 | [RUNBOOK.md](./RUNBOOK.md)               | Ops troubleshooting                 |

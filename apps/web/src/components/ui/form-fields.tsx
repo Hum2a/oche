@@ -75,19 +75,36 @@ export type SelectFieldProps = Omit<React.SelectHTMLAttributes<HTMLSelectElement
   label: string;
   tooltip: string;
   children: React.ReactNode;
+  /** Hide visible label (keep tooltip + aria). */
+  hideLabel?: boolean;
 };
 
-export function SelectField({ label, tooltip, id, className, children, ...props }: SelectFieldProps) {
+export function SelectField({
+  label,
+  tooltip,
+  id,
+  className,
+  children,
+  hideLabel,
+  ...props
+}: SelectFieldProps) {
   const uid = useId();
   const selectId = id ?? uid;
   const tipId = `${selectId}-tip`;
 
   return (
     <div className="field-root grid gap-1.5 text-sm">
-      <FieldLabelRow label={label} tooltip={tooltip} htmlFor={selectId} tipId={tipId} />
+      {hideLabel ? (
+        <span className="sr-only">
+          <FieldLabelRow label={label} tooltip={tooltip} htmlFor={selectId} tipId={tipId} />
+        </span>
+      ) : (
+        <FieldLabelRow label={label} tooltip={tooltip} htmlFor={selectId} tipId={tipId} />
+      )}
       <select
         id={selectId}
         title={tooltip}
+        aria-label={hideLabel ? label : undefined}
         aria-describedby={tipId}
         className={cn(inputClass, className)}
         {...props}

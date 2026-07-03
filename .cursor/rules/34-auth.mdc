@@ -1,0 +1,37 @@
+---
+description: JWT auth, API keys, owner switcher, RLS upgrade path
+globs: "apps/{api,web}/src/**/*.{ts,tsx}"
+---
+# Auth & multi-tenant (Tier 4)
+
+## Request principal
+
+Resolve order in `resolvePrincipal()`:
+
+1. `Authorization: Bearer` JWT (or `?token=` for WebSocket)
+2. `x-oche-owner` / `?key=` API key (demo, env JSON, or `api_keys` table)
+
+Every DB call still uses `withPrincipal(db, ownerId, fn)` until Neon JWT RLS is enabled — see docs/AUTH.md.
+
+## Secrets
+
+- `OCHE_JWT_SECRET` — Wrangler secret per env; never in the SPA bundle.
+- API keys stored **hashed** (SHA-256) in `api_keys`; plaintext returned once on create.
+- Demo keys (`demo-key-a/b`) remain for RLS isolation demos.
+
+## SPA
+
+- Use `AuthProvider` + `useAuth()`; never hardcode `demo-key-a` in `api.ts`.
+- Owner switcher invalidates TanStack Query cache on venue change.
+- API key UI at `/settings/keys`.
+
+## Adding auth to a new route
+
+```typescript
+const ownerId = await resolvePrincipal(c, getDb(c.env));
+if (!ownerId) return c.json({ error: 'Unauthorised' }, 401);
+```
+
+## Neon upgrade
+
+Document only in take-home — do not drop GUC policies without migration plan. Reference: `docs/examples/neon-jwt-rls.sql`.

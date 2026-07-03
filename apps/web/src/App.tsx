@@ -1,7 +1,8 @@
-import { useLocation } from 'react-router-dom';
+import { useLocation, Link } from 'react-router-dom';
 import { AnimatedOutlet } from '@/components/motion/AnimatedOutlet';
 import { TabStrip } from '@/components/motion/TabStrip';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { OwnerSwitcher } from '@/components/OwnerSwitcher';
 import { Button } from '@/components/ui/button';
 import { useNavActiveId } from '@/lib/motion';
 
@@ -28,6 +29,10 @@ export default function App() {
             </Button>
           </div>
           <div className="flex items-center gap-2">
+            <OwnerSwitcher />
+            <Button variant="outline" size="sm" className="hidden md:inline-flex" asChild>
+              <Link to="/settings/keys">API keys</Link>
+            </Button>
             <ThemeToggle />
             <TabStrip items={NAV_TABS} activeId={activeId} ariaLabel="Primary" />
           </div>

@@ -11,4 +11,8 @@ export const FIELD_TOOLTIPS = {
   gameVideo:
     'MP4 or WebM game clip (max 100 MB). Stored in R2 with a signed URL for playback in match history.',
   posterFrame: 'Still image shown before the video plays — JPEG, PNG, WebP, or AVIF (max 5 MB).',
+  venueOwner:
+    'Switch between demo venues to see RLS isolation — Venue A and Venue B each have their own sessions.',
+  apiKeyLabel:
+    'A friendly name for this key (e.g. “Lane 3 tablet”). Shown in the list; the secret is only shown once when created.',
 } as const;

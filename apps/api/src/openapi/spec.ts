@@ -5,12 +5,13 @@ export const openApiDocument = {
     title: 'Oche API',
     version: '1.0.0',
     description:
-      'Game Session Dashboard API. All /sessions routes require header `x-oche-owner` (take-home stand-in for JWT auth).',
+      'Game Session Dashboard API. Auth: Bearer JWT (preferred) or `x-oche-owner` API key. See /auth/token.',
   },
   servers: [{ url: 'http://localhost:8787', description: 'Local wrangler dev' }],
-  tags: [{ name: 'sessions' }, { name: 'media' }],
+  tags: [{ name: 'auth' }, { name: 'sessions' }, { name: 'media' }],
   components: {
     securitySchemes: {
+      BearerJwt: { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' },
       OcheOwner: { type: 'apiKey', in: 'header', name: 'x-oche-owner' },
     },
     schemas: {
@@ -152,8 +153,23 @@ export const openApiDocument = {
       },
     },
   },
-  security: [{ OcheOwner: [] }],
+  security: [{ BearerJwt: [] }, { OcheOwner: [] }],
   paths: {
+    '/auth/token': {
+      post: {
+        tags: ['auth'],
+        security: [{ OcheOwner: [] }],
+        summary: 'Exchange API key for JWT',
+        responses: {
+          '200': { description: 'JWT issued' },
+          '401': { description: 'Unauthorised' },
+        },
+      },
+    },
+    '/auth/keys': {
+      get: { tags: ['auth'], summary: 'List API keys for current owner' },
+      post: { tags: ['auth'], summary: 'Create API key (plaintext returned once)' },
+    },
     '/health': {
       get: {
         security: [],

@@ -19,7 +19,7 @@ export type ApiVariables = { ownerId: string };
 const sessions = new Hono<{ Bindings: Env; Variables: ApiVariables }>();
 
 sessions.use('*', async (c, next) => {
-  const ownerId = resolvePrincipal(c);
+  const ownerId = await resolvePrincipal(c, getDb(c.env));
   if (!ownerId) return c.json({ error: 'Unauthorised' }, 401);
   c.set('ownerId', ownerId);
   await next();

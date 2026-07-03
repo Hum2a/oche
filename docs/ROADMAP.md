@@ -1,6 +1,6 @@
 # Project roadmap — Oche take-home
 
-**Last updated:** Tier 3 complete — verify staging deploy next.  
+**Last updated:** Tier 4 complete — verify staging deploy next.  
 **Goal:** Close homework gaps, verify staging/prod, then polish for interview.
 
 Use checkbox files in [checklists/](./checklists/) to track progress. This doc is the **narrative + full tier reference**.
@@ -82,14 +82,14 @@ Detailed checkboxes: [checklists/04-enhancements.md](./checklists/04-enhancement
 
 ---
 
-### Tier 4 — Auth & multi-tenant (live “extend it” answers)
+### Tier 4 — Auth & multi-tenant (live “extend it” answers) (**complete**)
 
-| #   | Enhancement                              | Effort | Notes                                |
-| --- | ---------------------------------------- | ------ | ------------------------------------ |
-| 4.1 | JWT auth (Neon Auth / Clerk / CF Access) | L      | Replace `x-oche-owner` header        |
-| 4.2 | RLS via `auth.user_id()`                 | L      | Drop GUC; see [RLS.md](./RLS.md)     |
-| 4.3 | Owner switcher in dev                    | S      | Toggle demo-key-a / demo-key-b in UI |
-| 4.4 | API key management UI                    | L      | Hashed keys in DB for venues         |
+| #   | Enhancement                              | Effort | Notes                                         |
+| --- | ---------------------------------------- | ------ | --------------------------------------------- |
+| 4.1 | JWT auth (Neon Auth / Clerk / CF Access) | L      | ✅ HS256 JWT + `POST /auth/token`             |
+| 4.2 | RLS via `auth.user_id()`                 | L      | ✅ Neon upgrade doc + example SQL             |
+| 4.3 | Owner switcher in dev                    | S      | ✅ `OwnerSwitcher` — demo-key-a / demo-key-b  |
+| 4.4 | API key management UI                    | L      | ✅ `/settings/keys` + hashed `api_keys` table |
 
 ---
 

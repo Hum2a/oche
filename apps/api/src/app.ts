@@ -3,6 +3,7 @@ import { cors } from 'hono/cors';
 import type { Env } from './env.js';
 import { bodySizeLimit, rateLimit, securityHeaders } from './middleware.js';
 import { openApiDocument } from './openapi/spec.js';
+import { auth } from './routes/auth.js';
 import { media } from './routes/media.js';
 import { sessions } from './routes/sessions.js';
 
@@ -16,6 +17,7 @@ export function createApp() {
   app.get('/health', (c) => c.json({ ok: true, env: c.env.ENVIRONMENT }));
   app.get('/openapi.json', (c) => c.json(openApiDocument));
 
+  app.route('/auth', auth);
   app.route('/media', media);
   app.use('/sessions/*', bodySizeLimit());
   app.route('/sessions', sessions);
