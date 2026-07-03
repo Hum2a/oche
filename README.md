@@ -16,13 +16,12 @@ Vite + React 19 SPA (TanStack Query, Tailwind v4 + shadcn) · Hono on Cloudflare
 ## Quick start
 
 ```bash
-npm install
-cp .env.example .env                 # add Neon URLs (main + staging branches)
-npm run db:generate && npm run db:migrate
-psql "$DATABASE_URL" -f packages/db/migrations/zzzz_force_rls.sql   # FORCE RLS + grants
-npm run db:seed                      # two owners, for RLS isolation tests
-npm run dev                          # web :5173 + api :8787
-npm run db:rls:check                 # confirm RLS is enabled + forced everywhere
+npm run setup                  # install + .env / .dev.vars templates
+# Fill DATABASE_URL in .env, then:
+npm run setup:dev-vars:sync
+npm run db:prepare             # migrate + force-rls + seed
+npm run dev                    # web :5173 + api :8787
+npm run db:rls:check           # confirm RLS is enabled + forced everywhere
 ```
 
 ## API
@@ -41,11 +40,11 @@ All bodies are Zod-validated (strict); errors return `{ error, issues? }`. Every
 
 ## Frontend performance optimisation
 
-Route-level code splitting (lazy routes); **TanStack Query** for caching, request dedupe, and **optimistic** score updates with rollback; match-history virtualization for long lists; responsive images (AVIF/WebP via `srcset`/`sizes`, `width`/`height` set to avoid layout shift, `loading="lazy"`, `decoding="async"`); video uses `preload="metadata"` only; `preconnect` to the media origin; a bundle-size budget enforced in CI (`npm run size`).
+Route-level code splitting (lazy routes); **TanStack Query** for caching, request dedupe, and **optimistic** score updates with rollback; **virtualize** the history list when it grows past ~50 rows (see [PERFORMANCE.md](docs/PERFORMANCE.md)); player avatars use **`srcset`** where the CDN supports it; fixed `width`/`height` to avoid layout shift; `loading="lazy"` + `decoding="async"`; video uses `preload="metadata"` only; a bundle-size budget enforced in CI (`npm run size`).
 
 ## Efficient handling of images & video
 
-Media lives in **R2** with immutable hashed keys and long cache lifetimes, served over Cloudflare's CDN with **zero egress fees**. Photos are delivered as responsive AVIF/WebP. Video is served with **HTTP byte-range** requests so seeking works without downloading the whole file, behind a **poster frame** and metadata-only preload; where an HLS rendition exists the player adapts and uses the **Media Capabilities API** to pick the best source, falling back to MP4. Posters + one HLS rendition are produced with FFmpeg (offline for the free tier; the production pipeline is an R2-event → Queue → Container job — see [docs/MEDIA.md](docs/MEDIA.md)). Private assets use signed, short-lived URLs.
+Media lives in **R2** with immutable hashed keys and long cache lifetimes, served over Cloudflare's CDN with **zero egress fees**. Player photos use responsive **`srcset`** (ui-avatars / R2); video is served with **HTTP byte-range** requests so seeking works without downloading the whole file, behind a **poster frame** and metadata-only preload; optional **HLS** when `hls_url` is set (offline FFmpeg script). Private R2 assets use signed, short-lived URLs.
 
 ## What I'd do differently at scale
 
