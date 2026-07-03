@@ -12,6 +12,17 @@
 
 ## Flow
 
-- Push to `develop` → `deploy-staging.yml` migrates staging + deploys staging Worker/Pages.
-- Tag `v*` on `main` → `deploy-production.yml` (gated by an environment reviewer) migrates prod + deploys prod.
+- Push to **`main`** → `ci.yml` (full verify) + `deploy-staging.yml` (migrate, force RLS, deploy staging Worker/Pages). Manual re-run via **Actions → Deploy staging → Run workflow**.
+- Tag **`v*`** on `main` → `deploy-production.yml` (gated by GitHub **production** environment) migrates prod + deploys prod.
 - Rollback: see RUNBOOK.md.
+
+## CI secrets (optional but recommended)
+
+| Secret                                      | Used by                                            |
+| ------------------------------------------- | -------------------------------------------------- |
+| `DATABASE_URL`                              | E2E tests in `ci.yml` (Neon branch with seed data) |
+| `MEDIA_SIGNING_SECRET`, `OCHE_JWT_SECRET`   | E2E API auth                                       |
+| `DATABASE_URL_STAGING`, `DATABASE_URL_PROD` | Deploy workflows                                   |
+| `CLOUDFLARE_*`                              | Cloudflare deploy                                  |
+
+See [CONTRIBUTING.md](../CONTRIBUTING.md) and [.github/SUPPORT.md](../.github/SUPPORT.md).

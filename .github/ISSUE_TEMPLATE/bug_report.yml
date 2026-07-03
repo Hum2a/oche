@@ -1,0 +1,67 @@
+name: Bug report
+description: Something broken in the app, API, or deploy pipeline
+title: '[bug]: '
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Include steps to reproduce and environment details.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Web SPA
+        - API / Worker
+        - Database / RLS
+        - Real-time (WebSocket / DO)
+        - Media / R2
+        - CI / deploy
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - Local dev
+        - Staging
+        - Production
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to …
+        2. Click …
+        3. See error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / screenshots
+      description: Worker trace ID, browser console, or Playwright output if relevant.
+      render: shell
