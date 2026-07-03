@@ -10,6 +10,12 @@
       rel="stylesheet"
     />
     <title>Oche — Game Session Dashboard</title>
+    <script>
+      try {
+        var t = localStorage.getItem('oche-theme');
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -87,15 +87,33 @@ export const ScoreChange = z
     message: 'Provide either `delta` or `set`.',
   });
 
+export const PlayerPhotoUpdate = z
+  .object({
+    playerId: z.string().uuid(),
+    photoUrl: MediaRefInput,
+  })
+  .strict();
+
 export const PatchSessionInput = z
   .object({
     status: SessionStatus.optional(),
     scores: z.array(ScoreChange).max(12).optional(),
+    videoUrl: MediaRefInput.optional(),
+    videoPoster: MediaRefInput.optional(),
+    hlsUrl: MediaRefInput.optional(),
+    playerPhotos: z.array(PlayerPhotoUpdate).max(12).optional(),
   })
   .strict()
-  .refine((v) => v.status !== undefined || (v.scores && v.scores.length > 0), {
-    message: 'Nothing to update.',
-  });
+  .refine(
+    (v) =>
+      v.status !== undefined ||
+      (v.scores && v.scores.length > 0) ||
+      v.videoUrl !== undefined ||
+      v.videoPoster !== undefined ||
+      v.hlsUrl !== undefined ||
+      (v.playerPhotos && v.playerPhotos.length > 0),
+    { message: 'Nothing to update.' },
+  );
 export type PatchSessionInput = z.infer<typeof PatchSessionInput>;
 
 /* ---------- Response envelopes ---------- */

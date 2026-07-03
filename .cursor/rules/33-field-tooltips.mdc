@@ -1,0 +1,55 @@
+---
+description: Every text/select/file field must have an accessible tooltip
+globs: "apps/web/src/**/*.{ts,tsx}"
+---
+# Field tooltips
+
+Every **text input**, **select**, **textarea**, and **file picker** in the SPA must expose helper text as a tooltip.
+
+## Non-negotiables
+
+1. **Never raw `<input>` / `<select>` / `<textarea>`** in routes or feature components — use `TextField`, `SelectField`, or `FileField` from `@/components/ui/form-fields`, or `MediaUpload` with a required `tooltip` prop.
+2. **`tooltip` is required** (TypeScript-enforced on form field components) — short, plain-English guidance for venue staff.
+3. **Triple exposure** (all three):
+   - Native `title` on the control (hover fallback)
+   - `aria-describedby` → tooltip element id (screen readers)
+   - Visible **?** control (`FieldTooltipIcon`) beside the label — bubble shows on **? hover/focus only**, not when the field is focused
+4. **Copy lives in** `apps/web/src/content/field-tooltips.ts` — add new keys there; do not inline long tooltip strings in JSX.
+
+## Components
+
+| Component | Use for |
+| --------- | ------- |
+| `TextField` | `type="text"`, email, number, etc. |
+| `SelectField` | `<select>` dropdowns |
+| `FileField` | Visible file inputs — hidden `<input type="file">` + outline **Choose file** button (same affordance as `MediaUpload`) |
+| `MediaUpload` | Hidden file input + upload UX |
+| `FieldTooltipIcon` | Custom labels (only if wrapping a control manually) |
+
+## Adding a new field
+
+```tsx
+import { TextField } from '@/components/ui/form-fields';
+import { FIELD_TOOLTIPS } from '@/content/field-tooltips';
+
+// 1. Add copy to field-tooltips.ts
+// 2. Use the component:
+<TextField label="Lane" tooltip={FIELD_TOOLTIPS.lane} ... />
+```
+
+## Tooltip copy style
+
+- One or two sentences max.
+- Explain **what** the field is for and **any limits** (max length, file types, MB).
+- Venue-friendly tone; no jargon without a brief gloss.
+
+## Don't
+
+- Use placeholder text as the only help (placeholders ≠ tooltips).
+- Ship a bare native file input in the UI — always use the hidden input + visible button pattern.
+- Ship `title=""` or omit `aria-describedby`.
+- Add `@radix-ui/react-tooltip` unless explicitly requested — use shared `form-fields` pattern.
+
+## Docs
+
+Human index: [docs/FIELD-TOOLTIPS.md](../../docs/FIELD-TOOLTIPS.md)

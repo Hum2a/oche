@@ -1,3 +1,5 @@
+import { avatarSrcSet } from '@/lib/media-src';
+
 /** Player photo with responsive sizing, lazy load, and initials fallback. */
 export function PlayerAvatar({ name, photoUrl }: { name: string; photoUrl?: string | null }) {
   const initials = name
@@ -8,15 +10,18 @@ export function PlayerAvatar({ name, photoUrl }: { name: string; photoUrl?: stri
     .toUpperCase();
 
   if (photoUrl) {
+    const srcSet = avatarSrcSet(photoUrl);
     return (
       <img
         src={photoUrl}
+        srcSet={srcSet}
+        sizes={srcSet ? '40px' : undefined}
         alt=""
         width={40}
         height={40}
         loading="lazy"
         decoding="async"
-        className="h-10 w-10 rounded-full object-cover bg-[var(--color-line)]"
+        className="h-10 w-10 rounded-full object-cover bg-[var(--color-line)] oche-interactive transition-transform duration-[var(--duration-normal)] hover:scale-105"
       />
     );
   }

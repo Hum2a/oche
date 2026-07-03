@@ -1,47 +1,17 @@
-import { NavLink, Outlet } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
-
-const tabs = [
-  { to: '/', label: 'Live sessions', end: true },
-  { to: '/history', label: 'Match history', end: false },
-];
+import { AnimatedOutlet } from '@/components/motion/AnimatedOutlet';
+import { AppFooter } from '@/components/AppFooter';
+import { AppHeader } from '@/components/AppHeader';
+import { OfflineBanner } from '@/components/OfflineBanner';
 
 export default function App() {
   return (
-    <div className="min-h-svh">
-      <header className="border-b border-[var(--color-line)]">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
-          <div className="flex items-center gap-3">
-            <span className="score text-xl tracking-tight oche-line pb-1">OCHE</span>
-            <Button variant="outline" size="sm" className="hidden sm:inline-flex" asChild>
-              <a href="https://github.com/humza-butt/oche" target="_blank" rel="noreferrer">
-                Source
-              </a>
-            </Button>
-          </div>
-          <nav className="flex gap-1" aria-label="Primary">
-            {tabs.map((t) => (
-              <NavLink
-                key={t.to}
-                to={t.to}
-                end={t.end}
-                className={({ isActive }) =>
-                  cn(
-                    'rounded-md px-3 py-1.5 text-sm font-medium text-[var(--color-muted)] hover:text-[var(--color-chalk)]',
-                    isActive && 'bg-[var(--color-surface)] text-[var(--color-chalk)]',
-                  )
-                }
-              >
-                {t.label}
-              </NavLink>
-            ))}
-          </nav>
-        </div>
-      </header>
-      <main className="mx-auto max-w-5xl px-5 py-8">
-        <Outlet />
+    <div className="flex min-h-svh flex-col oche-enter-fade">
+      <OfflineBanner />
+      <AppHeader />
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-5">
+        <AnimatedOutlet />
       </main>
+      <AppFooter />
     </div>
   );
 }

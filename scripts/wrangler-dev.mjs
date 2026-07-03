@@ -21,6 +21,11 @@ const args = ['wrangler', 'dev', '--var', `DATABASE_URL:${databaseUrl}`];
 if (process.env.MEDIA_SIGNING_SECRET) {
   args.push('--var', `MEDIA_SIGNING_SECRET:${process.env.MEDIA_SIGNING_SECRET}`);
 }
+if (process.env.OCHE_JWT_SECRET) {
+  args.push('--var', `OCHE_JWT_SECRET:${process.env.OCHE_JWT_SECRET}`);
+} else {
+  args.push('--var', 'OCHE_JWT_SECRET:dev-jwt-secret-change-in-prod');
+}
 
 const child = spawn('npx', args, {
   cwd: apiDir,

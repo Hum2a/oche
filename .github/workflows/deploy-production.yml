@@ -1,20 +1,45 @@
-name: deploy-production
+name: Deploy production
+
 on:
-  push: { tags: ['v*'] }
-concurrency: { group: production, cancel-in-progress: false }
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
 env:
   CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
   CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
   DATABASE_URL_PROD: ${{ secrets.DATABASE_URL_PROD }}
+  VITE_API_BASE_PROD: https://oche-api.humza-butt.space
+
+permissions:
+  contents: read
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment: production # add a required-reviewer protection rule in GitHub
+    timeout-minutes: 30
+    environment: production
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version-file: .nvmrc, cache: npm }
-      - run: npm ci
-      - run: npm run db:migrate:prod
-      - run: npm run deploy -w apps/api -- --env production
-      - run: npm run build -w apps/web && npm run deploy:prod -w apps/web
+      - uses: ./.github/actions/setup
+
+      - name: Migrate Neon (production branch)
+        run: npm run db:migrate:prod
+
+      - name: Deploy API (Worker, env=production)
+        run: npm run deploy -w apps/api -- --env production
+
+      - name: Build & deploy web (Pages, production)
+        run: npm run build:web:prod && npm run deploy:prod -w apps/web
+
+      - name: Production URLs
+        run: |
+          {
+            echo "## Production deploy"
+            echo "- App: https://oche.humza-butt.space"
+            echo "- API: https://oche-api.humza-butt.space"
+          } >> "$GITHUB_STEP_SUMMARY"

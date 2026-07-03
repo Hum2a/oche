@@ -2,12 +2,20 @@
 
 A live scoreboard for competitive-socialising sessions (darts, golf, and friends): see players and scores update in real time, edit scores, browse past matches, and watch the game video. Built for the **501 Cloud Developer** take-home.
 
-[![ci](https://img.shields.io/badge/ci-passing-c6f135)](.github/workflows/ci.yml)
-[![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![env](https://img.shields.io/badge/env-staging%20%2B%20production-171b22)](docs/ENVIRONMENTS.md)
+[![CI](https://github.com/humza-butt/oche/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/humza-butt/oche/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/humza-butt/oche/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/humza-butt/oche/actions/workflows/codeql.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Node](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)](package.json)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
+[![Neon Postgres](https://img.shields.io/badge/Neon-Postgres-00E599?logo=postgresql&logoColor=white)](https://neon.tech/)
 
-- **Live:** https://oche.humza-butt.space · **Staging:** https://oche-staging.humza-butt.space
-- **API:** https://oche-api.humza-butt.space
+|                  |                                                                                                      |
+| ---------------- | ---------------------------------------------------------------------------------------------------- |
+| **Live app**     | https://oche.humza-butt.space                                                                        |
+| **Staging**      | https://oche-staging.humza-butt.space                                                                |
+| **API**          | https://oche-api.humza-butt.space · [OpenAPI `/docs`](https://oche.humza-butt.space/docs/)           |
+| **Contributing** | [CONTRIBUTING.md](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) |
 
 ## Stack
 
@@ -15,15 +23,25 @@ Vite + React 19 SPA (TanStack Query, Tailwind v4 + shadcn) · Hono on Cloudflare
 
 ## Quick start
 
+Works on **macOS, Linux, and Windows** (PowerShell). No `cp` or `psql` required — use the npm scripts.
+
 ```bash
-npm install
-cp .env.example .env                 # add Neon URLs (main + staging branches)
-npm run db:generate && npm run db:migrate
-psql "$DATABASE_URL" -f packages/db/migrations/zzzz_force_rls.sql   # FORCE RLS + grants
-npm run db:seed                      # two owners, for RLS isolation tests
-npm run dev                          # web :5173 + api :8787
-npm run db:rls:check                 # confirm RLS is enabled + forced everywhere
+npm run setup                  # install + .env / .dev.vars templates
+# Fill DATABASE_URL (+ DATABASE_URL_STAGING for deploy) in .env, then:
+npm run setup:dev-vars:sync    # sync secrets into apps/api/.dev.vars
+npm run db:prepare             # migrate + force-rls + seed (one command)
+npm run dev                    # web :5173 + api :8787
+npm run check                  # typecheck + lint + unit tests + bundle budget
+npm run db:rls:check           # confirm RLS is enabled + forced everywhere
 ```
+
+**First deploy to staging (full pipeline):**
+
+```bash
+npm run deploy:staging:full    # migrate + force-rls + rls check + seed + deploy
+```
+
+See [docs/ENVIRONMENTS.md](docs/ENVIRONMENTS.md) for staging vs production URLs and secrets.
 
 ## API
 
@@ -41,11 +59,11 @@ All bodies are Zod-validated (strict); errors return `{ error, issues? }`. Every
 
 ## Frontend performance optimisation
 
-Route-level code splitting (lazy routes); **TanStack Query** for caching, request dedupe, and **optimistic** score updates with rollback; match-history virtualization for long lists; responsive images (AVIF/WebP via `srcset`/`sizes`, `width`/`height` set to avoid layout shift, `loading="lazy"`, `decoding="async"`); video uses `preload="metadata"` only; `preconnect` to the media origin; a bundle-size budget enforced in CI (`npm run size`).
+Route-level code splitting (lazy routes); **TanStack Query** for caching, request dedupe, and **optimistic** score updates with rollback; **virtualised** history list (`@tanstack/react-virtual`) with cursor pagination; player avatars use **`srcset`** where the CDN supports it; fixed `width`/`height` to avoid layout shift; `loading="lazy"` + `decoding="async"`; video uses `preload="metadata"` only; a bundle-size budget enforced in CI (`npm run size`).
 
 ## Efficient handling of images & video
 
-Media lives in **R2** with immutable hashed keys and long cache lifetimes, served over Cloudflare's CDN with **zero egress fees**. Photos are delivered as responsive AVIF/WebP. Video is served with **HTTP byte-range** requests so seeking works without downloading the whole file, behind a **poster frame** and metadata-only preload; where an HLS rendition exists the player adapts and uses the **Media Capabilities API** to pick the best source, falling back to MP4. Posters + one HLS rendition are produced with FFmpeg (offline for the free tier; the production pipeline is an R2-event → Queue → Container job — see [docs/MEDIA.md](docs/MEDIA.md)). Private assets use signed, short-lived URLs.
+Media lives in **R2** with immutable hashed keys and long cache lifetimes, served over Cloudflare's CDN with **zero egress fees**. Player photos use responsive **`srcset`** (ui-avatars / R2); video is served with **HTTP byte-range** requests so seeking works without downloading the whole file, behind a **poster frame** and metadata-only preload; optional **HLS** when `hls_url` is set (offline FFmpeg script). Private R2 assets use signed, short-lived URLs.
 
 ## What I'd do differently at scale
 
@@ -66,4 +84,8 @@ Cursor pagination + composite indexes instead of `limit 50`; Postgres read repli
 
 ## Project layout & docs
 
-`apps/web` (SPA) · `apps/api` (Hono Worker + Durable Object) · `packages/db` (schema + RLS) · `packages/shared` (Zod + WS types) · `scripts` (DX) · `docs/` (ADRs, diagrams, deep-dives). Build it phase-by-phase with [docs/PROMPTS.md](docs/PROMPTS.md). License: MIT.
+`apps/web` (SPA) · `apps/api` (Hono Worker + Durable Object) · `packages/db` (schema + RLS) · `packages/shared` (Zod + WS types) · `scripts` (DX) · `docs/` (ADRs, diagrams, **[roadmap & checklists](docs/README.md)**). Build it phase-by-phase with [docs/PROMPTS.md](docs/PROMPTS.md).
+
+**Community:** [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [.github/SUPPORT.md](.github/SUPPORT.md) · [SECURITY.md](SECURITY.md)
+
+License: [MIT](LICENSE).

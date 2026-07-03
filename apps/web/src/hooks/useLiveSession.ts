@@ -13,6 +13,8 @@ export function useLiveSession(sessionId: string, onMessage: (m: WsMessage) => v
   const [connected, setConnected] = useState(false);
 
   useEffect(() => {
+    if (!sessionId) return;
+
     let ws: WebSocket | null = null;
     let closed = false;
     let retry = 0;
