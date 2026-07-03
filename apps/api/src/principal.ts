@@ -1,17 +1,8 @@
 import type { Context } from 'hono';
+import { DEMO_OWNERS } from '@oche/shared';
+import { resolveApiKeyOwner, type Db } from '@oche/db';
 import type { Env } from './env.js';
-
-/**
- * Resolve the request principal (owner id).
- *
- * TAKE-HOME STAND-IN: a signed `x-oche-owner` header / API key maps to an owner uuid.
- * PRODUCTION: verify a JWT (e.g. Neon Auth / OIDC) and read the subject; feed it to RLS
- * via `auth.user_id()` instead of the GUC. See docs/RLS.md.
- */
-const DEMO_OWNERS: Record<string, string> = {
-  'demo-key-a': '11111111-1111-1111-1111-111111111111',
-  'demo-key-b': '22222222-2222-2222-2222-222222222222',
-};
+import { verifyJwt } from './lib/jwt.js';
 
 function extraOwners(env: Env): Record<string, string> {
   if (!env.OCHE_API_KEYS) return {};
@@ -28,9 +19,43 @@ function extraOwners(env: Env): Record<string, string> {
   }
 }
 
-export function resolvePrincipal<E extends { Bindings: Env }>(c: Context<E>): string | null {
+async function ownerFromJwt(c: Context): Promise<string | null> {
+  const secret = (c.env as Env).OCHE_JWT_SECRET;
+  if (!secret) return null;
+
+  const auth = c.req.header('Authorization');
+  const bearer = auth?.startsWith('Bearer ') ? auth.slice(7) : null;
+  const queryToken = c.req.query('token');
+  const token = bearer ?? queryToken;
+  if (!token) return null;
+
+  const payload = await verifyJwt(token, secret);
+  return payload?.sub ?? null;
+}
+
+async function ownerFromApiKey(c: Context, db: Db | undefined, key: string): Promise<string | null> {
+  const owners: Record<string, string> = { ...DEMO_OWNERS, ...extraOwners(c.env as Env) };
+  if (owners[key]) return owners[key];
+  if (!db) return null;
+  return resolveApiKeyOwner(db, key);
+}
+
+/**
+ * Resolve the request principal (owner id).
+ *
+ * Order: Bearer JWT (or `?token=` for WebSockets) → `x-oche-owner` / `?key=` API key.
+ * API keys may be built-in demo keys, env JSON map, or hashed rows in `api_keys`.
+ *
+ * PRODUCTION upgrade: Neon JWT + `auth.user_id()` RLS — see docs/AUTH.md.
+ */
+export async function resolvePrincipal<E extends { Bindings: Env }>(
+  c: Context<E>,
+  db?: Db,
+): Promise<string | null> {
+  const fromJwt = await ownerFromJwt(c);
+  if (fromJwt) return fromJwt;
+
   const key = c.req.header('x-oche-owner') ?? c.req.query('key');
   if (!key) return null;
-  const owners = { ...DEMO_OWNERS, ...extraOwners(c.env) };
-  return owners[key] ?? null;
+  return ownerFromApiKey(c, db, key);
 }

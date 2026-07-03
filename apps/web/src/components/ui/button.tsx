@@ -4,13 +4,15 @@ import * as React from 'react';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-oche)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-canvas)] disabled:pointer-events-none disabled:opacity-50',
+  'oche-interactive oche-press inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-oche)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-canvas)] disabled:pointer-events-none disabled:opacity-50 active:scale-[0.92] active:brightness-95 active:transition-[transform,filter] active:duration-[var(--duration-instant)]',
   {
     variants: {
       variant: {
-        default: 'bg-[var(--color-oche)] text-black hover:bg-[var(--color-oche)]/90',
-        outline: 'border border-[var(--color-line)] bg-transparent hover:bg-[var(--color-surface)]',
-        ghost: 'hover:bg-[var(--color-surface)]',
+        default:
+          'bg-[var(--color-oche)] text-black shadow-sm hover:brightness-105 hover:shadow-[0_4px_14px_color-mix(in_srgb,var(--color-oche)_35%,transparent)]',
+        outline:
+          'border border-[var(--color-line)] bg-transparent hover:border-[var(--color-oche)]/40 hover:bg-[var(--color-surface)]',
+        ghost: 'hover:bg-[var(--color-surface)] hover:text-[var(--color-chalk)]',
       },
       size: {
         default: 'h-9 px-4 py-2',

@@ -10,16 +10,16 @@ Legend: `[x]` = implemented in repo (verify manually before interview). `[ ]` = 
 
 ### A1. Session overview (live screen)
 
-|     | Item                         | Where / how to verify                                                                                           |
-| --- | ---------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| [x] | React SPA                    | `apps/web` — Vite + React 19                                                                                    |
-| [x] | **Session ID visible** in UI | `SessionId` on Overview + SessionDetail — truncated UUID + copy button                                          |
-| [x] | Players: names + scores      | `apps/web/src/routes/Overview.tsx`                                                                              |
-| [x] | **Player photo** shown       | Seed sets `photoUrl` via ui-avatars; `PlayerAvatar` renders with srcset                                         |
-| [x] | Status (active / completed)  | Badge on Overview; detail on SessionDetail                                                                      |
-| [x] | Clean, responsive UI         | Tailwind, `max-w-5xl`, mobile nav — resize browser                                                              |
-| [x] | Update player scores         | +/- buttons → `PATCH /sessions/:id` + optimistic UI                                                             |
-| [x] | Real-time updates            | WebSocket via Durable Object + **5s polling fallback** when disconnected                                        |
+|     | Item                         | Where / how to verify                                                    |
+| --- | ---------------------------- | ------------------------------------------------------------------------ |
+| [x] | React SPA                    | `apps/web` — Vite + React 19                                             |
+| [x] | **Session ID visible** in UI | `SessionId` on Overview + SessionDetail — truncated UUID + copy button   |
+| [x] | Players: names + scores      | `apps/web/src/routes/Overview.tsx`                                       |
+| [x] | **Player photo** shown       | Seed sets `photoUrl` via ui-avatars; `PlayerAvatar` renders with srcset  |
+| [x] | Status (active / completed)  | Badge on Overview; detail on SessionDetail                               |
+| [x] | Clean, responsive UI         | Tailwind, `max-w-5xl`, mobile nav — resize browser                       |
+| [x] | Update player scores         | +/- buttons → `PATCH /sessions/:id` + optimistic UI                      |
+| [x] | Real-time updates            | WebSocket via Durable Object + **5s polling fallback** when disconnected |
 
 ### A2. Match history
 

@@ -1,0 +1,68 @@
+---
+description: Page load and route entry animations — stylish, professional, never abrupt
+globs: "apps/web/src/{routes,main.tsx,App.tsx,components/motion/**,components/ui/skeleton.tsx}"
+---
+# Page load motion
+
+Every route and async boundary must **arrive** — not pop in. Load states should feel deliberate and venue-dashboard polished (501 interview signal).
+
+## Non-negotiables
+
+1. **No bare loading copy** — never ship plain `"Loading…"` / `"Loading sessions…"` as the only UI. Use animated skeletons from `components/ui/skeleton.tsx` inside `.oche-enter-fade`.
+2. **Route transitions** — all primary content flows through `AnimatedOutlet` in `App.tsx`. Do not render `<Outlet />` directly without it.
+3. **Direction-aware slides** — nav tab changes slide horizontally (`oche-enter-forward` / `oche-enter-back`). Same-tab depth changes (e.g. history list → detail) slide forward/back via pathname length in `AnimatedOutlet`.
+4. **Lazy route chunks** — wrap lazy routes in `Suspense` with `RouteSkeleton` (or route-specific skeleton), not a spinner or text node.
+5. **Page root entrance** — top-level route content gets `.oche-enter-up` or inherits from `AnimatedOutlet`; section headers and primary panels should not appear without motion.
+6. **Data fetching** — `isLoading` from TanStack Query → matching skeleton component; `isRefetching` keeps content visible (no full-page flash).
+7. **Lists after load** — player rows, history items, timeline events use `.oche-stagger` on first paint.
+8. **Reduced motion** — `prefers-reduced-motion` in `index.css` zeroes animations; skeletons may remain static (no pulse override needed).
+
+## Layered load sequence (use this order)
+
+| Layer | When | Pattern |
+| ----- | ---- | ------- |
+| App shell | First paint | `App` root: `.oche-enter-fade` |
+| Route chunk | Lazy import | `Suspense` → `RouteSkeleton` + `.oche-enter-fade` |
+| Route body | Pathname change | `AnimatedOutlet` slide class from `lib/motion.ts` |
+| Nested panel | Tab / session switch | `AnimatedPanel` with index from `slideEnterClass()` |
+| API data | Query pending | Route-specific skeleton until `data` resolves |
+| Content lists | Data arrived | `.oche-stagger` on `<ul>` |
+
+## Adding a new route
+
+```tsx
+// main.tsx — lazy + Suspense
+const MyPage = lazy(() => import('./routes/MyPage').then((m) => ({ default: m.MyPage })));
+
+// router children
+{ path: 'my-page', element: <Page><MyPage /></Page> }
+
+// MyPage.tsx — root + query loading
+export function MyPage() {
+  const { data, isLoading } = useQuery(...);
+  if (isLoading) return <MyPageSkeleton />; // add to skeleton.tsx if new layout
+  return <section className="oche-enter-up">...</section>;
+}
+```
+
+Register a skeleton branch in `RouteSkeleton` if the layout differs from Overview/History/Detail.
+
+## Tone
+
+- **Stylish:** fade + subtle slide (18px), staggered lists, skeleton shapes that match final layout.
+- **Professional:** 280–420ms durations, `--ease-oche` only; no spinners, bounce, or full-screen overlays.
+- **Captivating but subtle:** motion supports the content; one primary entrance animation per navigation action.
+
+## Don't
+
+- Flash empty `<main>` while waiting for JS or data.
+- Remount the entire app shell on route change (animate outlet only).
+- Add page-load animation libraries (framer-motion, etc.) unless explicitly requested.
+- Skip skeletons because "it's fast locally" — reviewers on cold cache must still see polish.
+
+## Reference files
+
+- Tokens & keyframes: `apps/web/src/index.css`
+- Direction helpers: `apps/web/src/lib/motion.ts`
+- Outlet / panel / tabs: `apps/web/src/components/motion/`
+- General motion rules: **30-styling**

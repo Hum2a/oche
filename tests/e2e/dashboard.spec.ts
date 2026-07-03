@@ -53,7 +53,7 @@ test('score edit persists after reload', async ({ page }) => {
 
 test('match history navigates to a session and shows the video region', async ({ page }) => {
   await page.goto('/history');
-  await expect(page.getByText('Loading history')).toBeHidden({ timeout: 20_000 });
+  await expect(page.getByLabel('Match history')).toBeVisible({ timeout: 20_000 });
   await page.locator('main ul a').first().click();
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 20_000 });
   await expect(page.locator('video, p').filter({ hasText: /video/i })).toBeVisible();

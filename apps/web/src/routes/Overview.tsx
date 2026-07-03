@@ -1,38 +1,82 @@
 import type { Session } from '@oche/shared';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { AnimatedPanel } from '@/components/motion/AnimatedPanel';
+import { GameGuideCard } from '@/components/GameGuideCard';
+import { AnimatedScore } from '@/components/AnimatedScore';
 import { PlayerAvatar } from '@/components/PlayerAvatar';
+import { ScoreStepButton } from '@/components/ScoreStepButton';
+import { resolveGameId } from '@/content/game-guides';
+import { QueryEmpty, QueryError } from '@/components/QueryFeedback';
 import { SessionId } from '@/components/SessionId';
+import { SessionPicker } from '@/components/SessionPicker';
+import { Button } from '@/components/ui/button';
+import { SessionOverviewSkeleton } from '@/components/ui/skeleton';
 import { useLiveSession } from '@/hooks/useLiveSession';
 import { api } from '@/lib/api';
-import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
-/** Primary screen: the most recent active session with editable, live scores. */
+/** Primary screen: active sessions with picker, editable live scores, and end-session. */
 export function Overview() {
-  const { data, isLoading, error } = useQuery({ queryKey: ['sessions'], queryFn: api.listSessions });
-  const firstActive = data?.data.find((s) => s.status === 'active') ?? data?.data[0];
+  const { data, isLoading, error, refetch, isRefetching } = useQuery({
+    queryKey: ['sessions'],
+    queryFn: () => api.listSessions(),
+  });
 
-  if (isLoading) return <p className="text-[var(--color-muted)]">Loading sessions…</p>;
-  if (error)
-    return <p className="text-[var(--color-amber)]">Couldn’t load sessions. Check the API is running.</p>;
-  if (!firstActive)
+  const activeSessions = useMemo(() => data?.data.filter((s) => s.status === 'active') ?? [], [data?.data]);
+
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+
+  const panelId = useMemo(() => {
+    if (!activeSessions.length) return null;
+    if (selectedId && activeSessions.some((s) => s.id === selectedId)) return selectedId;
+    return activeSessions[0]!.id;
+  }, [activeSessions, selectedId]);
+
+  if (isLoading) return <SessionOverviewSkeleton />;
+  if (error) {
     return (
-      <section className="grid gap-4">
-        <p className="text-[var(--color-muted)]">No sessions yet.</p>
-        <Button asChild>
-          <Link to="/sessions/new">Create a session</Link>
-        </Button>
-      </section>
+      <QueryError
+        message="Couldn’t load sessions. Check the API is running."
+        onRetry={() => void refetch()}
+        retrying={isRefetching}
+      />
     );
+  }
+  if (!activeSessions.length) {
+    return (
+      <QueryEmpty
+        title="No active sessions"
+        hint="Start a new game or pick one from match history."
+        action={
+          <Button asChild>
+            <Link to="/sessions/new">Create a session</Link>
+          </Button>
+        }
+      />
+    );
+  }
 
-  return <SessionPanel id={firstActive.id} />;
+  if (!panelId) return <SessionOverviewSkeleton />;
+
+  return (
+    <>
+      {activeSessions.length > 1 ? (
+        <SessionPicker sessions={activeSessions} selectedId={panelId} onSelect={setSelectedId} />
+      ) : null}
+      <AnimatedPanel panelKey={panelId} index={activeSessions.findIndex((s) => s.id === panelId)}>
+        <SessionPanel id={panelId} />
+      </AnimatedPanel>
+    </>
+  );
 }
 
 function SessionPanel({ id }: { id: string }) {
   const qc = useQueryClient();
   const [pulse, setPulse] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [ending, setEnding] = useState(false);
 
   const { connected } = useLiveSession(id, (m) => {
     if (m.type === 'score') {
@@ -42,10 +86,17 @@ function SessionPanel({ id }: { id: string }) {
     if (m.type === 'status') {
       qc.invalidateQueries({ queryKey: ['session', id] });
       qc.invalidateQueries({ queryKey: ['sessions'] });
+      qc.invalidateQueries({ queryKey: ['sessions', 'history'] });
     }
   });
 
-  const { data: session } = useQuery({
+  const {
+    data: session,
+    isLoading,
+    error,
+    refetch,
+    isRefetching,
+  } = useQuery({
     queryKey: ['session', id],
     queryFn: () => api.getSession(id),
     refetchInterval: connected ? false : 5_000,
@@ -71,11 +122,34 @@ function SessionPanel({ id }: { id: string }) {
     }
   }
 
-  if (!session) return null;
+  async function endSession() {
+    setSaveError(null);
+    setEnding(true);
+    try {
+      await api.patchSession(id, { status: 'completed' });
+      await qc.invalidateQueries({ queryKey: ['sessions'] });
+      await qc.invalidateQueries({ queryKey: ['sessions', 'history'] });
+    } catch {
+      setSaveError('Could not end session — try again.');
+    } finally {
+      setEnding(false);
+    }
+  }
+
+  if (isLoading) return <SessionOverviewSkeleton />;
+  if (error || !session) {
+    return (
+      <QueryError
+        message="Couldn’t load this session."
+        onRetry={() => void refetch()}
+        retrying={isRefetching}
+      />
+    );
+  }
 
   return (
     <section>
-      <div className="mb-6 flex items-baseline justify-between gap-4">
+      <div className="mb-6 flex flex-wrap items-start justify-between gap-4 oche-enter-up">
         <div>
           <h1 className="text-2xl font-semibold">{session.title}</h1>
           <SessionId id={session.id} />
@@ -83,9 +157,16 @@ function SessionPanel({ id }: { id: string }) {
             {connected ? 'Live' : 'Polling every 5s (WebSocket reconnecting…)'}
           </p>
         </div>
-        <span className="rounded-full bg-[var(--color-surface)] px-3 py-1 text-xs uppercase tracking-wide text-[var(--color-muted)]">
-          {session.status}
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-full bg-[var(--color-surface)] px-3 py-1 text-xs uppercase tracking-wide text-[var(--color-muted)]">
+            {session.status}
+          </span>
+          {session.status === 'active' ? (
+            <Button variant="outline" size="sm" onClick={() => void endSession()} disabled={ending}>
+              {ending ? 'Ending…' : 'End session'}
+            </Button>
+          ) : null}
+        </div>
       </div>
 
       {saveError ? (
@@ -94,49 +175,41 @@ function SessionPanel({ id }: { id: string }) {
         </p>
       ) : null}
 
-      <ul className="grid gap-3" aria-live="polite" aria-atomic="false">
+      <GameGuideCard
+        gameId={resolveGameId(session.title)}
+        defaultOpen={session.status === 'active'}
+        className="mb-6"
+      />
+
+      <ul className="oche-stagger grid gap-3" aria-live="polite" aria-atomic="false">
         {session.players.map((p) => (
-          <li key={p.id} className={cnPulse(pulse === p.id)}>
+          <li
+            key={p.id}
+            className={cn(
+              'oche-surface oche-lift flex items-center justify-between rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-3',
+              pulse === p.id && 'oche-score-pulse',
+            )}
+          >
             <span className="flex items-center gap-3">
               <PlayerAvatar name={p.name} photoUrl={p.photoUrl} />
               <span className="font-medium">{p.name}</span>
             </span>
             <span className="flex items-center gap-3">
-              <button
-                type="button"
-                className="h-8 w-8 rounded-md bg-[var(--color-line)]"
-                aria-label={`Decrease ${p.name}`}
+              <ScoreStepButton
+                direction="down"
+                label={`Decrease ${p.name}`}
                 onClick={() => bump(p.id, -1, session)}
-              >
-                −
-              </button>
-              <span className="score min-w-14 text-right text-3xl" aria-label={`${p.name} score`}>
-                {p.score}
-              </span>
-              <button
-                type="button"
-                className="h-8 w-8 rounded-md bg-[var(--color-oche)] text-black"
-                aria-label={`Increase ${p.name}`}
+              />
+              <AnimatedScore value={p.score} className="min-w-14 text-3xl" aria-label={`${p.name} score`} />
+              <ScoreStepButton
+                direction="up"
+                label={`Increase ${p.name}`}
                 onClick={() => bump(p.id, 1, session)}
-              >
-                +
-              </button>
+              />
             </span>
           </li>
         ))}
       </ul>
     </section>
   );
-}
-
-function cnPulse(active: boolean) {
-  const motion =
-    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      ? ''
-      : 'transition-colors duration-300';
-  return [
-    'flex items-center justify-between rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-3',
-    motion,
-    active ? 'border-[var(--color-oche)]' : '',
-  ].join(' ');
 }

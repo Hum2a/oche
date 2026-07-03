@@ -6,7 +6,14 @@ export default defineConfig({
   timeout: 45_000,
   retries: 1,
   workers: 1,
-  use: { baseURL: 'http://localhost:5173' },
+  snapshotPathTemplate: '{testDir}/{testFileDir}/__snapshots__/{testFileName}-snapshots/{arg}{ext}',
+  use: {
+    baseURL: 'http://localhost:5173',
+    viewport: { width: 1280, height: 720 },
+  },
+  expect: {
+    toHaveScreenshot: { maxDiffPixelRatio: 0.02 },
+  },
   webServer: [
     {
       command: 'node scripts/wrangler-dev.mjs',

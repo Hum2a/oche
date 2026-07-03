@@ -4,4 +4,6 @@ globs: "apps/web/**/*.{ts,tsx}"
 ---
 - Semantic HTML; correct heading levels; visible focus (the oche outline).
 - Score controls are labelled; a polite live region announces score changes.
-- Respect prefers-reduced-motion. axe must report zero violations in CI.
+- Every text/select/file field has a tooltip (`title` + `aria-describedby` + `FieldTooltipIcon`) — see **33-field-tooltips**.
+- Respect prefers-reduced-motion — motion tokens in `index.css` disable animations/transitions when set; never override in components.
+- axe must report zero violations in CI.

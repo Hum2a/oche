@@ -15,14 +15,25 @@ Vite + React 19 SPA (TanStack Query, Tailwind v4 + shadcn) · Hono on Cloudflare
 
 ## Quick start
 
+Works on **macOS, Linux, and Windows** (PowerShell). No `cp` or `psql` required — use the npm scripts.
+
 ```bash
 npm run setup                  # install + .env / .dev.vars templates
-# Fill DATABASE_URL in .env, then:
-npm run setup:dev-vars:sync
-npm run db:prepare             # migrate + force-rls + seed
+# Fill DATABASE_URL (+ DATABASE_URL_STAGING for deploy) in .env, then:
+npm run setup:dev-vars:sync    # sync secrets into apps/api/.dev.vars
+npm run db:prepare             # migrate + force-rls + seed (one command)
 npm run dev                    # web :5173 + api :8787
+npm run check                  # typecheck + lint + unit tests + bundle budget
 npm run db:rls:check           # confirm RLS is enabled + forced everywhere
 ```
+
+**First deploy to staging (full pipeline):**
+
+```bash
+npm run deploy:staging:full    # migrate + force-rls + rls check + seed + deploy
+```
+
+See [docs/ENVIRONMENTS.md](docs/ENVIRONMENTS.md) for staging vs production URLs and secrets.
 
 ## API
 
@@ -40,7 +51,7 @@ All bodies are Zod-validated (strict); errors return `{ error, issues? }`. Every
 
 ## Frontend performance optimisation
 
-Route-level code splitting (lazy routes); **TanStack Query** for caching, request dedupe, and **optimistic** score updates with rollback; **virtualize** the history list when it grows past ~50 rows (see [PERFORMANCE.md](docs/PERFORMANCE.md)); player avatars use **`srcset`** where the CDN supports it; fixed `width`/`height` to avoid layout shift; `loading="lazy"` + `decoding="async"`; video uses `preload="metadata"` only; a bundle-size budget enforced in CI (`npm run size`).
+Route-level code splitting (lazy routes); **TanStack Query** for caching, request dedupe, and **optimistic** score updates with rollback; **virtualised** history list (`@tanstack/react-virtual`) with cursor pagination; player avatars use **`srcset`** where the CDN supports it; fixed `width`/`height` to avoid layout shift; `loading="lazy"` + `decoding="async"`; video uses `preload="metadata"` only; a bundle-size budget enforced in CI (`npm run size`).
 
 ## Efficient handling of images & video
 

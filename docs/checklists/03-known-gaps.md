@@ -8,13 +8,13 @@ Priority: 🔴 fix/explain before demo · 🟡 should fix if time · 🟢 defer 
 
 ## UI vs homework spec
 
-| Pri | Issue                       | Detail                                        | Action                                                                                               |
-| --- | --------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| ✅  | ~~Session ID not shown~~    | Fixed: `SessionId` on Overview + SessionDetail | —                                                                                                    |
-| ✅  | ~~Player photos empty~~     | Fixed: ui-avatars URLs in seed                 | Re-run `npm run db:seed` if DB predates change                                                       |
-| ✅  | ~~No “create session” UI~~  | Fixed: `/sessions/new` form                    | —                                                                                                    |
-| 🟡  | No session picker           | Overview always uses first active session     | **Fix:** dropdown if multiple actives                                                                |
-| 🟡  | Can’t mark completed in UI  | PATCH supports `status`                       | **Fix:** “End session” button                                                                        |
+| Pri | Issue                      | Detail                                         | Action                                         |
+| --- | -------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| ✅  | ~~Session ID not shown~~   | Fixed: `SessionId` on Overview + SessionDetail | —                                              |
+| ✅  | ~~Player photos empty~~    | Fixed: ui-avatars URLs in seed                 | Re-run `npm run db:seed` if DB predates change |
+| ✅  | ~~No “create session” UI~~ | Fixed: `/sessions/new` form                    | —                                              |
+| 🟡  | No session picker          | Fixed: tabs when multiple actives              | —                                              |
+| 🟡  | Can’t mark completed in UI | Fixed: “End session” on Overview               | —                                              |
 
 ---
 
@@ -22,14 +22,14 @@ Priority: 🔴 fix/explain before demo · 🟡 should fix if time · 🟢 defer 
 
 Claims in README, PERFORMANCE, MEDIA that are **design or partial** — don’t overstate in interview.
 
-| Pri | Claim                              | Reality                                        | Action                                                                                |
-| --- | ---------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------- |
-| 🔴  | History list “virtualization”      | Not implemented (`History.tsx` maps all rows)  | **Fix** with `@tanstack/react-virtual` · **Or edit** README to say “planned at scale” |
-| ✅  | ~~Photos: srcset~~                 | Fixed: `media-src.ts` + `PlayerAvatar` srcset  | —                                                                                     |
-| 🟡  | `preconnect` to media origin       | Only Google Fonts in `index.html`              | **Fix:** preconnect to API/R2 domain in prod build                                    |
-| 🟡  | Media Capabilities API for video   | `SessionDetail` uses static `<source>`         | **Fix** or **edit** MEDIA.md                                                          |
-| 🟡  | HLS renditions                     | Schema + `<source>` support; seed has MP4 only | **Explain:** offline `transcode-local.mjs` path                                       |
-| 🟢  | Queue + Container transcoding      | Documented as paid-tier design                 | OK as “at scale”                                                                      |
+| Pri | Claim                             | Reality                                        | Action                                          |
+| --- | --------------------------------- | ---------------------------------------------- | ----------------------------------------------- |
+| ✅  | ~~History list “virtualization”~~ | Fixed: `@tanstack/react-virtual` on History    | —                                               |
+| ✅  | ~~Photos: srcset~~                | Fixed: `media-src.ts` + `PlayerAvatar` srcset  | —                                               |
+| ✅  | ~~`preconnect` to media origin~~  | Fixed: Vite injects API + ui-avatars at build  | —                                               |
+| ✅  | ~~Media Capabilities API~~        | Fixed: `SessionVideo` ranks sources            | —                                               |
+| 🟡  | HLS renditions                    | Schema + `<source>` support; seed has MP4 only | **Explain:** offline `transcode-local.mjs` path |
+| 🟢  | Queue + Container transcoding     | Documented as paid-tier design                 | OK as “at scale”                                |
 
 ---
 
