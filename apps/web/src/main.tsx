@@ -1,12 +1,23 @@
-import { QueryClientProvider } from '@tanstack/react-query';
+import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
+import { createSyncStoragePersister } from '@tanstack/query-sync-storage-persister';
 import { lazy, Suspense } from 'react';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import { RouteSkeleton } from '@/components/motion/RouteSkeleton';
 import App from './App';
+import './i18n';
 import './index.css';
-import { queryClient } from './lib/query';
+import { initAnalytics } from './lib/analytics';
+import { queryClient, shouldPersistQueryKey } from './lib/query';
+import { AuthProvider } from './lib/auth';
+
+initAnalytics();
+
+const persister = createSyncStoragePersister({
+  storage: window.localStorage,
+  key: 'oche-query-cache',
+});
 
 const Overview = lazy(() => import('./routes/Overview').then((m) => ({ default: m.Overview })));
 const History = lazy(() => import('./routes/History').then((m) => ({ default: m.History })));
@@ -16,6 +27,7 @@ const CreateSession = lazy(() =>
 const SessionDetail = lazy(() =>
   import('./routes/SessionDetail').then((m) => ({ default: m.SessionDetail })),
 );
+const ApiKeys = lazy(() => import('./routes/ApiKeys').then((m) => ({ default: m.ApiKeys })));
 
 function Page({ children }: { children: React.ReactNode }) {
   return <Suspense fallback={<RouteSkeleton />}>{children}</Suspense>;
@@ -58,14 +70,33 @@ const router = createBrowserRouter([
           </Page>
         ),
       },
+      {
+        path: 'settings/keys',
+        element: (
+          <Page>
+            <ApiKeys />
+          </Page>
+        ),
+      },
     ],
   },
 ]);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
-    </QueryClientProvider>
+    <PersistQueryClientProvider
+      client={queryClient}
+      persistOptions={{
+        persister,
+        maxAge: 1000 * 60 * 60 * 24,
+        dehydrateOptions: {
+          shouldDehydrateQuery: (q) => shouldPersistQueryKey(q.queryKey),
+        },
+      }}
+    >
+      <AuthProvider>
+        <RouterProvider router={router} />
+      </AuthProvider>
+    </PersistQueryClientProvider>
   </StrictMode>,
 );

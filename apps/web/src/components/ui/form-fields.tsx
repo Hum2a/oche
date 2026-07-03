@@ -1,4 +1,5 @@
-import { useId } from 'react';
+import { useId, useRef, useState } from 'react';
+import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 const inputClass =
@@ -75,19 +76,36 @@ export type SelectFieldProps = Omit<React.SelectHTMLAttributes<HTMLSelectElement
   label: string;
   tooltip: string;
   children: React.ReactNode;
+  /** Hide visible label (keep tooltip + aria). */
+  hideLabel?: boolean;
 };
 
-export function SelectField({ label, tooltip, id, className, children, ...props }: SelectFieldProps) {
+export function SelectField({
+  label,
+  tooltip,
+  id,
+  className,
+  children,
+  hideLabel,
+  ...props
+}: SelectFieldProps) {
   const uid = useId();
   const selectId = id ?? uid;
   const tipId = `${selectId}-tip`;
 
   return (
     <div className="field-root grid gap-1.5 text-sm">
-      <FieldLabelRow label={label} tooltip={tooltip} htmlFor={selectId} tipId={tipId} />
+      {hideLabel ? (
+        <span className="sr-only">
+          <FieldLabelRow label={label} tooltip={tooltip} htmlFor={selectId} tipId={tipId} />
+        </span>
+      ) : (
+        <FieldLabelRow label={label} tooltip={tooltip} htmlFor={selectId} tipId={tipId} />
+      )}
       <select
         id={selectId}
         title={tooltip}
+        aria-label={hideLabel ? label : undefined}
         aria-describedby={tipId}
         className={cn(inputClass, className)}
         {...props}
@@ -103,20 +121,55 @@ export type FileFieldProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, '
   tooltip: string;
 };
 
-export function FileField({ label, tooltip, id, className, ...props }: FileFieldProps) {
+export function FileField({ label, tooltip, id, className, onChange, disabled, ...props }: FileFieldProps) {
   const uid = useId();
   const inputId = id ?? uid;
   const tipId = `${inputId}-tip`;
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [fileName, setFileName] = useState<string | null>(null);
+
+  function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    setFileName(file?.name ?? null);
+    onChange?.(e);
+  }
 
   return (
-    <div className="field-root grid gap-1.5 text-xs text-[var(--color-muted)]">
+    <div className={cn('field-root grid gap-1.5 text-sm', className)}>
       <FieldLabelRow label={label} tooltip={tooltip} htmlFor={inputId} tipId={tipId} />
+      <div className="flex flex-wrap items-center gap-2">
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="oche-press shrink-0"
+          title={tooltip}
+          aria-describedby={tipId}
+          disabled={disabled}
+          onClick={() => inputRef.current?.click()}
+        >
+          {fileName ? 'Change file' : 'Choose file'}
+        </Button>
+        <span
+          className={cn(
+            'min-w-0 truncate text-xs',
+            fileName ? 'text-[var(--color-chalk)]' : 'text-[var(--color-muted)]',
+          )}
+          title={fileName ?? undefined}
+        >
+          {fileName ?? 'No file chosen'}
+        </span>
+      </div>
       <input
+        ref={inputRef}
         id={inputId}
         type="file"
         title={tooltip}
         aria-describedby={tipId}
-        className={cn('block w-full text-xs', className)}
+        aria-label={label}
+        disabled={disabled}
+        className="sr-only"
+        onChange={handleChange}
         {...props}
       />
     </div>

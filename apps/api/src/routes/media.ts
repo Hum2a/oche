@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { buildMediaKey } from '../lib/media-keys.js';
 import { parseRangeHeader, validateUpload } from '../lib/media-policy.js';
 import { buildSignedMediaUrl, verifyMediaKey } from '../lib/signed-url.js';
+import { getDb } from '../lib/db.js';
 import { resolvePrincipal } from '../principal.js';
 import type { Env } from '../env.js';
 
@@ -9,7 +10,7 @@ const media = new Hono<{ Bindings: Env }>();
 
 /** Upload photo/video to R2 (immutable hashed key). Requires principal header. */
 media.post('/upload', async (c) => {
-  const ownerId = resolvePrincipal(c);
+  const ownerId = await resolvePrincipal(c, getDb(c.env));
   if (!ownerId) return c.json({ error: 'Unauthorised' }, 401);
 
   const mime = c.req.header('content-type')?.split(';')[0]?.trim() ?? '';

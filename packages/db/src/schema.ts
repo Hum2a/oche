@@ -105,4 +105,38 @@ export const scoreEvents = pgTable(
   },
 ).enableRLS();
 
-export const schema = { sessions, players, scoreEvents };
+/** Hashed venue API keys — lookup via `app.api_key_hash` GUC (see resolveApiKeyOwner). */
+export const apiKeys = pgTable(
+  'api_keys',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    ownerId: uuid('owner_id').notNull(),
+    label: text('label').notNull(),
+    keyHash: text('key_hash').notNull().unique(),
+    keyPrefix: text('key_prefix').notNull(),
+    revokedAt: timestamp('revoked_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('api_keys_owner_idx').on(t.ownerId),
+    pgPolicy('api_keys_select', {
+      for: 'select',
+      to: ocheApp,
+      using: sql`${t.ownerId} = ${currentOwner} OR (${t.keyHash} = current_setting('app.api_key_hash', true) AND ${t.revokedAt} IS NULL)`,
+    }),
+    pgPolicy('api_keys_insert', {
+      for: 'insert',
+      to: ocheApp,
+      withCheck: sql`${t.ownerId} = ${currentOwner}`,
+    }),
+    pgPolicy('api_keys_update', {
+      for: 'update',
+      to: ocheApp,
+      using: sql`${t.ownerId} = ${currentOwner}`,
+      withCheck: sql`${t.ownerId} = ${currentOwner}`,
+    }),
+    pgPolicy('api_keys_delete', { for: 'delete', to: ocheApp, using: sql`${t.ownerId} = ${currentOwner}` }),
+  ],
+).enableRLS();
+
+export const schema = { sessions, players, scoreEvents, apiKeys };

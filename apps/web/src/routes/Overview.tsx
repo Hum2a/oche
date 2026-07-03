@@ -28,14 +28,10 @@ export function Overview() {
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (!activeSessions.length) {
-      setSelectedId(null);
-      return;
-    }
-    if (!selectedId || !activeSessions.some((s) => s.id === selectedId)) {
-      setSelectedId(activeSessions[0]!.id);
-    }
+  const panelId = useMemo(() => {
+    if (!activeSessions.length) return null;
+    if (selectedId && activeSessions.some((s) => s.id === selectedId)) return selectedId;
+    return activeSessions[0]!.id;
   }, [activeSessions, selectedId]);
 
   if (isLoading) return <SessionOverviewSkeleton />;
@@ -62,13 +58,15 @@ export function Overview() {
     );
   }
 
+  if (!panelId) return <SessionOverviewSkeleton />;
+
   return (
     <>
       {activeSessions.length > 1 ? (
-        <SessionPicker sessions={activeSessions} selectedId={selectedId!} onSelect={setSelectedId} />
+        <SessionPicker sessions={activeSessions} selectedId={panelId} onSelect={setSelectedId} />
       ) : null}
-      <AnimatedPanel panelKey={selectedId!} index={activeSessions.findIndex((s) => s.id === selectedId)}>
-        <SessionPanel id={selectedId!} />
+      <AnimatedPanel panelKey={panelId} index={activeSessions.findIndex((s) => s.id === panelId)}>
+        <SessionPanel id={panelId} />
       </AnimatedPanel>
     </>
   );

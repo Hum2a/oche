@@ -1,5 +1,6 @@
+import { getAuthHeaders } from './auth-store';
+
 const BASE = import.meta.env.VITE_API_BASE ?? 'http://localhost:8787';
-const OWNER_HEADER = 'demo-key-a';
 
 export type UploadResult = { key: string; kind: 'photo' | 'video'; url: string };
 export type UploadProgress = { loaded: number; total: number; percent: number };
@@ -13,7 +14,8 @@ export function uploadMedia(
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${BASE}/media/upload`);
     xhr.setRequestHeader('content-type', file.type);
-    xhr.setRequestHeader('x-oche-owner', OWNER_HEADER);
+    const authHeaders = getAuthHeaders();
+    for (const [k, v] of Object.entries(authHeaders)) xhr.setRequestHeader(k, v);
 
     const onAbort = () => xhr.abort();
     opts?.signal?.addEventListener('abort', onAbort, { once: true });
