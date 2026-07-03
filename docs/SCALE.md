@@ -53,14 +53,31 @@ Full pipeline design in [MEDIA.md](./MEDIA.md#production-queue--container-pipeli
 | `CACHE`        | KV             | Session list cache        |
 | `HYPERDRIVE`   | Hyperdrive     | Pooled Postgres (primary) |
 
-Create KV for deploy:
+Create KV for deploy (**run from `apps/api`** — that is where `wrangler.toml` lives):
 
 ```bash
+cd apps/api
 npx wrangler kv namespace create oche-cache-staging --env staging
 npx wrangler kv namespace create oche-cache-prod --env production
 ```
 
-Update `id` in `apps/api/wrangler.toml` for each env.
+Copy each returned `id` into `apps/api/wrangler.toml` under `[[env.staging.kv_namespaces]]` and `[[env.production.kv_namespaces]]`.
+
+**Local dev:** no Cloudflare KV needed — `wrangler dev` simulates the namespace using the placeholder `id` in the root `[[kv_namespaces]]` block.
+
+**If you see `Authentication error [code: 10000]`:** your `CLOUDFLARE_API_TOKEN` is missing or lacks permission. Create a token at [Cloudflare API tokens](https://dash.cloudflare.com/profile/api-tokens) with at least:
+
+- **Account** → Workers KV Storage → **Edit**
+- **Account** → Workers Scripts → **Edit** (for deploy)
+
+Set in the repo root `.env` (or your shell):
+
+```
+CLOUDFLARE_ACCOUNT_ID=...
+CLOUDFLARE_API_TOKEN=...
+```
+
+Then retry from `apps/api`.
 
 ## Cursor rule
 
