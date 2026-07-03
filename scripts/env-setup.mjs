@@ -22,7 +22,7 @@ const TARGETS = {
     label: 'apps/api/.dev.vars',
     dest: resolve(repoRoot, 'apps/api/.dev.vars'),
     example: resolve(repoRoot, 'apps/api/.dev.vars.example'),
-    syncFromEnv: ['DATABASE_URL', 'MEDIA_SIGNING_SECRET'],
+    syncFromEnv: ['DATABASE_URL', 'MEDIA_SIGNING_SECRET', 'OCHE_JWT_SECRET'],
   },
 };
 
