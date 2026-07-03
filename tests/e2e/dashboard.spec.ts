@@ -8,9 +8,7 @@ async function waitForLiveBoard(page: Page) {
 }
 
 test.beforeAll(async ({ request }) => {
-  await expect
-    .poll(async () => (await request.get(`${API}/health`)).ok(), { timeout: 30_000 })
-    .toBeTruthy();
+  await expect.poll(async () => (await request.get(`${API}/health`)).ok(), { timeout: 30_000 }).toBeTruthy();
   const res = await request.get(`${API}/sessions`, { headers: { 'x-oche-owner': 'demo-key-a' } });
   expect(res.ok()).toBeTruthy();
 });
@@ -41,7 +39,10 @@ test('score edit persists after reload', async ({ page }) => {
   const patchDone = page.waitForResponse(
     (r) => r.url().includes('/sessions/') && r.request().method() === 'PATCH' && r.ok(),
   );
-  await page.getByRole('button', { name: /Increase/i }).first().click();
+  await page
+    .getByRole('button', { name: /Increase/i })
+    .first()
+    .click();
   await patchDone;
   await expect(score).toHaveText(String(before + 1));
 
@@ -52,7 +53,7 @@ test('score edit persists after reload', async ({ page }) => {
 
 test('match history navigates to a session and shows the video region', async ({ page }) => {
   await page.goto('/history');
-  await expect(page.getByText('Loading history')).toBeHidden({ timeout: 20_000 });
+  await expect(page.getByLabel('Match history')).toBeVisible({ timeout: 20_000 });
   await page.locator('main ul a').first().click();
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 20_000 });
   await expect(page.locator('video, p').filter({ hasText: /video/i })).toBeVisible();
@@ -76,7 +77,10 @@ test('two tabs receive live score updates', async ({ browser }) => {
   const patchDone = pageA.waitForResponse(
     (r) => r.url().includes('/sessions/') && r.request().method() === 'PATCH' && r.ok(),
   );
-  await pageA.getByRole('button', { name: /Increase/i }).first().click();
+  await pageA
+    .getByRole('button', { name: /Increase/i })
+    .first()
+    .click();
   await patchDone;
   await expect(scoreA).toHaveText(String(before + 1));
   await expect(scoreB).toHaveText(String(before + 1), { timeout: 10_000 });

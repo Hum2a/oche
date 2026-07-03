@@ -9,6 +9,11 @@ import { players, scoreEvents, sessions } from './schema.js';
 const OWNER_A = '11111111-1111-1111-1111-111111111111';
 const OWNER_B = '22222222-2222-2222-2222-222222222222';
 
+function playerPhotoUrl(name: string): string {
+  const q = new URLSearchParams({ name, size: '128', background: 'c6f135', color: '171b22', bold: 'true' });
+  return `https://ui-avatars.com/api/?${q}`;
+}
+
 async function main() {
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error('DATABASE_URL is required for seeding');
@@ -80,7 +85,7 @@ async function main() {
       const score = Math.floor(Math.random() * 180);
       const [p] = await db
         .insert(players)
-        .values({ sessionId: s!.id, name, score, position: pos++ })
+        .values({ sessionId: s!.id, name, score, position: pos++, photoUrl: playerPhotoUrl(name) })
         .returning();
       await db.insert(scoreEvents).values({ playerId: p!.id, delta: score, newScore: score });
     }
