@@ -20,16 +20,17 @@ Central index for the **501 Cloud Developer** take-home. Start here before imple
 
 ## Architecture & design
 
-| Doc                                   | Topic                          |
-| ------------------------------------- | ------------------------------ |
-| [ARCHITECTURE.md](../ARCHITECTURE.md) | System overview                |
-| [SECURITY.md](../SECURITY.md)         | Threat model + controls        |
-| [RLS.md](./RLS.md)                    | Row-level security             |
-| [PERFORMANCE.md](./PERFORMANCE.md)    | Frontend + backend perf notes  |
-| [MEDIA.md](./MEDIA.md)                | Images, video, R2, transcoding |
-| [ENVIRONMENTS.md](./ENVIRONMENTS.md)  | Staging vs production          |
-| [DEPLOYMENT.md](./DEPLOYMENT.md)      | One-time Cloudflare setup      |
-| [RUNBOOK.md](./RUNBOOK.md)            | Ops troubleshooting            |
+| Doc                                   | Topic                               |
+| ------------------------------------- | ----------------------------------- |
+| [ARCHITECTURE.md](../ARCHITECTURE.md) | System overview                     |
+| [SECURITY.md](../SECURITY.md)         | Threat model + controls             |
+| [RLS.md](./RLS.md)                    | Row-level security                  |
+| [PERFORMANCE.md](./PERFORMANCE.md)    | Frontend + backend perf notes       |
+| [MEDIA.md](./MEDIA.md)                | Images, video, R2, transcoding      |
+| [GAME-GUIDES.md](./GAME-GUIDES.md)    | How-to-play copy for each game mode |
+| [ENVIRONMENTS.md](./ENVIRONMENTS.md)  | Staging vs production               |
+| [DEPLOYMENT.md](./DEPLOYMENT.md)      | One-time Cloudflare setup           |
+| [RUNBOOK.md](./RUNBOOK.md)            | Ops troubleshooting                 |
 
 ## ADRs (`docs/adr/`)
 

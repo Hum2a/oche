@@ -1,5 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
+import { GameGuideCard } from '@/components/GameGuideCard';
+import { resolveGameId } from '@/content/game-guides';
 import { AnimatedScore } from '@/components/AnimatedScore';
 import { PlayerAvatar } from '@/components/PlayerAvatar';
 import { QueryError } from '@/components/QueryFeedback';
@@ -49,6 +51,8 @@ export function SessionDetail() {
         <SessionId id={session.id} />
         <p className="text-sm text-[var(--color-muted)] capitalize">{session.status}</p>
       </header>
+
+      <GameGuideCard gameId={resolveGameId(session.title)} className="mb-2" />
 
       {session.videoUrl ? (
         <SessionVideo videoUrl={session.videoUrl} videoPoster={session.videoPoster} hlsUrl={session.hlsUrl} />

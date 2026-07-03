@@ -3,9 +3,11 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatedPanel } from '@/components/motion/AnimatedPanel';
+import { GameGuideCard } from '@/components/GameGuideCard';
 import { AnimatedScore } from '@/components/AnimatedScore';
 import { PlayerAvatar } from '@/components/PlayerAvatar';
 import { ScoreStepButton } from '@/components/ScoreStepButton';
+import { resolveGameId } from '@/content/game-guides';
 import { QueryEmpty, QueryError } from '@/components/QueryFeedback';
 import { SessionId } from '@/components/SessionId';
 import { SessionPicker } from '@/components/SessionPicker';
@@ -174,6 +176,12 @@ function SessionPanel({ id }: { id: string }) {
           {saveError}
         </p>
       ) : null}
+
+      <GameGuideCard
+        gameId={resolveGameId(session.title)}
+        defaultOpen={session.status === 'active'}
+        className="mb-6"
+      />
 
       <ul className="oche-stagger grid gap-3" aria-live="polite" aria-atomic="false">
         {session.players.map((p) => (

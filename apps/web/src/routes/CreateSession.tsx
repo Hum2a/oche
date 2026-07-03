@@ -2,14 +2,31 @@ import type { CreateSessionInput } from '@oche/shared';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { GameGuideCard } from '@/components/GameGuideCard';
 import { Button } from '@/components/ui/button';
+import { GAME_GUIDES, GAME_OPTIONS, type GameId, resolveGameId } from '@/content/game-guides';
 import { api } from '@/lib/api';
 import { uploadMedia } from '@/lib/upload-media';
+
+const TITLE_HINTS: Record<GameId, string> = {
+  '501': 'Friday Night 501 — Lane 3',
+  'around-the-clock': 'Birthday Bash — Around the Clock',
+  cricket: 'League Night — Cricket',
+  killer: 'Walk-in — Bullseye Bonanza',
+  general: 'Office League — Quarterfinal',
+};
+
+function titleForGuide(gameId: GameId, rawTitle: string): string {
+  const trimmed = rawTitle.trim();
+  if (resolveGameId(trimmed) === gameId) return trimmed;
+  return `${GAME_GUIDES[gameId].name} — ${trimmed}`;
+}
 
 /** Create a session + players (POST /sessions), with optional player photo uploads. */
 export function CreateSession() {
   const navigate = useNavigate();
   const qc = useQueryClient();
+  const [gameId, setGameId] = useState<GameId>('501');
   const [title, setTitle] = useState('');
   const [names, setNames] = useState(['', '']);
   const [photos, setPhotos] = useState<(File | null)[]>([null, null]);
@@ -75,7 +92,7 @@ export function CreateSession() {
       );
 
       create.mutate({
-        title: title.trim(),
+        title: titleForGuide(gameId, title.trim()),
         status: 'active',
         players: withPhotos,
       });
@@ -98,6 +115,27 @@ export function CreateSession() {
 
       <form onSubmit={(e) => void submit(e)} className="mt-6 grid gap-4">
         <label className="grid gap-1.5 text-sm">
+          <span className="font-medium">Game mode</span>
+          <select
+            value={gameId}
+            onChange={(e) => {
+              const next = e.target.value as GameId;
+              setGameId(next);
+              if (!title.trim()) setTitle(TITLE_HINTS[next]);
+            }}
+            className="oche-interactive rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 focus:border-[var(--color-oche)]/50"
+          >
+            {GAME_OPTIONS.map((g) => (
+              <option key={g.id} value={g.id}>
+                {g.label}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <GameGuideCard gameId={gameId} defaultOpen className="mb-1" />
+
+        <label className="grid gap-1.5 text-sm">
           <span className="font-medium">Title</span>
           <input
             type="text"
@@ -106,7 +144,7 @@ export function CreateSession() {
             maxLength={160}
             required
             className="oche-interactive rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 focus:border-[var(--color-oche)]/50"
-            placeholder="Friday Night 501 — Lane 3"
+            placeholder={TITLE_HINTS[gameId]}
           />
         </label>
 
