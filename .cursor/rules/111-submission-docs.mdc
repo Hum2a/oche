@@ -1,0 +1,67 @@
+---
+description: Keep SUBMISSION.md and reviewer-facing docs aligned with the 501 homework spec
+globs: "SUBMISSION.md,README.md,docs/checklists/**,docs/HOMEWORK-SPEC.md,docs/INTERVIEW.md,docs/ROADMAP.md"
+---
+# Submission & reviewer-facing documentation
+
+Write for engineers at **501 Entertainment** who build venue-facing hub products (live games, hospitality UX). Tone: **professional, clear, and personable** — confident without hype; honest about trade-offs.
+
+## Spec is the checklist
+
+Before editing submission docs, read [docs/HOMEWORK-SPEC.md](../../docs/HOMEWORK-SPEC.md) and [docs/checklists/01-homework-rubric.md](../../docs/checklists/01-homework-rubric.md). Every claim in SUBMISSION.md must map to a rubric row or a defensible extra.
+
+**Brief must stay reflected:**
+- Session dashboard: ID, players + scores, player photo, status, responsive UI, editable scores, real-time updates
+- Match history: list → detail → video playback
+- API: `GET/POST/PATCH /sessions`, `GET /sessions/:id`, database-backed
+- README graded topics: perf, media, scale, security, production mitigations (with pointers to `docs/`)
+
+## Files to update together
+
+| File | Role |
+| --- | --- |
+| `SUBMISSION.md` | Primary hand-in cover sheet — links, brief coverage, extras, doc index |
+| `README.md` | Graded written answers + stack; keep claims accurate to code |
+| `docs/HOMEWORK-SPEC.md` | Spec mapping table when implementation status changes |
+| `docs/checklists/01-homework-rubric.md` | Tick rubric items when closed |
+| `docs/checklists/02-pre-submission.md` | Deploy URLs, secrets, smoke-test steps |
+| `docs/checklists/03-known-gaps.md` | Resolve or honestly document remaining gaps |
+| `docs/ROADMAP.md` | Status snapshot when a tier completes |
+| `docs/INTERVIEW.md` | 90s tour talking points when UX/architecture shifts |
+
+Update these **in the same change** when you ship rubric-relevant features, change deploy URLs, or close known gaps.
+
+## SUBMISSION.md structure
+
+Keep it scannable (reviewers skim first):
+
+1. **Opening** — one paragraph: what Oche is, stack in plain terms, why it fits the brief (venue live scores + history + video).
+2. **Live links** — staging, production, API (only URLs you have verified).
+3. **Brief coverage** — bullet list mirroring the homework spec sections; use ✓ only when deployed and tested.
+4. **README answers** — one line per graded topic + link to README / `docs/`.
+5. **Notable extras** — RLS, WebSockets, env isolation, etc.; tie each to something 501 cares about (security, formats, scale).
+6. **Doc index** — pointer to `docs/README.md`, roadmaps, checklists.
+
+Do **not** duplicate full README essays in SUBMISSION.md — summarise and link.
+
+## Tone guide (501-facing)
+
+**Do**
+- Use neutral project voice or sparing first person (“I chose Cloudflare Workers for…”) when explaining a decision.
+- Acknowledge their domain: competitive socialising, live venue sessions, operator dashboards.
+- State what is **deployed vs local-only**; note staging vs production isolation.
+- When something is partial, say so briefly and point to `03-known-gaps.md` or the interview talking point.
+
+**Don't**
+- Marketing superlatives, emoji, or generic cover-letter filler.
+- Oversell features that README, gaps, or code contradict.
+- Raw stack dumps with no tie-back to the brief.
+- Blame the toolchain; frame Windows/PowerShell fixes as DX choices you documented.
+
+**Example opener**
+
+> Oche is a Game Session Dashboard for your Cloud Developer take-home: a React SPA with live scores, match history with video, and a Hono API on Cloudflare with Neon Postgres. Staging and production are isolated; row-level security enforces per-owner data access throughout.
+
+## After edits
+
+Run `npm run rules:sync` if `.cursor/rules` changed. If README graded claims changed, verify `npm run check` still passes.

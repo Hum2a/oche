@@ -10,3 +10,4 @@ Golden rules:
 - Validate all input with Zod (strict). Never leak secrets or stack traces to clients.
 - staging and production are isolated (Neon branch, Worker env, R2 bucket per env). Never mix secrets.
 - Don't add anything you can't explain in the follow-up interview.
+- When rubric-relevant work ships, update `SUBMISSION.md`, spec mapping, and checklists in the same change (see `.cursor/rules/111-submission-docs.mdc`).
