@@ -40,7 +40,7 @@ All bodies are Zod-validated (strict); errors return `{ error, issues? }`. Every
 
 ## Frontend performance optimisation
 
-Route-level code splitting (lazy routes); **TanStack Query** for caching, request dedupe, and **optimistic** score updates with rollback; **virtualize** the history list when it grows past ~50 rows (see [PERFORMANCE.md](docs/PERFORMANCE.md)); player avatars use **`srcset`** where the CDN supports it; fixed `width`/`height` to avoid layout shift; `loading="lazy"` + `decoding="async"`; video uses `preload="metadata"` only; a bundle-size budget enforced in CI (`npm run size`).
+Route-level code splitting (lazy routes); **TanStack Query** for caching, request dedupe, and **optimistic** score updates with rollback; **virtualised** history list (`@tanstack/react-virtual`) with cursor pagination; player avatars use **`srcset`** where the CDN supports it; fixed `width`/`height` to avoid layout shift; `loading="lazy"` + `decoding="async"`; video uses `preload="metadata"` only; a bundle-size budget enforced in CI (`npm run size`).
 
 ## Efficient handling of images & video
 

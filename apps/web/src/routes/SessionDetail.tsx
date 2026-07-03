@@ -1,23 +1,43 @@
 import { useQuery } from '@tanstack/react-query';
-import { useParams } from 'react-router-dom';
-import { SessionId } from '@/components/SessionId';
+import { Link, useParams } from 'react-router-dom';
 import { PlayerAvatar } from '@/components/PlayerAvatar';
+import { QueryError } from '@/components/QueryFeedback';
+import { ScoreTimeline } from '@/components/ScoreTimeline';
+import { SessionId } from '@/components/SessionId';
+import { Button } from '@/components/ui/button';
+import { SessionDetailSkeleton } from '@/components/ui/skeleton';
 import { api } from '@/lib/api';
 
-/** Session detail: scoreboard + game video (poster, metadata preload, byte-range via CDN). */
+/** Session detail: scoreboard, score timeline, and game video. */
 export function SessionDetail() {
   const { id = '' } = useParams();
   const {
     data: session,
     isLoading,
     error,
+    refetch,
+    isRefetching,
   } = useQuery({
     queryKey: ['session', id],
     queryFn: () => api.getSession(id),
+    enabled: Boolean(id),
   });
 
-  if (isLoading) return <p className="text-[var(--color-muted)]">Loading…</p>;
-  if (error || !session) return <p className="text-[var(--color-amber)]">Session not found.</p>;
+  if (isLoading) return <SessionDetailSkeleton />;
+  if (error || !session) {
+    return (
+      <QueryError
+        message="Session not found or couldn’t be loaded."
+        onRetry={() => void refetch()}
+        retrying={isRefetching}
+        action={
+          <Button asChild variant="outline">
+            <Link to="/history">Back to history</Link>
+          </Button>
+        }
+      />
+    );
+  }
 
   return (
     <article className="grid gap-6">
@@ -58,6 +78,8 @@ export function SessionDetail() {
           </li>
         ))}
       </ul>
+
+      <ScoreTimeline events={session.scoreEvents} players={session.players} />
     </article>
   );
 }

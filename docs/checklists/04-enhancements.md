@@ -21,16 +21,16 @@ Legend: **Impact** (interviewer signal) · **Effort** (S/M/L)
 
 ## Tier 2 — UX & dashboard polish
 
-|     | Enhancement                          | Impact                | Effort | Notes                              |
-| --- | ------------------------------------ | --------------------- | ------ | ---------------------------------- |
-| [ ] | Session picker / tabs                | Multi-active venues   | M      | When several `active` sessions     |
-| [ ] | “End session” → `status: completed`  | Complete lifecycle    | S      | PATCH + WS broadcast               |
-| [ ] | Score history timeline               | Richer detail view    | M      | Use `scoreEvents` on SessionDetail |
-| [ ] | History pagination / infinite scroll | Scale UX              | M      | Wire `nextCursor` from API         |
-| [ ] | History list virtualization          | Matches README        | M      | `@tanstack/react-virtual`          |
-| [ ] | Empty / error states with actions    | UX                    | S      | “Create session”, retry API        |
-| [ ] | Loading skeletons                    | Perceived performance | S      | Replace “Loading…” text            |
-| [ ] | Dark mode toggle                     | Polish                | M      | CSS variables already themed       |
+|     | Enhancement                          | Impact                | Effort | Notes                            |
+| --- | ------------------------------------ | --------------------- | ------ | -------------------------------- |
+| [x] | Session picker / tabs                | Multi-active venues   | M      | `SessionPicker` on Overview      |
+| [x] | “End session” → `status: completed`  | Complete lifecycle    | S      | PATCH + WS broadcast             |
+| [x] | Score history timeline               | Richer detail view    | M      | `ScoreTimeline` on SessionDetail |
+| [x] | History pagination / infinite scroll | Scale UX              | M      | `useInfiniteQuery` + nextCursor  |
+| [x] | History list virtualization          | Matches README        | M      | `@tanstack/react-virtual`        |
+| [x] | Empty / error states with actions    | UX                    | S      | `QueryFeedback` components       |
+| [x] | Loading skeletons                    | Perceived performance | S      | `ui/skeleton.tsx`                |
+| [x] | Dark mode toggle                     | Polish                | M      | `useTheme` + light palette       |
 
 ---
 

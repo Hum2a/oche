@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -21,23 +22,26 @@ export default function App() {
               </a>
             </Button>
           </div>
-          <nav className="flex gap-1" aria-label="Primary">
-            {tabs.map((t) => (
-              <NavLink
-                key={t.to}
-                to={t.to}
-                end={t.end}
-                className={({ isActive }) =>
-                  cn(
-                    'rounded-md px-3 py-1.5 text-sm font-medium text-[var(--color-muted)] hover:text-[var(--color-chalk)]',
-                    isActive && 'bg-[var(--color-surface)] text-[var(--color-chalk)]',
-                  )
-                }
-              >
-                {t.label}
-              </NavLink>
-            ))}
-          </nav>
+          <div className="flex items-center gap-1">
+            <ThemeToggle />
+            <nav className="flex gap-1" aria-label="Primary">
+              {tabs.map((t) => (
+                <NavLink
+                  key={t.to}
+                  to={t.to}
+                  end={t.end}
+                  className={({ isActive }) =>
+                    cn(
+                      'rounded-md px-3 py-1.5 text-sm font-medium text-[var(--color-muted)] hover:text-[var(--color-chalk)]',
+                      isActive && 'bg-[var(--color-surface)] text-[var(--color-chalk)]',
+                    )
+                  }
+                >
+                  {t.label}
+                </NavLink>
+              ))}
+            </nav>
+          </div>
         </div>
       </header>
       <main className="mx-auto max-w-5xl px-5 py-8">

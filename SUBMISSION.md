@@ -18,7 +18,7 @@ Frontend performance · efficient image/video handling · what changes at scale 
 
 ## Notable extras
 
-RLS on every table (proven by `npm run test:rls`) · SQLite Durable Object websockets · two isolated environments on a custom domain · full docs hub + ADRs + diagrams.
+RLS on every table (proven by `npm run test:rls`) · SQLite Durable Object websockets · two isolated environments on a custom domain · session picker + end-session lifecycle · virtualised history with cursor pagination · score timeline on detail · light/dark theme · full docs hub + ADRs + diagrams.
 
 ## Systematic checklists & roadmap
 

@@ -1,6 +1,6 @@
 # Project roadmap — Oche take-home
 
-**Last updated:** Tier 1 complete — verify staging deploy next.  
+**Last updated:** Tier 2 complete — verify staging deploy next.  
 **Goal:** Close homework gaps, verify staging/prod, then polish for interview.
 
 Use checkbox files in [checklists/](./checklists/) to track progress. This doc is the **narrative + full tier reference**.
@@ -24,13 +24,13 @@ Use checkbox files in [checklists/](./checklists/) to track progress. This doc i
 
 ### What needs attention before submit
 
-| Priority | Item                                                         | Doc                                                    |
-| -------- | ------------------------------------------------------------ | ------------------------------------------------------ |
-| 🔴       | Staging/prod deploy verified with correct `VITE_API_BASE`    | [02-pre-submission](./checklists/02-pre-submission.md) |
-| 🟡       | README virtualization claim — implement or soften wording    | [03-known-gaps](./checklists/03-known-gaps.md)         |
-| 🟡       | `db:force-rls` in deploy pipeline                            | [02-pre-submission](./checklists/02-pre-submission.md) |
-| 🟡       | Re-seed locally (`npm run db:seed`) for player photos        | —                                                      |
-| 🟡       | Rehearse 90s interview tour                                  | [INTERVIEW.md](./INTERVIEW.md)                         |
+| Priority | Item                                                      | Doc                                                    |
+| -------- | --------------------------------------------------------- | ------------------------------------------------------ |
+| 🔴       | Staging/prod deploy verified with correct `VITE_API_BASE` | [02-pre-submission](./checklists/02-pre-submission.md) |
+| 🟡       | README virtualization claim — implement or soften wording | Done (Tier 2)                                          |
+| 🟡       | `db:force-rls` in deploy pipeline                         | [02-pre-submission](./checklists/02-pre-submission.md) |
+| 🟡       | Re-seed locally (`npm run db:seed`) for player photos     | —                                                      |
+| 🟡       | Rehearse 90s interview tour                               | [INTERVIEW.md](./INTERVIEW.md)                         |
 
 ---
 
@@ -54,18 +54,18 @@ Detailed checkboxes: [checklists/04-enhancements.md](./checklists/04-enhancement
 
 ---
 
-### Tier 2 — UX & dashboard polish
+### Tier 2 — UX & dashboard polish (**complete**)
 
-| #   | Enhancement                          | Effort | Notes                                 |
-| --- | ------------------------------------ | ------ | ------------------------------------- |
-| 2.1 | Session picker / tabs                | M      | Multiple active sessions per owner    |
-| 2.2 | “End session” → `status: completed`  | S      | PATCH + WS broadcast                  |
-| 2.3 | Score history timeline               | M      | Render `scoreEvents` on SessionDetail |
-| 2.4 | History pagination / infinite scroll | M      | Wire API `nextCursor`                 |
-| 2.5 | History list virtualization          | M      | `@tanstack/react-virtual`             |
-| 2.6 | Empty / error states with actions    | S      | Create session, retry API             |
-| 2.7 | Loading skeletons                    | S      | Replace plain “Loading…”              |
-| 2.8 | Dark mode toggle                     | M      | CSS variables already in place        |
+| #   | Enhancement                          | Effort | Notes                                |
+| --- | ------------------------------------ | ------ | ------------------------------------ |
+| 2.1 | Session picker / tabs                | M      | ✅ `SessionPicker` on Overview       |
+| 2.2 | “End session” → `status: completed`  | S      | ✅ PATCH + WS broadcast              |
+| 2.3 | Score history timeline               | M      | ✅ `ScoreTimeline` on SessionDetail  |
+| 2.4 | History pagination / infinite scroll | M      | ✅ `useInfiniteQuery` + `nextCursor` |
+| 2.5 | History list virtualization          | M      | ✅ `@tanstack/react-virtual`         |
+| 2.6 | Empty / error states with actions    | S      | ✅ `QueryFeedback`                   |
+| 2.7 | Loading skeletons                    | S      | ✅ `ui/skeleton.tsx`                 |
+| 2.8 | Dark mode toggle                     | M      | ✅ `useTheme` + light palette        |
 
 ---
 

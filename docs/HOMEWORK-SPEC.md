@@ -67,9 +67,9 @@ Provide a short explanation covering:
 | Requirement        | Oche implementation                              | Status                                |
 | ------------------ | ------------------------------------------------ | ------------------------------------- |
 | React dashboard    | `apps/web` — Vite, React 19, TanStack Query      | Done                                  |
-| Session ID         | Used internally; **not shown in UI yet**         | Gap                                   |
+| Session ID         | `SessionId` component on Overview + Detail       | Done                                  |
 | Players + scores   | `Overview.tsx`                                   | Done                                  |
-| Player photo       | `PlayerAvatar`; **seed has no photos**           | Partial                               |
+| Player photo       | `PlayerAvatar` + ui-avatars in seed              | Done                                  |
 | Status             | active/completed badge                           | Done                                  |
 | Responsive UI      | Tailwind, mobile-friendly layout                 | Done                                  |
 | Update scores      | PATCH + optimistic UI                            | Done                                  |
