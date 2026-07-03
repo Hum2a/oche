@@ -1,6 +1,6 @@
 # Project roadmap — Oche take-home
 
-**Last updated:** Tier 4 complete — verify staging deploy next.  
+**Last updated:** Tier 7 complete — verify staging deploy next.  
 **Goal:** Close homework gaps, verify staging/prod, then polish for interview.
 
 Use checkbox files in [checklists/](./checklists/) to track progress. This doc is the **narrative + full tier reference**.
@@ -93,41 +93,41 @@ Detailed checkboxes: [checklists/04-enhancements.md](./checklists/04-enhancement
 
 ---
 
-### Tier 5 — Scale & reliability
+### Tier 5 — Scale & reliability (**complete**)
 
-| #   | Enhancement                    | Effort | Notes                                       |
-| --- | ------------------------------ | ------ | ------------------------------------------- |
-| 5.1 | DO-backed rate limiting        | M      | Replace in-memory token bucket              |
-| 5.2 | KV cache for session list      | M      | TTL + invalidate on PATCH                   |
-| 5.3 | Structured logging + trace IDs | M      | JSON logs, cf-ray correlation               |
-| 5.4 | Hyperdrive + read replicas     | L      | Neon replica routing story                  |
-| 5.5 | Queue + Container transcoding  | L      | Paid tier; design in [MEDIA.md](./MEDIA.md) |
-| 5.6 | Deep health check              | S      | `/health?deep=1` with DB ping               |
-
----
-
-### Tier 6 — Quality & developer experience
-
-| #   | Enhancement                   | Effort | Notes                                         |
-| --- | ----------------------------- | ------ | --------------------------------------------- |
-| 6.1 | SPA component tests (RTL)     | M      | Score bump, history navigation                |
-| 6.2 | Contract tests vs OpenAPI     | M      | `tests/contracts`                             |
-| 6.3 | Visual regression (`@visual`) | M      | Playwright screenshots                        |
-| 6.4 | `npm run deploy:staging:full` | S      | setup → build → migrate → rls → seed → deploy |
-| 6.5 | Update README quick start     | S      | `npm run setup`, `db:prepare`, Windows        |
-| 6.6 | Wrangler 4 upgrade            | M      | DevDeps + re-test deploy                      |
+| #   | Enhancement                    | Effort | Notes                                   |
+| --- | ------------------------------ | ------ | --------------------------------------- |
+| 5.1 | DO-backed rate limiting        | M      | ✅ `RateLimiter` DO per IP              |
+| 5.2 | KV cache for session list      | M      | ✅ 15s TTL + version bump invalidation  |
+| 5.3 | Structured logging + trace IDs | M      | ✅ JSON logs + `X-Trace-Id`             |
+| 5.4 | Hyperdrive + read replicas     | L      | ✅ Documented in [SCALE.md](./SCALE.md) |
+| 5.5 | Queue + Container transcoding  | L      | ✅ Pipeline in [MEDIA.md](./MEDIA.md)   |
+| 5.6 | Deep health check              | S      | ✅ `/health?deep=1` DB ping             |
 
 ---
 
-### Tier 7 — Nice extras (time permitting)
+### Tier 6 — Quality & developer experience (**complete**)
 
-| #   | Enhancement                        | Notes                        |
-| --- | ---------------------------------- | ---------------------------- |
-| 7.1 | PWA / offline read-only cache      | Service worker for history   |
-| 7.2 | Export session PDF / scorecard     | Venue-facing feature         |
-| 7.3 | i18n (EN first)                    | Global product fit           |
-| 7.4 | Privacy-preserving analytics       | Plausible / CF Web Analytics |
-| 7.5 | OpenAPI Swagger / Redoc at `/docs` | Static docs on Pages         |
+| #   | Enhancement                   | Effort | Notes                                              |
+| --- | ----------------------------- | ------ | -------------------------------------------------- |
+| 6.1 | SPA component tests (RTL)     | M      | ✅ Overview score bump + History nav               |
+| 6.2 | Contract tests vs OpenAPI     | M      | ✅ `tests/contracts/openapi.contract.test.ts`      |
+| 6.3 | Visual regression (`@visual`) | M      | ✅ Playwright snapshots in `visual.spec.ts`        |
+| 6.4 | `npm run deploy:staging:full` | S      | ✅ migrate → force-rls → rls check → seed → deploy |
+| 6.5 | Update README quick start     | S      | ✅ Windows notes, `db:prepare`, full deploy        |
+| 6.6 | Wrangler 4 upgrade            | M      | ✅ wrangler ^4 in apps/api + apps/web              |
+
+---
+
+### Tier 7 — Nice extras (time permitting) (**complete**)
+
+| #   | Enhancement                        | Notes                                             |
+| --- | ---------------------------------- | ------------------------------------------------- |
+| 7.1 | PWA / offline read-only cache      | ✅ Workbox + React Query persist + offline banner |
+| 7.2 | Export session PDF / scorecard     | ✅ Print-ready scorecard on SessionDetail         |
+| 7.3 | i18n (EN first)                    | ✅ i18next + `en.json`; guides deferred           |
+| 7.4 | Privacy-preserving analytics       | ✅ Plausible / CF Web Analytics via `VITE_*`      |
+| 7.5 | OpenAPI Swagger / Redoc at `/docs` | ✅ Redoc static page + `export:openapi` script    |
 
 ---
 

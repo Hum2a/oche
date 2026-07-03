@@ -1,7 +1,12 @@
 /// <reference types="vite/client" />
+/// <reference types="vite-plugin-pwa/client" />
 
 interface ImportMetaEnv {
   readonly VITE_API_BASE?: string;
+  /** Plausible domain — analytics load only when set (e.g. oche.example.com). */
+  readonly VITE_PLAUSIBLE_DOMAIN?: string;
+  /** Cloudflare Web Analytics token — optional alternative to Plausible. */
+  readonly VITE_CF_WEB_ANALYTICS_TOKEN?: string;
 }
 
 interface ImportMeta {

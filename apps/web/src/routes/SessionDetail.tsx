@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { GameGuideCard } from '@/components/GameGuideCard';
 import { resolveGameId } from '@/content/game-guides';
 import { AnimatedScore } from '@/components/AnimatedScore';
@@ -12,10 +13,14 @@ import { SessionVideo } from '@/components/SessionVideo';
 import { Button } from '@/components/ui/button';
 import { SessionDetailSkeleton } from '@/components/ui/skeleton';
 import { api } from '@/lib/api';
+import { exportSessionScorecard } from '@/lib/export-scorecard';
+import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 
 /** Session detail: scoreboard, score timeline, video, and media upload. */
 export function SessionDetail() {
   const { id = '' } = useParams();
+  const { t } = useTranslation();
+  const online = useOnlineStatus();
   const {
     data: session,
     isLoading,
@@ -28,16 +33,30 @@ export function SessionDetail() {
     enabled: Boolean(id),
   });
 
+  const scorecardLabels = {
+    title: t('scorecard.title'),
+    session: t('scorecard.session'),
+    status: t('scorecard.status'),
+    date: t('scorecard.date'),
+    players: t('scorecard.players'),
+    events: t('scorecard.events'),
+    player: t('scorecard.player'),
+    score: t('scorecard.score'),
+    delta: t('scorecard.delta'),
+    when: t('scorecard.when'),
+    footer: t('scorecard.footer'),
+  };
+
   if (isLoading) return <SessionDetailSkeleton />;
   if (error || !session) {
     return (
       <QueryError
-        message="Session not found or couldn’t be loaded."
+        message={t('sessionDetail.notFound')}
         onRetry={() => void refetch()}
         retrying={isRefetching}
         action={
           <Button asChild variant="outline">
-            <Link to="/history">Back to history</Link>
+            <Link to="/history">{t('sessionDetail.backToHistory')}</Link>
           </Button>
         }
       />
@@ -46,10 +65,19 @@ export function SessionDetail() {
 
   return (
     <article className="oche-enter-up grid gap-6">
-      <header className="oche-enter-up">
-        <h1 className="text-2xl font-semibold">{session.title}</h1>
-        <SessionId id={session.id} />
-        <p className="text-sm text-[var(--color-muted)] capitalize">{session.status}</p>
+      <header className="oche-enter-up flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold">{session.title}</h1>
+          <SessionId id={session.id} />
+          <p className="text-sm text-[var(--color-muted)] capitalize">{session.status}</p>
+        </div>
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => exportSessionScorecard(session, scorecardLabels)}
+        >
+          {t('sessionDetail.exportScorecard')}
+        </Button>
       </header>
 
       <GameGuideCard gameId={resolveGameId(session.title)} className="mb-2" />
@@ -57,10 +85,10 @@ export function SessionDetail() {
       {session.videoUrl ? (
         <SessionVideo videoUrl={session.videoUrl} videoPoster={session.videoPoster} hlsUrl={session.hlsUrl} />
       ) : (
-        <p className="text-[var(--color-muted)]">No video recorded for this session.</p>
+        <p className="text-[var(--color-muted)]">{t('sessionDetail.noVideo')}</p>
       )}
 
-      <SessionMediaSection sessionId={session.id} hasVideo={Boolean(session.videoUrl)} />
+      {online ? <SessionMediaSection sessionId={session.id} hasVideo={Boolean(session.videoUrl)} /> : null}
 
       <ul className="oche-stagger grid gap-2">
         {session.players.map((p) => (

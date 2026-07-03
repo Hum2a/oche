@@ -49,8 +49,8 @@ Legend: **Impact** (interviewer signal) · **Effort** (S/M/L)
 
 ## Tier 4 — Auth & multi-tenant (interview “extend it”)
 
-|     | Enhancement                              | Impact          | Effort | Notes                                                 |
-| --- | ---------------------------------------- | --------------- | ------ | ----------------------------------------------------- |
+|     | Enhancement                              | Impact          | Effort | Notes                                              |
+| --- | ---------------------------------------- | --------------- | ------ | -------------------------------------------------- |
 | [x] | JWT auth (Neon Auth / Clerk / CF Access) | Production path | L      | HS256 JWT + `/auth/token`; Neon upgrade in AUTH.md |
 | [x] | RLS via `auth.user_id()`                 | Neon native     | L      | Documented + example SQL; GUC kept for take-home   |
 | [x] | Owner switcher in dev                    | Demo RLS        | S      | `OwnerSwitcher` in header                          |
@@ -60,39 +60,39 @@ Legend: **Impact** (interviewer signal) · **Effort** (S/M/L)
 
 ## Tier 5 — Scale & reliability
 
-|     | Enhancement                    | Impact                    | Effort | Notes                             |
-| --- | ------------------------------ | ------------------------- | ------ | --------------------------------- |
-| [ ] | DO-backed rate limiting        | Honest production limiter | M      | Replace in-memory bucket          |
-| [ ] | KV cache for session list      | Hot read path             | M      | Short TTL + invalidation on PATCH |
-| [ ] | Structured logging + trace IDs | Ops                       | M      | `console.log` → JSON + cf-ray     |
-| [ ] | Hyperdrive + read replica note | Scale story               | L      | Neon replica + routing            |
-| [ ] | Queue + Container transcoding  | Full media pipeline       | L      | Paid tier; design in MEDIA.md     |
-| [ ] | Health + readiness endpoints   | K8s-style                 | S      | DB ping on `/health?deep=1`       |
+|     | Enhancement                    | Impact                    | Effort | Notes                                |
+| --- | ------------------------------ | ------------------------- | ------ | ------------------------------------ |
+| [x] | DO-backed rate limiting        | Honest production limiter | M      | `RateLimiter` DO per IP              |
+| [x] | KV cache for session list      | Hot read path             | M      | 15s TTL + version bump on POST/PATCH |
+| [x] | Structured logging + trace IDs | Ops                       | M      | JSON logs + `X-Trace-Id` / cf-ray    |
+| [x] | Hyperdrive + read replica note | Scale story               | L      | Documented in SCALE.md               |
+| [x] | Queue + Container transcoding  | Full media pipeline       | L      | Pipeline design in MEDIA.md          |
+| [x] | Health + readiness endpoints   | K8s-style                 | S      | `/health?deep=1` DB ping             |
 
 ---
 
 ## Tier 6 — Quality & DX
 
-|     | Enhancement                   | Impact          | Effort | Notes                                               |
-| --- | ----------------------------- | --------------- | ------ | --------------------------------------------------- |
-| [ ] | SPA component tests (RTL)     | Coverage        | M      | Overview score bump, History nav                    |
-| [ ] | Contract tests vs OpenAPI     | API drift guard | M      | `tests/contracts` stub                              |
-| [ ] | Visual regression (`@visual`) | UI stability    | M      | Playwright screenshots                              |
-| [ ] | `npm run deploy:staging:full` | One command     | S      | setup → build → migrate → force-rls → seed → deploy |
-| [ ] | Update README quick start     | Onboarding      | S      | `setup`, `db:prepare`, Windows notes                |
-| [ ] | Wrangler 4 upgrade            | Maintenance     | M      | DevDeps bump + test deploy                          |
+|     | Enhancement                   | Impact          | Effort | Notes                                            |
+| --- | ----------------------------- | --------------- | ------ | ------------------------------------------------ |
+| [x] | SPA component tests (RTL)     | Coverage        | M      | `Overview.test.tsx`, `History.test.tsx`          |
+| [x] | Contract tests vs OpenAPI     | API drift guard | M      | `tests/contracts/openapi.contract.test.ts`       |
+| [x] | Visual regression (`@visual`) | UI stability    | M      | `tests/e2e/visual.spec.ts`                       |
+| [x] | `npm run deploy:staging:full` | One command     | S      | migrate → force-rls → rls check → seed → deploy  |
+| [x] | Update README quick start     | Onboarding      | S      | Windows notes, `db:prepare`, deploy:staging:full |
+| [x] | Wrangler 4 upgrade            | Maintenance     | M      | wrangler ^4 in apps/api + apps/web               |
 
 ---
 
 ## Tier 7 — Nice extras (time permitting)
 
-|     | Enhancement                    | Notes                        |
-| --- | ------------------------------ | ---------------------------- |
-| [ ] | PWA / offline read-only cache  | Service worker for history   |
-| [ ] | Export session PDF/scorecard   | Hospitality venue feature    |
-| [ ] | i18n (EN first)                | 501 global footprint         |
-| [ ] | Analytics (privacy-preserving) | Plausible / CF Web Analytics |
-| [ ] | OpenAPI Swagger UI at `/docs`  | Static Redoc on Pages        |
+|     | Enhancement                    | Notes                                          |
+| --- | ------------------------------ | ---------------------------------------------- |
+| [x] | PWA / offline read-only cache  | Workbox + React Query persist + offline banner |
+| [x] | Export session PDF/scorecard   | Print-ready scorecard on SessionDetail         |
+| [x] | i18n (EN first)                | i18next + en.json; guides/tooltips deferred    |
+| [x] | Analytics (privacy-preserving) | Plausible / CF Web Analytics via VITE_*        |
+| [x] | OpenAPI Swagger UI at `/docs`  | Redoc + export:openapi → public/openapi.json   |
 
 ---
 

@@ -1,9 +1,23 @@
+import path from 'node:path';
+import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
+  plugins: [react()],
+  resolve: {
+    alias: { '@': path.resolve(__dirname, 'apps/web/src') },
+  },
   test: {
     environment: 'node',
-    include: ['packages/*/src/**/*.test.ts', 'packages/*/tests/**/*.test.ts', 'apps/*/src/**/*.test.ts'],
+    include: [
+      'packages/*/src/**/*.test.ts',
+      'packages/*/tests/**/*.test.ts',
+      'apps/*/src/**/*.test.ts',
+      'apps/web/src/**/*.test.tsx',
+      'tests/contracts/**/*.test.ts',
+    ],
+    environmentMatchGlobs: [['apps/web/**', 'jsdom']],
+    setupFiles: ['apps/web/src/test/setup.ts'],
     exclude: ['**/node_modules/**', 'tests/rls/**', 'tests/e2e/**'],
     coverage: {
       provider: 'v8',
