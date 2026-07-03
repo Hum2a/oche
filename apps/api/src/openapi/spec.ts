@@ -133,6 +133,21 @@ export const openApiDocument = {
               },
             },
           },
+          videoUrl: { type: 'string', description: 'HTTPS URL or R2 key' },
+          videoPoster: { type: 'string', description: 'HTTPS URL or R2 key' },
+          hlsUrl: { type: 'string', description: 'HTTPS URL or R2 key' },
+          playerPhotos: {
+            type: 'array',
+            maxItems: 12,
+            items: {
+              type: 'object',
+              required: ['playerId', 'photoUrl'],
+              properties: {
+                playerId: { type: 'string', format: 'uuid' },
+                photoUrl: { type: 'string' },
+              },
+            },
+          },
         },
       },
     },

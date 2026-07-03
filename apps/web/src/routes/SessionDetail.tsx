@@ -4,11 +4,13 @@ import { PlayerAvatar } from '@/components/PlayerAvatar';
 import { QueryError } from '@/components/QueryFeedback';
 import { ScoreTimeline } from '@/components/ScoreTimeline';
 import { SessionId } from '@/components/SessionId';
+import { SessionMediaSection } from '@/components/SessionMediaSection';
+import { SessionVideo } from '@/components/SessionVideo';
 import { Button } from '@/components/ui/button';
 import { SessionDetailSkeleton } from '@/components/ui/skeleton';
 import { api } from '@/lib/api';
 
-/** Session detail: scoreboard, score timeline, and game video. */
+/** Session detail: scoreboard, score timeline, video, and media upload. */
 export function SessionDetail() {
   const { id = '' } = useParams();
   const {
@@ -48,21 +50,12 @@ export function SessionDetail() {
       </header>
 
       {session.videoUrl ? (
-        <video
-          className="aspect-video w-full max-w-3xl rounded-lg bg-black"
-          controls
-          preload="metadata"
-          width={1280}
-          height={720}
-          poster={session.videoPoster ?? undefined}
-        >
-          {session.hlsUrl ? <source src={session.hlsUrl} type="application/vnd.apple.mpegurl" /> : null}
-          <source src={session.videoUrl} type="video/mp4" />
-          <track kind="captions" />
-        </video>
+        <SessionVideo videoUrl={session.videoUrl} videoPoster={session.videoPoster} hlsUrl={session.hlsUrl} />
       ) : (
         <p className="text-[var(--color-muted)]">No video recorded for this session.</p>
       )}
+
+      <SessionMediaSection sessionId={session.id} hasVideo={Boolean(session.videoUrl)} />
 
       <ul className="grid gap-2">
         {session.players.map((p) => (

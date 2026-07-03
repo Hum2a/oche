@@ -79,6 +79,7 @@
     "docs:api": "typedoc",
     "size": "node scripts/size.mjs",
     "doctor": "node scripts/doctor.mjs",
+    "media:transcode": "node scripts/transcode-local.mjs",
     "clean": "rm -rf **/dist **/.turbo coverage playwright-report test-results",
     "reset": "npm run clean && rm -rf node_modules **/node_modules && npm install",
     "banner": "node scripts/banner.mjs",

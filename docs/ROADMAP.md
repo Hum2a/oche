@@ -1,6 +1,6 @@
 # Project roadmap — Oche take-home
 
-**Last updated:** Tier 2 complete — verify staging deploy next.  
+**Last updated:** Tier 3 complete — verify staging deploy next.  
 **Goal:** Close homework gaps, verify staging/prod, then polish for interview.
 
 Use checkbox files in [checklists/](./checklists/) to track progress. This doc is the **narrative + full tier reference**.
@@ -69,16 +69,16 @@ Detailed checkboxes: [checklists/04-enhancements.md](./checklists/04-enhancement
 
 ---
 
-### Tier 3 — Media (501 “know your formats” signal)
+### Tier 3 — Media (501 “know your formats” signal) (**complete**)
 
 | #   | Enhancement                             | Effort | Notes                                    |
 | --- | --------------------------------------- | ------ | ---------------------------------------- |
-| 3.1 | Upload video/photo in UI                | M      | `POST /media/upload` + attach to session |
-| 3.2 | Responsive images (`srcset`/`sizes`)    | S      | PlayerAvatar + history posters           |
-| 3.3 | Offline transcode on seed clip          | M      | `scripts/transcode-local.mjs` → R2       |
-| 3.4 | Preconnect to API/media in `index.html` | S      | Env-specific at build time               |
-| 3.5 | Media Capabilities API for video        | M      | Best source selection                    |
-| 3.6 | Upload progress + cancel                | M      | Large video UX                           |
+| 3.1 | Upload video/photo in UI                | M      | ✅ `SessionMediaSection` + CreateSession |
+| 3.2 | Responsive images (`srcset`/`sizes`)    | S      | ✅ `PosterThumb` + `media-src.ts`        |
+| 3.3 | Offline transcode on seed clip          | M      | ✅ `npm run media:transcode -- --api …`  |
+| 3.4 | Preconnect to API/media in `index.html` | S      | ✅ Vite preconnect plugin                |
+| 3.5 | Media Capabilities API for video        | M      | ✅ `SessionVideo`                        |
+| 3.6 | Upload progress + cancel                | M      | ✅ XHR upload + abort                    |
 
 ---
 

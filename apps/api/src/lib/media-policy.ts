@@ -1,6 +1,11 @@
 /** Allowed MIME types and size limits for uploads. */
 export const PHOTO_MIMES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/avif']);
-export const VIDEO_MIMES = new Set(['video/mp4', 'video/webm']);
+export const VIDEO_MIMES = new Set([
+  'video/mp4',
+  'video/webm',
+  'application/vnd.apple.mpegurl',
+  'application/x-mpegURL',
+]);
 
 export const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 export const MAX_VIDEO_BYTES = 100 * 1024 * 1024;
@@ -14,7 +19,8 @@ export function classifyMedia(mime: string): MediaKind | null {
 }
 
 export function maxBytesFor(kind: MediaKind): number {
-  return kind === 'photo' ? MAX_PHOTO_BYTES : MAX_VIDEO_BYTES;
+  if (kind === 'photo') return MAX_PHOTO_BYTES;
+  return MAX_VIDEO_BYTES;
 }
 
 export function extensionFor(mime: string): string {
@@ -31,6 +37,9 @@ export function extensionFor(mime: string): string {
       return 'mp4';
     case 'video/webm':
       return 'webm';
+    case 'application/vnd.apple.mpegurl':
+    case 'application/x-mpegURL':
+      return 'm3u8';
     default:
       return 'bin';
   }

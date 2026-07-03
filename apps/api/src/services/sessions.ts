@@ -143,7 +143,27 @@ export async function patchSession(
       });
     }
 
-    if (input.scores?.length || input.status) {
+    for (const photo of input.playerPhotos ?? []) {
+      await tx
+        .update(players)
+        .set({ photoUrl: photo.photoUrl })
+        .where(and(eq(players.id, photo.playerId), eq(players.sessionId, sessionId)));
+    }
+
+    const mediaPatch: Partial<typeof sessions.$inferInsert> = {};
+    if (input.videoUrl !== undefined) mediaPatch.videoUrl = input.videoUrl;
+    if (input.videoPoster !== undefined) mediaPatch.videoPoster = input.videoPoster;
+    if (input.hlsUrl !== undefined) mediaPatch.hlsUrl = input.hlsUrl;
+
+    const hasMediaPatch = Object.keys(mediaPatch).length > 0;
+    if (hasMediaPatch) {
+      await tx
+        .update(sessions)
+        .set({ ...mediaPatch, updatedAt: new Date() })
+        .where(eq(sessions.id, sessionId));
+    }
+
+    if (input.scores?.length || input.status || input.playerPhotos?.length || hasMediaPatch) {
       await tx.update(sessions).set({ updatedAt: new Date() }).where(eq(sessions.id, sessionId));
     }
 

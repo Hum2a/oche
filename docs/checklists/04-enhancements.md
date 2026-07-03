@@ -36,14 +36,14 @@ Legend: **Impact** (interviewer signal) · **Effort** (S/M/L)
 
 ## Tier 3 — Media (role-specific signal)
 
-|     | Enhancement                             | Impact                | Effort | Notes                                    |
-| --- | --------------------------------------- | --------------------- | ------ | ---------------------------------------- |
-| [ ] | Upload video/photo in UI                | R2 + signed URLs demo | M      | POST `/media/upload` + attach to session |
-| [ ] | Responsive images (`srcset`)            | Performance story     | S      | PlayerAvatar + history posters           |
-| [ ] | Run offline transcode on seed clip      | HLS + poster in R2    | M      | `scripts/transcode-local.mjs`            |
-| [ ] | Preconnect to API/media in `index.html` | Minor perf            | S      | Env-specific at build                    |
-| [ ] | Media Capabilities source pick          | Advanced video        | M      | `navigator.mediaCapabilities`            |
-| [ ] | Upload progress + cancel                | UX                    | M      | XHR/fetch stream to `/media/upload`      |
+|     | Enhancement                             | Impact                | Effort | Notes                                 |
+| --- | --------------------------------------- | --------------------- | ------ | ------------------------------------- |
+| [x] | Upload video/photo in UI                | R2 + signed URLs demo | M      | `SessionMediaSection` + CreateSession |
+| [x] | Responsive images (`srcset`)            | Performance story     | S      | `PosterThumb` + `media-src.ts`        |
+| [x] | Run offline transcode on seed clip      | HLS + poster in R2    | M      | `npm run media:transcode` + `--api`   |
+| [x] | Preconnect to API/media in `index.html` | Minor perf            | S      | Vite `injectPreconnect` plugin        |
+| [x] | Media Capabilities source pick          | Advanced video        | M      | `SessionVideo` component              |
+| [x] | Upload progress + cancel                | UX                    | M      | XHR in `upload-media.ts`              |
 
 ---
 

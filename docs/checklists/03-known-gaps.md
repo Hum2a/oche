@@ -22,14 +22,14 @@ Priority: 🔴 fix/explain before demo · 🟡 should fix if time · 🟢 defer 
 
 Claims in README, PERFORMANCE, MEDIA that are **design or partial** — don’t overstate in interview.
 
-| Pri | Claim                             | Reality                                        | Action                                             |
-| --- | --------------------------------- | ---------------------------------------------- | -------------------------------------------------- |
-| ✅  | ~~History list “virtualization”~~ | Fixed: `@tanstack/react-virtual` on History    | —                                                  |
-| ✅  | ~~Photos: srcset~~                | Fixed: `media-src.ts` + `PlayerAvatar` srcset  | —                                                  |
-| 🟡  | `preconnect` to media origin      | Only Google Fonts in `index.html`              | **Fix:** preconnect to API/R2 domain in prod build |
-| 🟡  | Media Capabilities API for video  | `SessionDetail` uses static `<source>`         | **Fix** or **edit** MEDIA.md                       |
-| 🟡  | HLS renditions                    | Schema + `<source>` support; seed has MP4 only | **Explain:** offline `transcode-local.mjs` path    |
-| 🟢  | Queue + Container transcoding     | Documented as paid-tier design                 | OK as “at scale”                                   |
+| Pri | Claim                             | Reality                                        | Action                                          |
+| --- | --------------------------------- | ---------------------------------------------- | ----------------------------------------------- |
+| ✅  | ~~History list “virtualization”~~ | Fixed: `@tanstack/react-virtual` on History    | —                                               |
+| ✅  | ~~Photos: srcset~~                | Fixed: `media-src.ts` + `PlayerAvatar` srcset  | —                                               |
+| ✅  | ~~`preconnect` to media origin~~  | Fixed: Vite injects API + ui-avatars at build  | —                                               |
+| ✅  | ~~Media Capabilities API~~        | Fixed: `SessionVideo` ranks sources            | —                                               |
+| 🟡  | HLS renditions                    | Schema + `<source>` support; seed has MP4 only | **Explain:** offline `transcode-local.mjs` path |
+| 🟢  | Queue + Container transcoding     | Documented as paid-tier design                 | OK as “at scale”                                |
 
 ---
 
