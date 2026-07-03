@@ -80,6 +80,7 @@
     "rules:sync": "node scripts/rules-sync.mjs",
     "rules:check": "node scripts/rules-sync.mjs --check",
     "docs:api": "typedoc",
+    "export:openapi": "node scripts/export-openapi.mjs",
     "size": "node scripts/size.mjs",
     "doctor": "node scripts/doctor.mjs",
     "media:transcode": "node scripts/transcode-local.mjs",

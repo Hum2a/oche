@@ -2,6 +2,16 @@ import path from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
+function apiOrigin() {
+    const base = process.env.VITE_API_BASE ?? 'http://localhost:8787';
+    try {
+        return new URL(base).origin;
+    }
+    catch {
+        return 'http://localhost:8787';
+    }
+}
 function injectPreconnect() {
     return {
         name: 'oche-inject-preconnect',
@@ -20,7 +30,45 @@ function injectPreconnect() {
 }
 export default defineConfig({
     envDir: path.resolve(__dirname, '../..'),
-    plugins: [react(), tailwindcss(), injectPreconnect()],
+    plugins: [
+        react(),
+        tailwindcss(),
+        injectPreconnect(),
+        VitePWA({
+            registerType: 'autoUpdate',
+            includeAssets: ['icon.svg', 'openapi.json'],
+            manifest: {
+                name: 'Oche — Game Session Dashboard',
+                short_name: 'Oche',
+                description: 'Venue scoreboard for 501-style sessions',
+                theme_color: '#c41e3a',
+                background_color: '#1a1a1f',
+                display: 'standalone',
+                start_url: '/',
+                icons: [
+                    { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+                    { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'maskable' },
+                ],
+            },
+            workbox: {
+                globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+                navigateFallback: '/index.html',
+                navigateFallbackDenylist: [/^\/docs\//],
+                runtimeCaching: [
+                    {
+                        urlPattern: ({ url }) => url.origin === apiOrigin() && /^\/sessions(\/|$|\?)/.test(url.pathname),
+                        handler: 'NetworkFirst',
+                        options: {
+                            cacheName: 'oche-api-read',
+                            networkTimeoutSeconds: 5,
+                            expiration: { maxEntries: 48, maxAgeSeconds: 86_400 },
+                            cacheableResponse: { statuses: [0, 200] },
+                        },
+                    },
+                ],
+            },
+        }),
+    ],
     resolve: { alias: { '@': path.resolve(__dirname, './src') } },
     build: { target: 'es2022', sourcemap: true },
 });

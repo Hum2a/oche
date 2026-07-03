@@ -1,13 +1,23 @@
-import { QueryClientProvider } from '@tanstack/react-query';
+import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
+import { createSyncStoragePersister } from '@tanstack/query-sync-storage-persister';
 import { lazy, Suspense } from 'react';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import { RouteSkeleton } from '@/components/motion/RouteSkeleton';
 import App from './App';
+import './i18n';
 import './index.css';
-import { queryClient } from './lib/query';
+import { initAnalytics } from './lib/analytics';
+import { queryClient, shouldPersistQueryKey } from './lib/query';
 import { AuthProvider } from './lib/auth';
+
+initAnalytics();
+
+const persister = createSyncStoragePersister({
+  storage: window.localStorage,
+  key: 'oche-query-cache',
+});
 
 const Overview = lazy(() => import('./routes/Overview').then((m) => ({ default: m.Overview })));
 const History = lazy(() => import('./routes/History').then((m) => ({ default: m.History })));
@@ -74,10 +84,19 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <QueryClientProvider client={queryClient}>
+    <PersistQueryClientProvider
+      client={queryClient}
+      persistOptions={{
+        persister,
+        maxAge: 1000 * 60 * 60 * 24,
+        dehydrateOptions: {
+          shouldDehydrateQuery: (q) => shouldPersistQueryKey(q.queryKey),
+        },
+      }}
+    >
       <AuthProvider>
         <RouterProvider router={router} />
       </AuthProvider>
-    </QueryClientProvider>
+    </PersistQueryClientProvider>
   </StrictMode>,
 );

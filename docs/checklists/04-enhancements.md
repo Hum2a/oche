@@ -86,13 +86,13 @@ Legend: **Impact** (interviewer signal) · **Effort** (S/M/L)
 
 ## Tier 7 — Nice extras (time permitting)
 
-|     | Enhancement                    | Notes                        |
-| --- | ------------------------------ | ---------------------------- |
-| [ ] | PWA / offline read-only cache  | Service worker for history   |
-| [ ] | Export session PDF/scorecard   | Hospitality venue feature    |
-| [ ] | i18n (EN first)                | 501 global footprint         |
-| [ ] | Analytics (privacy-preserving) | Plausible / CF Web Analytics |
-| [ ] | OpenAPI Swagger UI at `/docs`  | Static Redoc on Pages        |
+|     | Enhancement                    | Notes                                          |
+| --- | ------------------------------ | ---------------------------------------------- |
+| [x] | PWA / offline read-only cache  | Workbox + React Query persist + offline banner |
+| [x] | Export session PDF/scorecard   | Print-ready scorecard on SessionDetail         |
+| [x] | i18n (EN first)                | i18next + en.json; guides/tooltips deferred    |
+| [x] | Analytics (privacy-preserving) | Plausible / CF Web Analytics via VITE_*        |
+| [x] | OpenAPI Swagger UI at `/docs`  | Redoc + export:openapi → public/openapi.json   |
 
 ---
 
