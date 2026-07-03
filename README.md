@@ -66,4 +66,4 @@ Cursor pagination + composite indexes instead of `limit 50`; Postgres read repli
 
 ## Project layout & docs
 
-`apps/web` (SPA) · `apps/api` (Hono Worker + Durable Object) · `packages/db` (schema + RLS) · `packages/shared` (Zod + WS types) · `scripts` (DX) · `docs/` (ADRs, diagrams, deep-dives). Build it phase-by-phase with [docs/PROMPTS.md](docs/PROMPTS.md). License: MIT.
+`apps/web` (SPA) · `apps/api` (Hono Worker + Durable Object) · `packages/db` (schema + RLS) · `packages/shared` (Zod + WS types) · `scripts` (DX) · `docs/` (ADRs, diagrams, **[roadmap & checklists](docs/README.md)**). Build it phase-by-phase with [docs/PROMPTS.md](docs/PROMPTS.md). License: MIT.

@@ -1,20 +1,27 @@
 # Oche — submission checklists
 
-Systematic checklists for the **501 Cloud Developer** homework and interview prep. Work through them in order before submitting or walking through the solution in an interview.
+Systematic checklists for the **501 Cloud Developer** homework and interview prep.
+
+**Master plan:** [../ROADMAP.md](../ROADMAP.md) (status snapshot, all 7 tiers, sprint plan)  
+**Original spec:** [../HOMEWORK-SPEC.md](../HOMEWORK-SPEC.md)  
+**Docs hub:** [../README.md](../README.md)
+
+Work through in order before submitting or walking through the solution in an interview.
 
 | # | Document | Purpose |
 |---|----------|---------|
 | 1 | [01-homework-rubric.md](./01-homework-rubric.md) | Every requirement from the technical task + job-spec signals |
 | 2 | [02-pre-submission.md](./02-pre-submission.md) | Manual verification: local, staging, production, CI, demo script |
-| 3 | [03-known-gaps.md](./03-known-gaps.md) | Issues, oversights, and README claims vs reality — fix or be ready to explain |
-| 4 | [04-enhancements.md](./04-enhancements.md) | Post-submission polish and “extend it” ideas ranked by impact |
+| 3 | [03-known-gaps.md](./03-known-gaps.md) | Issues, oversights, README vs reality — fix or explain |
+| 4 | [04-enhancements.md](./04-enhancements.md) | Post-submission polish — checkbox backlog (Tiers 1–7) |
 
 ## How to use
 
-1. Open **01-homework-rubric** — confirm each graded item is implemented (tick when verified, not just “we think it’s done”).
-2. Run **02-pre-submission** end-to-end on your machine and on staging URLs.
-3. Triage **03-known-gaps** — fix high-priority items or add honest notes to [SUBMISSION.md](../../SUBMISSION.md) / interview prep ([INTERVIEW.md](../INTERVIEW.md)).
-4. Pick items from **04-enhancements** only after core + staging deploy are green.
+1. Read [ROADMAP.md](../ROADMAP.md) for the big picture and sprint plan.
+2. Open **01-homework-rubric** — tick when verified (not just “implemented in code”).
+3. Run **02-pre-submission** on your machine and staging URLs.
+4. Triage **03-known-gaps** — fix 🔴 or note for [INTERVIEW.md](../INTERVIEW.md).
+5. Implement from **04-enhancements** / ROADMAP Tier 1 when ready to code.
 
 ## Quick commands
 
