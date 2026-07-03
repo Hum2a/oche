@@ -1,23 +1,24 @@
-name: release
+# GitHub Release notes
+
+Creates a GitHub Release when a semver tag is pushed. Production deploy is handled separately by deploy-production.yml.
+
+name: GitHub Release
+
 on:
   push:
-    branches: [main]
+    tags: ['v*']
+
 permissions:
   contents: write
-  pull-requests: write
+
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
         with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - uses: changesets/action@v1
-        with:
-          version: npm run version
-          title: 'chore: release'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          generate_release_notes: true
+          draft: false
+          prerelease: ${{ contains(github.ref_name, '-') }}

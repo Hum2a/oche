@@ -13,7 +13,7 @@
 ## Flow
 
 - Push to **`main`** → `ci.yml` (full verify) + `deploy-staging.yml` (migrate, force RLS, deploy staging Worker/Pages). Manual re-run via **Actions → Deploy staging → Run workflow**.
-- Tag **`v*`** on `main` → `deploy-production.yml` (gated by GitHub **production** environment) migrates prod + deploys prod.
+- Tag **`v*`** on `main` → `deploy-production.yml` (gated by GitHub **production** environment) migrates prod + deploys prod. See [RELEASE.md](RELEASE.md) for the release script and npm commands.
 - Rollback: see RUNBOOK.md.
 
 ## CI secrets (optional but recommended)
