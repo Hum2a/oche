@@ -3,9 +3,9 @@
 ## Frontend
 
 - Lazy routes (code splitting); TanStack Query caching + dedupe + optimistic score writes.
-- Virtualize the history list past ~50 rows.
-- Images: AVIF/WebP `srcset`/`sizes`, fixed dimensions (no CLS), lazy + async decode.
-- Video: `preload="metadata"`, poster, byte-range; `preconnect` to media origin.
+- Virtualize the history list past ~50 rows (Tier 2 — not yet implemented).
+- Player avatars: `srcset` for ui-avatars URLs; fixed dimensions (no CLS); lazy + async decode.
+- Video: `preload="metadata"`, poster, byte-range via API/R2 or CDN URLs.
 - CI enforces a bundle budget (`npm run size`).
 
 ## Backend / data

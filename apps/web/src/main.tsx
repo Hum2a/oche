@@ -9,6 +9,9 @@ import { queryClient } from './lib/query';
 
 const Overview = lazy(() => import('./routes/Overview').then((m) => ({ default: m.Overview })));
 const History = lazy(() => import('./routes/History').then((m) => ({ default: m.History })));
+const CreateSession = lazy(() =>
+  import('./routes/CreateSession').then((m) => ({ default: m.CreateSession })),
+);
 const SessionDetail = lazy(() =>
   import('./routes/SessionDetail').then((m) => ({ default: m.SessionDetail })),
 );
@@ -35,6 +38,14 @@ const router = createBrowserRouter([
         element: (
           <Page>
             <History />
+          </Page>
+        ),
+      },
+      {
+        path: 'sessions/new',
+        element: (
+          <Page>
+            <CreateSession />
           </Page>
         ),
       },

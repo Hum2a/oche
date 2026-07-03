@@ -8,9 +8,7 @@ async function waitForLiveBoard(page: Page) {
 }
 
 test.beforeAll(async ({ request }) => {
-  await expect
-    .poll(async () => (await request.get(`${API}/health`)).ok(), { timeout: 30_000 })
-    .toBeTruthy();
+  await expect.poll(async () => (await request.get(`${API}/health`)).ok(), { timeout: 30_000 }).toBeTruthy();
   const res = await request.get(`${API}/sessions`, { headers: { 'x-oche-owner': 'demo-key-a' } });
   expect(res.ok()).toBeTruthy();
 });
@@ -41,7 +39,10 @@ test('score edit persists after reload', async ({ page }) => {
   const patchDone = page.waitForResponse(
     (r) => r.url().includes('/sessions/') && r.request().method() === 'PATCH' && r.ok(),
   );
-  await page.getByRole('button', { name: /Increase/i }).first().click();
+  await page
+    .getByRole('button', { name: /Increase/i })
+    .first()
+    .click();
   await patchDone;
   await expect(score).toHaveText(String(before + 1));
 
@@ -76,7 +77,10 @@ test('two tabs receive live score updates', async ({ browser }) => {
   const patchDone = pageA.waitForResponse(
     (r) => r.url().includes('/sessions/') && r.request().method() === 'PATCH' && r.ok(),
   );
-  await pageA.getByRole('button', { name: /Increase/i }).first().click();
+  await pageA
+    .getByRole('button', { name: /Increase/i })
+    .first()
+    .click();
   await patchDone;
   await expect(scoreA).toHaveText(String(before + 1));
   await expect(scoreB).toHaveText(String(before + 1), { timeout: 10_000 });

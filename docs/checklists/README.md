@@ -8,12 +8,12 @@ Systematic checklists for the **501 Cloud Developer** homework and interview pre
 
 Work through in order before submitting or walking through the solution in an interview.
 
-| # | Document | Purpose |
-|---|----------|---------|
-| 1 | [01-homework-rubric.md](./01-homework-rubric.md) | Every requirement from the technical task + job-spec signals |
-| 2 | [02-pre-submission.md](./02-pre-submission.md) | Manual verification: local, staging, production, CI, demo script |
-| 3 | [03-known-gaps.md](./03-known-gaps.md) | Issues, oversights, README vs reality — fix or explain |
-| 4 | [04-enhancements.md](./04-enhancements.md) | Post-submission polish — checkbox backlog (Tiers 1–7) |
+| #   | Document                                         | Purpose                                                          |
+| --- | ------------------------------------------------ | ---------------------------------------------------------------- |
+| 1   | [01-homework-rubric.md](./01-homework-rubric.md) | Every requirement from the technical task + job-spec signals     |
+| 2   | [02-pre-submission.md](./02-pre-submission.md)   | Manual verification: local, staging, production, CI, demo script |
+| 3   | [03-known-gaps.md](./03-known-gaps.md)           | Issues, oversights, README vs reality — fix or explain           |
+| 4   | [04-enhancements.md](./04-enhancements.md)       | Post-submission polish — checkbox backlog (Tiers 1–7)            |
 
 ## How to use
 

@@ -2,8 +2,11 @@ import type { Session } from '@oche/shared';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { PlayerAvatar } from '@/components/PlayerAvatar';
+import { SessionId } from '@/components/SessionId';
 import { useLiveSession } from '@/hooks/useLiveSession';
 import { api } from '@/lib/api';
+import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
 
 /** Primary screen: the most recent active session with editable, live scores. */
 export function Overview() {
@@ -14,7 +17,14 @@ export function Overview() {
   if (error)
     return <p className="text-[var(--color-amber)]">Couldn’t load sessions. Check the API is running.</p>;
   if (!firstActive)
-    return <p className="text-[var(--color-muted)]">No sessions yet. Create one to get started.</p>;
+    return (
+      <section className="grid gap-4">
+        <p className="text-[var(--color-muted)]">No sessions yet.</p>
+        <Button asChild>
+          <Link to="/sessions/new">Create a session</Link>
+        </Button>
+      </section>
+    );
 
   return <SessionPanel id={firstActive.id} />;
 }
@@ -68,6 +78,7 @@ function SessionPanel({ id }: { id: string }) {
       <div className="mb-6 flex items-baseline justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold">{session.title}</h1>
+          <SessionId id={session.id} />
           <p className="mt-1 text-xs text-[var(--color-muted)]">
             {connected ? 'Live' : 'Polling every 5s (WebSocket reconnecting…)'}
           </p>

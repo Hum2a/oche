@@ -4,14 +4,14 @@ Central index for the **501 Cloud Developer** take-home. Start here before imple
 
 ## Before you begin (read in order)
 
-| Step | Document | Purpose |
-|------|----------|---------|
-| 1 | [HOMEWORK-SPEC.md](./HOMEWORK-SPEC.md) | Original company brief + technical task requirements |
-| 2 | [ROADMAP.md](./ROADMAP.md) | Current status, gaps summary, all enhancement tiers, sprint plan |
-| 3 | [checklists/01-homework-rubric.md](./checklists/01-homework-rubric.md) | Tick off each rubric item |
-| 4 | [checklists/02-pre-submission.md](./checklists/02-pre-submission.md) | Manual verification + deploy |
-| 5 | [checklists/03-known-gaps.md](./checklists/03-known-gaps.md) | Fix or explain before interview |
-| 6 | [checklists/04-enhancements.md](./checklists/04-enhancements.md) | Full enhancement backlog (checkboxes) |
+| Step | Document                                                               | Purpose                                                          |
+| ---- | ---------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| 1    | [HOMEWORK-SPEC.md](./HOMEWORK-SPEC.md)                                 | Original company brief + technical task requirements             |
+| 2    | [ROADMAP.md](./ROADMAP.md)                                             | Current status, gaps summary, all enhancement tiers, sprint plan |
+| 3    | [checklists/01-homework-rubric.md](./checklists/01-homework-rubric.md) | Tick off each rubric item                                        |
+| 4    | [checklists/02-pre-submission.md](./checklists/02-pre-submission.md)   | Manual verification + deploy                                     |
+| 5    | [checklists/03-known-gaps.md](./checklists/03-known-gaps.md)           | Fix or explain before interview                                  |
+| 6    | [checklists/04-enhancements.md](./checklists/04-enhancements.md)       | Full enhancement backlog (checkboxes)                            |
 
 **Submission one-pager:** [SUBMISSION.md](../SUBMISSION.md)  
 **Interview prep:** [INTERVIEW.md](./INTERVIEW.md)
@@ -20,16 +20,16 @@ Central index for the **501 Cloud Developer** take-home. Start here before imple
 
 ## Architecture & design
 
-| Doc | Topic |
-|-----|-------|
-| [ARCHITECTURE.md](../ARCHITECTURE.md) | System overview |
-| [SECURITY.md](../SECURITY.md) | Threat model + controls |
-| [RLS.md](./RLS.md) | Row-level security |
-| [PERFORMANCE.md](./PERFORMANCE.md) | Frontend + backend perf notes |
-| [MEDIA.md](./MEDIA.md) | Images, video, R2, transcoding |
-| [ENVIRONMENTS.md](./ENVIRONMENTS.md) | Staging vs production |
-| [DEPLOYMENT.md](./DEPLOYMENT.md) | One-time Cloudflare setup |
-| [RUNBOOK.md](./RUNBOOK.md) | Ops troubleshooting |
+| Doc                                   | Topic                          |
+| ------------------------------------- | ------------------------------ |
+| [ARCHITECTURE.md](../ARCHITECTURE.md) | System overview                |
+| [SECURITY.md](../SECURITY.md)         | Threat model + controls        |
+| [RLS.md](./RLS.md)                    | Row-level security             |
+| [PERFORMANCE.md](./PERFORMANCE.md)    | Frontend + backend perf notes  |
+| [MEDIA.md](./MEDIA.md)                | Images, video, R2, transcoding |
+| [ENVIRONMENTS.md](./ENVIRONMENTS.md)  | Staging vs production          |
+| [DEPLOYMENT.md](./DEPLOYMENT.md)      | One-time Cloudflare setup      |
+| [RUNBOOK.md](./RUNBOOK.md)            | Ops troubleshooting            |
 
 ## ADRs (`docs/adr/`)
 

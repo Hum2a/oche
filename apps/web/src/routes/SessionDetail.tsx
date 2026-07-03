@@ -1,5 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
+import { SessionId } from '@/components/SessionId';
+import { PlayerAvatar } from '@/components/PlayerAvatar';
 import { api } from '@/lib/api';
 
 /** Session detail: scoreboard + game video (poster, metadata preload, byte-range via CDN). */
@@ -21,6 +23,7 @@ export function SessionDetail() {
     <article className="grid gap-6">
       <header>
         <h1 className="text-2xl font-semibold">{session.title}</h1>
+        <SessionId id={session.id} />
         <p className="text-sm text-[var(--color-muted)] capitalize">{session.status}</p>
       </header>
 
@@ -47,7 +50,10 @@ export function SessionDetail() {
             key={p.id}
             className="flex items-center justify-between rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-3"
           >
-            <span className="font-medium">{p.name}</span>
+            <span className="flex items-center gap-3">
+              <PlayerAvatar name={p.name} photoUrl={p.photoUrl} />
+              <span className="font-medium">{p.name}</span>
+            </span>
             <span className="score text-2xl">{p.score}</span>
           </li>
         ))}

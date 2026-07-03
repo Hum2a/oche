@@ -1,3 +1,5 @@
+import { avatarSrcSet } from '@/lib/media-src';
+
 /** Player photo with responsive sizing, lazy load, and initials fallback. */
 export function PlayerAvatar({ name, photoUrl }: { name: string; photoUrl?: string | null }) {
   const initials = name
@@ -8,9 +10,12 @@ export function PlayerAvatar({ name, photoUrl }: { name: string; photoUrl?: stri
     .toUpperCase();
 
   if (photoUrl) {
+    const srcSet = avatarSrcSet(photoUrl);
     return (
       <img
         src={photoUrl}
+        srcSet={srcSet}
+        sizes={srcSet ? '40px' : undefined}
         alt=""
         width={40}
         height={40}

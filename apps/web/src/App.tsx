@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 const tabs = [
   { to: '/', label: 'Live sessions', end: true },
   { to: '/history', label: 'Match history', end: false },
+  { to: '/sessions/new', label: 'New session', end: false },
 ];
 
 export default function App() {
