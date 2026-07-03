@@ -26,7 +26,7 @@ export function SessionId({ id }: { id: string }) {
       <button
         type="button"
         onClick={copy}
-        className="rounded border border-[var(--color-line)] px-2 py-0.5 text-[10px] uppercase tracking-wide hover:border-[var(--color-oche)]"
+        className="oche-press oche-interactive rounded border border-[var(--color-line)] px-2 py-0.5 text-[10px] uppercase tracking-wide hover:border-[var(--color-oche)] active:border-[var(--color-oche)]"
         aria-label={`Copy session ID ${id}`}
       >
         {copied ? 'Copied' : 'Copy'}

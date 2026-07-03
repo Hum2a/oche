@@ -17,7 +17,7 @@ const tables = await sql`
   select relname, relrowsecurity, relforcerowsecurity
   from pg_class c join pg_namespace n on n.oid = c.relnamespace
   where n.nspname = 'public' and c.relkind = 'r'
-    and relname in ('sessions','players','score_events')`;
+    and relname in ('sessions','players','score_events','api_keys')`;
 
 let ok = true;
 for (const t of tables) {

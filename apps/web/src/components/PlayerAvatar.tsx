@@ -21,7 +21,7 @@ export function PlayerAvatar({ name, photoUrl }: { name: string; photoUrl?: stri
         height={40}
         loading="lazy"
         decoding="async"
-        className="h-10 w-10 rounded-full object-cover bg-[var(--color-line)]"
+        className="h-10 w-10 rounded-full object-cover bg-[var(--color-line)] oche-interactive transition-transform duration-[var(--duration-normal)] hover:scale-105"
       />
     );
   }

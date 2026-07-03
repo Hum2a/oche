@@ -5,4 +5,5 @@ globs: "apps/api/**/*.ts"
 - Endpoints: GET /sessions, GET /sessions/:id, POST /sessions, PATCH /sessions/:id, WS /sessions/:id/live.
 - Validate bodies with Zod `.strict()`; respond `{ error, issues? }` on failure (422), never a stack trace.
 - Resolve the principal once per request; wrap every DB call in `withPrincipal()`.
-- CORS allowlist = env `APP_ORIGIN`. Security headers + rate limit on all routes.
+- CORS allowlist = env `APP_ORIGIN`. Security headers + DO rate limit on all routes (except `/health`, `/openapi.json`).
+- Structured JSON logging + `X-Trace-Id`; deep readiness at `GET /health?deep=1`. See **35-scale**.

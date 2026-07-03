@@ -43,4 +43,12 @@ describe('PatchSessionInput', () => {
       PatchSessionInput.safeParse({ scores: [{ playerId: crypto.randomUUID(), delta: 20 }] }).success,
     ).toBe(true);
   });
+  it('accepts media attachment fields', () => {
+    expect(
+      PatchSessionInput.safeParse({
+        videoUrl: 'videos/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.mp4',
+        videoPoster: 'photos/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.avif',
+      }).success,
+    ).toBe(true);
+  });
 });

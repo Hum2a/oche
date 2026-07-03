@@ -1,11 +1,20 @@
-import type { CreateSessionInput, PatchSessionInput, Session, SessionSummary } from '@oche/shared';
+import type {
+  ApiKeySummary,
+  CreateApiKeyInput,
+  CreateApiKeyResponse,
+  CreateSessionInput,
+  PatchSessionInput,
+  Session,
+  SessionSummary,
+} from '@oche/shared';
+import { getAuthHeaders, getApiKey, getToken } from './auth-store';
 
 const BASE = import.meta.env.VITE_API_BASE ?? 'http://localhost:8787';
 
 async function req<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${BASE}${path}`, {
     ...init,
-    headers: { 'content-type': 'application/json', 'x-oche-owner': 'demo-key-a', ...init?.headers },
+    headers: { 'content-type': 'application/json', ...getAuthHeaders(), ...init?.headers },
   });
   if (!res.ok) {
     const body = (await res.json().catch(() => ({ error: res.statusText }))) as { error: string };
@@ -31,5 +40,14 @@ export const api = {
     req<{ ok: true }>(`/sessions/${id}`, { method: 'PATCH', body: JSON.stringify(body) }),
   patchScores: (id: string, scores: Array<{ playerId: string; delta?: number; set?: number }>) =>
     api.patchSession(id, { scores }),
-  wsUrl: (id: string) => `${BASE.replace(/^http/, 'ws')}/sessions/${id}/live?key=demo-key-a`,
+  listApiKeys: () => req<{ data: ApiKeySummary[] }>('/auth/keys'),
+  createApiKey: (body: CreateApiKeyInput) =>
+    req<CreateApiKeyResponse>('/auth/keys', { method: 'POST', body: JSON.stringify(body) }),
+  revokeApiKey: (id: string) => req<{ ok: true }>(`/auth/keys/${id}`, { method: 'DELETE' }),
+  wsUrl: (id: string) => {
+    const token = getToken();
+    const wsBase = `${BASE.replace(/^http/, 'ws')}/sessions/${id}/live`;
+    if (token) return `${wsBase}?token=${encodeURIComponent(token)}`;
+    return `${wsBase}?key=${encodeURIComponent(getApiKey())}`;
+  },
 };

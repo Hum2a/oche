@@ -1,8 +1,33 @@
 ---
-description: Styling — Tailwind v4 + shadcn only
+description: Styling — Tailwind v4 + shadcn + Oche motion system
 globs: "apps/web/**/*.{ts,tsx,css}"
 ---
-- Tailwind utilities + shadcn/ui components only. No ad-hoc CSS files.
-- Theme tokens live once in `src/index.css` (`@theme`). Identity = "live scoreboard":
-  deep slate canvas, chalk text, single `--color-oche` accent, condensed tabular `.score` numerals.
-- Don't ship default-looking shadcn; keep the deliberate accent + spacing rhythm.
+# Visual identity
+- Tailwind utilities + shadcn/ui components only. Theme tokens live in `src/index.css` (`@theme`).
+- Identity = "live scoreboard": deep slate canvas, chalk text, single `--color-oche` accent, condensed tabular `.score` numerals.
+- Don't ship default-looking shadcn; keep deliberate accent + spacing rhythm.
+
+# Motion philosophy (interview polish)
+Every interactive surface should feel **modern, smooth, and subtly captivating** — never flashy or distracting.
+
+**Page loads & route entry:** see **31-page-load-motion** — skeletons + slide entrances mandatory; no bare "Loading…" text.
+
+## Principles
+- **Press feedback:** every `<button>`, shadcn `Button`, and tab control uses `.oche-press` (scale 0.92 + brightness on `:active`). Accent actions add `.oche-press-accent`. Never ship a button without active feedback.
+- **Live scores:** use `AnimatedScore` (`@number-flow/react`) for changing numerals — digit scroll with Oche easing; respects `prefers-reduced-motion`.
+- **Easing:** `--ease-oche` (smooth deceleration) for UI; `--ease-spring` for score numerals. Durations: `--duration-fast` (180ms), `--duration-normal` (280ms), `--duration-slow` (420ms).
+- **Tab highlights:** always use `TabStrip` with sliding `.oche-indicator` — never instant background swaps.
+- **Tab / route content:** wrap changing panels in `AnimatedPanel` or `AnimatedOutlet` so content **slides horizontally** (forward = from right, back = from left).
+- **Lists:** stagger entry with `.oche-stagger` on `<ul>` children (scoreboards, player rows).
+- **Reduced motion:** all animations respect `prefers-reduced-motion` in `index.css`. Never bypass this.
+
+## When adding UI
+1. Prefer motion utilities in `index.css` over one-off inline styles.
+2. Reuse `components/motion/` (`TabStrip`, `AnimatedPanel`, `AnimatedOutlet`) before inventing new patterns.
+3. Route-level direction logic lives in `lib/motion.ts`.
+4. Score changes: `.oche-score-pulse` on the row; `.score` transitions for numeral updates.
+
+## Don't
+- Add framer-motion or other animation libraries unless explicitly requested.
+- Use bounce/elastic easing or long (>500ms) transitions.
+- Animate layout-critical properties without `prefers-reduced-motion` fallback.

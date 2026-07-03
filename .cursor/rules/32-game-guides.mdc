@@ -1,0 +1,55 @@
+---
+description: Playful game-mode instructions — keep copy and UI in sync
+globs: "apps/web/src/{content,components}/**/*,apps/web/src/routes/*.tsx,docs/GAME-GUIDES.md,packages/db/src/seed.ts"
+---
+# Game guides (how to play)
+
+Oche is a **venue scoreboard** for 501-style competitive socialising. Every active session should show **clear, playful** instructions for how that game is played.
+
+## Single source of truth
+
+All rules copy: **`apps/web/src/content/game-guides.ts`**
+
+Human index: **[docs/GAME-GUIDES.md](../../docs/GAME-GUIDES.md)**
+
+Do **not** duplicate long rules in components, README, or routes — import from `content/game-guides.ts`.
+
+## When to update
+
+Update guides when you:
+
+- Add a new game mode or change rules copy
+- Add seed sessions that showcase a mode (`packages/db/src/seed.ts` titles should match `resolveGameId()` keywords)
+- Change how scores are tracked on the dashboard (update each guide’s `scoringHint`)
+- Add create-session fields that pick game mode
+
+## Required UI
+
+| Surface | Requirement |
+| ------- | ------------- |
+| **Overview** (live) | `<GameGuideCard gameId={…} defaultOpen />` below session header |
+| **Session detail** | `<GameGuideCard />` (collapsed default ok) |
+| **Create session** | Game mode picker bound to `GameId` + live `GameGuideCard` preview |
+
+Resolve mode: `resolveGameId(session.title)` unless an explicit `gameType` field exists on the session.
+
+## Copy style (501-facing)
+
+- **Playful, not silly** — one light venue joke per guide (`venueTip`); rules stay accurate.
+- Structure every guide: `objective` → numbered `steps` → `scoringHint` (Oche board) → `venueTip`.
+- Use plain English; explain busts, doubles, marks, lives where relevant.
+- No walls of text — 4–6 steps max.
+
+## Adding a new `GameId`
+
+1. Extend `GameId` type and `GAME_GUIDES` record.
+2. Add to `GAME_OPTIONS` (auto from record keys if id added to record).
+3. Extend `resolveGameId()` with title keywords **or** wire explicit picker → persisted field.
+4. Update `docs/GAME-GUIDES.md` index table.
+5. Add/update a seed session title that triggers the mode in demos.
+
+## Don’t
+
+- Hard-code rules strings in `Overview.tsx`, `SessionDetail.tsx`, or `CreateSession.tsx`.
+- Ship a new seed game title without checking `resolveGameId()` still maps correctly.
+- Remove `scoringHint` — interviewers should see how software maps to venue workflow.
