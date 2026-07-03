@@ -173,6 +173,54 @@
   .oche-enter-up {
     animation: oche-fade-up var(--duration-normal) var(--ease-oche) both;
   }
+
+  /* Collapsible panels — smooth height + content reveal (guides, accordions) */
+  .oche-collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--duration-slow) var(--ease-spring);
+  }
+
+  .oche-collapse[data-open='true'] {
+    grid-template-rows: 1fr;
+  }
+
+  .oche-collapse__inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .oche-collapse__body {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.985);
+    transform-origin: top center;
+    transition:
+      opacity var(--duration-normal) var(--ease-oche),
+      transform var(--duration-slow) var(--ease-spring);
+  }
+
+  .oche-collapse[data-open='true'] .oche-collapse__body {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .oche-collapse-chevron {
+    transition:
+      transform var(--duration-slow) var(--ease-spring),
+      color var(--duration-normal) var(--ease-oche);
+  }
+
+  .oche-guide[data-open='true'] .oche-collapse-chevron {
+    transform: rotate(180deg);
+    color: var(--color-oche);
+  }
+
+  .oche-guide-open {
+    border-color: color-mix(in srgb, var(--color-oche) 40%, var(--color-line)) !important;
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--color-oche) 12%, transparent),
+      0 10px 28px rgb(0 0 0 / 0.18);
+  }
 }
 
 @keyframes oche-fade-in {
