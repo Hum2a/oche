@@ -173,11 +173,20 @@ export const openApiDocument = {
     '/health': {
       get: {
         security: [],
+        parameters: [
+          {
+            name: 'deep',
+            in: 'query',
+            schema: { type: 'string', enum: ['1'] },
+            description: 'When `1`, ping Postgres (readiness)',
+          },
+        ],
         responses: {
           '200': {
-            description: 'Liveness probe',
+            description: 'Liveness or readiness (deep=1)',
             content: { 'application/json': { schema: { type: 'object' } } },
           },
+          '503': { description: 'DB unreachable (deep=1 only)' },
         },
       },
     },

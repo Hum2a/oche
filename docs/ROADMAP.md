@@ -1,6 +1,6 @@
 # Project roadmap — Oche take-home
 
-**Last updated:** Tier 4 complete — verify staging deploy next.  
+**Last updated:** Tier 5 complete — verify staging deploy next.  
 **Goal:** Close homework gaps, verify staging/prod, then polish for interview.
 
 Use checkbox files in [checklists/](./checklists/) to track progress. This doc is the **narrative + full tier reference**.
@@ -93,16 +93,16 @@ Detailed checkboxes: [checklists/04-enhancements.md](./checklists/04-enhancement
 
 ---
 
-### Tier 5 — Scale & reliability
+### Tier 5 — Scale & reliability (**complete**)
 
-| #   | Enhancement                    | Effort | Notes                                       |
-| --- | ------------------------------ | ------ | ------------------------------------------- |
-| 5.1 | DO-backed rate limiting        | M      | Replace in-memory token bucket              |
-| 5.2 | KV cache for session list      | M      | TTL + invalidate on PATCH                   |
-| 5.3 | Structured logging + trace IDs | M      | JSON logs, cf-ray correlation               |
-| 5.4 | Hyperdrive + read replicas     | L      | Neon replica routing story                  |
-| 5.5 | Queue + Container transcoding  | L      | Paid tier; design in [MEDIA.md](./MEDIA.md) |
-| 5.6 | Deep health check              | S      | `/health?deep=1` with DB ping               |
+| #   | Enhancement                    | Effort | Notes                                   |
+| --- | ------------------------------ | ------ | --------------------------------------- |
+| 5.1 | DO-backed rate limiting        | M      | ✅ `RateLimiter` DO per IP              |
+| 5.2 | KV cache for session list      | M      | ✅ 15s TTL + version bump invalidation  |
+| 5.3 | Structured logging + trace IDs | M      | ✅ JSON logs + `X-Trace-Id`             |
+| 5.4 | Hyperdrive + read replicas     | L      | ✅ Documented in [SCALE.md](./SCALE.md) |
+| 5.5 | Queue + Container transcoding  | L      | ✅ Pipeline in [MEDIA.md](./MEDIA.md)   |
+| 5.6 | Deep health check              | S      | ✅ `/health?deep=1` DB ping             |
 
 ---
 

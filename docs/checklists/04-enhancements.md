@@ -49,8 +49,8 @@ Legend: **Impact** (interviewer signal) · **Effort** (S/M/L)
 
 ## Tier 4 — Auth & multi-tenant (interview “extend it”)
 
-|     | Enhancement                              | Impact          | Effort | Notes                                                 |
-| --- | ---------------------------------------- | --------------- | ------ | ----------------------------------------------------- |
+|     | Enhancement                              | Impact          | Effort | Notes                                              |
+| --- | ---------------------------------------- | --------------- | ------ | -------------------------------------------------- |
 | [x] | JWT auth (Neon Auth / Clerk / CF Access) | Production path | L      | HS256 JWT + `/auth/token`; Neon upgrade in AUTH.md |
 | [x] | RLS via `auth.user_id()`                 | Neon native     | L      | Documented + example SQL; GUC kept for take-home   |
 | [x] | Owner switcher in dev                    | Demo RLS        | S      | `OwnerSwitcher` in header                          |
@@ -60,14 +60,14 @@ Legend: **Impact** (interviewer signal) · **Effort** (S/M/L)
 
 ## Tier 5 — Scale & reliability
 
-|     | Enhancement                    | Impact                    | Effort | Notes                             |
-| --- | ------------------------------ | ------------------------- | ------ | --------------------------------- |
-| [ ] | DO-backed rate limiting        | Honest production limiter | M      | Replace in-memory bucket          |
-| [ ] | KV cache for session list      | Hot read path             | M      | Short TTL + invalidation on PATCH |
-| [ ] | Structured logging + trace IDs | Ops                       | M      | `console.log` → JSON + cf-ray     |
-| [ ] | Hyperdrive + read replica note | Scale story               | L      | Neon replica + routing            |
-| [ ] | Queue + Container transcoding  | Full media pipeline       | L      | Paid tier; design in MEDIA.md     |
-| [ ] | Health + readiness endpoints   | K8s-style                 | S      | DB ping on `/health?deep=1`       |
+|     | Enhancement                    | Impact                    | Effort | Notes                                |
+| --- | ------------------------------ | ------------------------- | ------ | ------------------------------------ |
+| [x] | DO-backed rate limiting        | Honest production limiter | M      | `RateLimiter` DO per IP              |
+| [x] | KV cache for session list      | Hot read path             | M      | 15s TTL + version bump on POST/PATCH |
+| [x] | Structured logging + trace IDs | Ops                       | M      | JSON logs + `X-Trace-Id` / cf-ray    |
+| [x] | Hyperdrive + read replica note | Scale story               | L      | Documented in SCALE.md               |
+| [x] | Queue + Container transcoding  | Full media pipeline       | L      | Pipeline design in MEDIA.md          |
+| [x] | Health + readiness endpoints   | K8s-style                 | S      | `/health?deep=1` DB ping             |
 
 ---
 
