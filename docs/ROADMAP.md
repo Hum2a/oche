@@ -1,6 +1,6 @@
 # Project roadmap — Oche take-home
 
-**Last updated:** Tier 6 complete — verify staging deploy next.  
+**Last updated:** Tier 7 complete — verify staging deploy next.  
 **Goal:** Close homework gaps, verify staging/prod, then polish for interview.
 
 Use checkbox files in [checklists/](./checklists/) to track progress. This doc is the **narrative + full tier reference**.
@@ -119,15 +119,15 @@ Detailed checkboxes: [checklists/04-enhancements.md](./checklists/04-enhancement
 
 ---
 
-### Tier 7 — Nice extras (time permitting)
+### Tier 7 — Nice extras (time permitting) (**complete**)
 
-| #   | Enhancement                        | Notes                        |
-| --- | ---------------------------------- | ---------------------------- |
-| 7.1 | PWA / offline read-only cache      | Service worker for history   |
-| 7.2 | Export session PDF / scorecard     | Venue-facing feature         |
-| 7.3 | i18n (EN first)                    | Global product fit           |
-| 7.4 | Privacy-preserving analytics       | Plausible / CF Web Analytics |
-| 7.5 | OpenAPI Swagger / Redoc at `/docs` | Static docs on Pages         |
+| #   | Enhancement                        | Notes                                             |
+| --- | ---------------------------------- | ------------------------------------------------- |
+| 7.1 | PWA / offline read-only cache      | ✅ Workbox + React Query persist + offline banner |
+| 7.2 | Export session PDF / scorecard     | ✅ Print-ready scorecard on SessionDetail         |
+| 7.3 | i18n (EN first)                    | ✅ i18next + `en.json`; guides deferred           |
+| 7.4 | Privacy-preserving analytics       | ✅ Plausible / CF Web Analytics via `VITE_*`      |
+| 7.5 | OpenAPI Swagger / Redoc at `/docs` | ✅ Redoc static page + `export:openapi` script    |
 
 ---
 

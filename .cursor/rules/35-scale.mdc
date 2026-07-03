@@ -13,7 +13,7 @@ globs: "apps/api/**/*.ts"
 ## Session list cache
 
 - Cache only `GET /sessions` via `lib/session-cache.ts` + `CACHE` KV.
-- TTL 15s; invalidate with `bumpSessionListCache()` on `POST` / `PATCH`.
+- TTL 60s in KV (Cloudflare minimum); HTTP `max-age=15`; invalidate with `bumpSessionListCache()` on `POST` / `PATCH`.
 - Set `X-Cache: HIT|MISS` on list responses.
 
 ## Logging
