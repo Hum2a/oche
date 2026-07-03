@@ -21,9 +21,10 @@ class_name = "RateLimiter"
 tag = "v1"
 new_sqlite_classes = ["SessionRoom"]
 
+# SQLite-backed DO required on Workers free plan (same as SessionRoom).
 [[migrations]]
 tag = "v2"
-new_classes = ["RateLimiter"]
+new_sqlite_classes = ["RateLimiter"]
 
 # Edge cache (session list). Create for staging/prod: wrangler kv namespace create oche-cache-<env>
 [[kv_namespaces]]
