@@ -14,7 +14,7 @@ export function QueryError({
 }) {
   return (
     <section
-      className="grid gap-3 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] p-6"
+      className="oche-enter-up grid gap-3 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] p-6"
       role="alert"
     >
       <p className="text-[var(--color-amber)]">{message}</p>
@@ -30,7 +30,7 @@ export function QueryError({
 
 export function QueryEmpty({ title, hint, action }: { title: string; hint?: string; action?: ReactNode }) {
   return (
-    <section className="grid gap-3 rounded-lg border border-dashed border-[var(--color-line)] p-8 text-center">
+    <section className="oche-enter-up grid gap-3 rounded-lg border border-dashed border-[var(--color-line)] p-8 text-center">
       <p className="font-medium">{title}</p>
       {hint ? <p className="text-sm text-[var(--color-muted)]">{hint}</p> : null}
       {action ? <div className="mt-2 flex justify-center">{action}</div> : null}

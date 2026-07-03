@@ -1,20 +1,25 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { AnimatedOutlet } from '@/components/motion/AnimatedOutlet';
+import { TabStrip } from '@/components/motion/TabStrip';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
+import { useNavActiveId } from '@/lib/motion';
 
-const tabs = [
-  { to: '/', label: 'Live sessions', end: true },
-  { to: '/history', label: 'Match history', end: false },
-  { to: '/sessions/new', label: 'New session', end: false },
+const NAV_TABS = [
+  { id: '/', to: '/', label: 'Live sessions', end: true },
+  { id: '/history', to: '/history', label: 'Match history', end: false },
+  { id: '/sessions/new', to: '/sessions/new', label: 'New session', end: false },
 ];
 
 export default function App() {
+  const { pathname } = useLocation();
+  const activeId = useNavActiveId(pathname);
+
   return (
-    <div className="min-h-svh">
-      <header className="border-b border-[var(--color-line)]">
+    <div className="min-h-svh oche-enter-fade">
+      <header className="oche-surface border-b border-[var(--color-line)]">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 oche-enter-up">
             <span className="score text-xl tracking-tight oche-line pb-1">OCHE</span>
             <Button variant="outline" size="sm" className="hidden sm:inline-flex" asChild>
               <a href="https://github.com/humza-butt/oche" target="_blank" rel="noreferrer">
@@ -22,30 +27,14 @@ export default function App() {
               </a>
             </Button>
           </div>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-2">
             <ThemeToggle />
-            <nav className="flex gap-1" aria-label="Primary">
-              {tabs.map((t) => (
-                <NavLink
-                  key={t.to}
-                  to={t.to}
-                  end={t.end}
-                  className={({ isActive }) =>
-                    cn(
-                      'rounded-md px-3 py-1.5 text-sm font-medium text-[var(--color-muted)] hover:text-[var(--color-chalk)]',
-                      isActive && 'bg-[var(--color-surface)] text-[var(--color-chalk)]',
-                    )
-                  }
-                >
-                  {t.label}
-                </NavLink>
-              ))}
-            </nav>
+            <TabStrip items={NAV_TABS} activeId={activeId} ariaLabel="Primary" />
           </div>
         </div>
       </header>
       <main className="mx-auto max-w-5xl px-5 py-8">
-        <Outlet />
+        <AnimatedOutlet />
       </main>
     </div>
   );

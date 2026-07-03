@@ -52,7 +52,7 @@ export function MediaUpload({ accept, label, hint, disabled, onUploaded }: Media
   }
 
   return (
-    <div className="grid gap-2 rounded-lg border border-dashed border-[var(--color-line)] p-4">
+    <div className="oche-surface oche-enter-up grid gap-2 rounded-lg border border-dashed border-[var(--color-line)] p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-sm font-medium">{label}</p>
@@ -88,7 +88,7 @@ export function MediaUpload({ accept, label, hint, disabled, onUploaded }: Media
             aria-valuemax={100}
           >
             <div
-              className="h-full bg-[var(--color-oche)] transition-[width]"
+              className="h-full bg-[var(--color-oche)] transition-[width] duration-[var(--duration-normal)] ease-[var(--ease-oche)]"
               style={{ width: `${progress.percent}%` }}
             />
           </div>

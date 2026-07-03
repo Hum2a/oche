@@ -3,6 +3,7 @@ import { lazy, Suspense } from 'react';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
+import { RouteSkeleton } from '@/components/motion/RouteSkeleton';
 import App from './App';
 import './index.css';
 import { queryClient } from './lib/query';
@@ -17,7 +18,7 @@ const SessionDetail = lazy(() =>
 );
 
 function Page({ children }: { children: React.ReactNode }) {
-  return <Suspense fallback={<p className="text-[var(--color-muted)]">Loading…</p>}>{children}</Suspense>;
+  return <Suspense fallback={<RouteSkeleton />}>{children}</Suspense>;
 }
 
 const router = createBrowserRouter([

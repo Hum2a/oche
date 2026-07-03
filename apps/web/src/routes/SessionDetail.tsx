@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
+import { AnimatedScore } from '@/components/AnimatedScore';
 import { PlayerAvatar } from '@/components/PlayerAvatar';
 import { QueryError } from '@/components/QueryFeedback';
 import { ScoreTimeline } from '@/components/ScoreTimeline';
@@ -42,8 +43,8 @@ export function SessionDetail() {
   }
 
   return (
-    <article className="grid gap-6">
-      <header>
+    <article className="oche-enter-up grid gap-6">
+      <header className="oche-enter-up">
         <h1 className="text-2xl font-semibold">{session.title}</h1>
         <SessionId id={session.id} />
         <p className="text-sm text-[var(--color-muted)] capitalize">{session.status}</p>
@@ -57,17 +58,17 @@ export function SessionDetail() {
 
       <SessionMediaSection sessionId={session.id} hasVideo={Boolean(session.videoUrl)} />
 
-      <ul className="grid gap-2">
+      <ul className="oche-stagger grid gap-2">
         {session.players.map((p) => (
           <li
             key={p.id}
-            className="flex items-center justify-between rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-3"
+            className="oche-surface oche-lift flex items-center justify-between rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-3"
           >
             <span className="flex items-center gap-3">
               <PlayerAvatar name={p.name} photoUrl={p.photoUrl} />
               <span className="font-medium">{p.name}</span>
             </span>
-            <span className="score text-2xl">{p.score}</span>
+            <AnimatedScore value={p.score} className="text-2xl" aria-label={`${p.name} score`} />
           </li>
         ))}
       </ul>

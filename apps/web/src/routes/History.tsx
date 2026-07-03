@@ -78,7 +78,7 @@ export function History() {
   return (
     <div
       ref={parentRef}
-      className="max-h-[min(70vh,640px)] overflow-auto rounded-lg border border-[var(--color-line)]"
+      className="oche-enter-up max-h-[min(70vh,640px)] overflow-auto rounded-lg border border-[var(--color-line)]"
       aria-label="Match history"
     >
       <ul className="relative w-full" style={{ height: `${virtualizer.getTotalSize()}px` }}>
@@ -99,7 +99,7 @@ export function History() {
               ) : (
                 <Link
                   to={`/history/${s!.id}`}
-                  className="flex h-full items-center gap-4 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-2 hover:border-[var(--color-oche)]"
+                  className="oche-surface oche-lift flex h-full items-center gap-4 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-2 hover:border-[var(--color-oche)]/60"
                 >
                   {s!.videoPoster ? (
                     <PosterThumb src={s!.videoPoster} />

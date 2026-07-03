@@ -2,7 +2,10 @@ import type { Session } from '@oche/shared';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatedPanel } from '@/components/motion/AnimatedPanel';
+import { AnimatedScore } from '@/components/AnimatedScore';
 import { PlayerAvatar } from '@/components/PlayerAvatar';
+import { ScoreStepButton } from '@/components/ScoreStepButton';
 import { QueryEmpty, QueryError } from '@/components/QueryFeedback';
 import { SessionId } from '@/components/SessionId';
 import { SessionPicker } from '@/components/SessionPicker';
@@ -62,7 +65,9 @@ export function Overview() {
       {activeSessions.length > 1 ? (
         <SessionPicker sessions={activeSessions} selectedId={selectedId!} onSelect={setSelectedId} />
       ) : null}
-      <SessionPanel id={selectedId!} />
+      <AnimatedPanel panelKey={selectedId!} index={activeSessions.findIndex((s) => s.id === selectedId)}>
+        <SessionPanel id={selectedId!} />
+      </AnimatedPanel>
     </>
   );
 }
@@ -144,7 +149,7 @@ function SessionPanel({ id }: { id: string }) {
 
   return (
     <section>
-      <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
+      <div className="mb-6 flex flex-wrap items-start justify-between gap-4 oche-enter-up">
         <div>
           <h1 className="text-2xl font-semibold">{session.title}</h1>
           <SessionId id={session.id} />
@@ -170,49 +175,35 @@ function SessionPanel({ id }: { id: string }) {
         </p>
       ) : null}
 
-      <ul className="grid gap-3" aria-live="polite" aria-atomic="false">
+      <ul className="oche-stagger grid gap-3" aria-live="polite" aria-atomic="false">
         {session.players.map((p) => (
-          <li key={p.id} className={cnPulse(pulse === p.id)}>
+          <li
+            key={p.id}
+            className={cn(
+              'oche-surface oche-lift flex items-center justify-between rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-3',
+              pulse === p.id && 'oche-score-pulse',
+            )}
+          >
             <span className="flex items-center gap-3">
               <PlayerAvatar name={p.name} photoUrl={p.photoUrl} />
               <span className="font-medium">{p.name}</span>
             </span>
             <span className="flex items-center gap-3">
-              <button
-                type="button"
-                className="h-8 w-8 rounded-md bg-[var(--color-line)]"
-                aria-label={`Decrease ${p.name}`}
+              <ScoreStepButton
+                direction="down"
+                label={`Decrease ${p.name}`}
                 onClick={() => bump(p.id, -1, session)}
-              >
-                −
-              </button>
-              <span className="score min-w-14 text-right text-3xl" aria-label={`${p.name} score`}>
-                {p.score}
-              </span>
-              <button
-                type="button"
-                className="h-8 w-8 rounded-md bg-[var(--color-oche)] text-black"
-                aria-label={`Increase ${p.name}`}
+              />
+              <AnimatedScore value={p.score} className="min-w-14 text-3xl" aria-label={`${p.name} score`} />
+              <ScoreStepButton
+                direction="up"
+                label={`Increase ${p.name}`}
                 onClick={() => bump(p.id, 1, session)}
-              >
-                +
-              </button>
+              />
             </span>
           </li>
         ))}
       </ul>
     </section>
-  );
-}
-
-function cnPulse(active: boolean) {
-  const motion =
-    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      ? ''
-      : 'transition-colors duration-300';
-  return cn(
-    'flex items-center justify-between rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-3',
-    motion,
-    active && 'border-[var(--color-oche)]',
   );
 }
