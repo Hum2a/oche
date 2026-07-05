@@ -12,14 +12,17 @@ export function FieldTooltipIcon({
   tipId,
   text,
   placement = 'bottom',
+  align = 'center',
 }: {
   tipId: string;
   text: string;
-  /** Prefer `top` in sticky headers so the bubble is not clipped. */
+  /** Tooltip side relative to the ? icon. */
   placement?: 'top' | 'bottom';
+  /** Horizontal alignment — use `end` for controls near the right edge of the header. */
+  align?: 'center' | 'end';
 }) {
   return (
-    <span className="field-tooltip group/icon relative z-50 inline-flex">
+    <span className="field-tooltip group/icon relative z-50 inline-flex overflow-visible">
       <button
         type="button"
         className="oche-press flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[var(--color-line)] bg-[var(--color-canvas)] text-[10px] font-bold text-[var(--color-muted)] hover:border-[var(--color-oche)]/50 hover:text-[var(--color-chalk)]"
@@ -32,8 +35,9 @@ export function FieldTooltipIcon({
         role="tooltip"
         id={tipId}
         className={cn(
-          'pointer-events-none absolute left-1/2 z-50 w-56 -translate-x-1/2 rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-xs leading-snug text-[var(--color-chalk)] opacity-0 shadow-lg transition-opacity duration-[var(--duration-fast)] group-hover/icon:opacity-100 group-focus-within/icon:opacity-100',
+          'pointer-events-none absolute z-[100] w-56 rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-xs leading-snug text-[var(--color-chalk)] opacity-0 shadow-lg transition-opacity duration-[var(--duration-fast)] group-hover/icon:opacity-100 group-focus-within/icon:opacity-100',
           placement === 'top' ? 'bottom-full mb-2' : 'top-full mt-2',
+          align === 'end' ? 'right-0' : 'left-1/2 -translate-x-1/2',
         )}
       >
         {text}

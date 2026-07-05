@@ -35,7 +35,7 @@ export function AppHeader() {
   );
 
   return (
-    <header className="oche-surface relative sticky top-0 z-30 border-b border-[var(--color-line)] bg-[var(--color-surface)]/90 backdrop-blur-md">
+    <header className="oche-surface relative sticky top-0 z-30 overflow-visible border-b border-[var(--color-line)] bg-[var(--color-surface)]/90 backdrop-blur-md">
       {onLiveRoute && connected && tier === 'arcade' ? (
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
           <AmbientBubbles active density={8} />
@@ -55,7 +55,7 @@ export function AppHeader() {
             </div>
           </nav>
 
-          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+          <div className="flex shrink-0 items-center gap-2 overflow-visible sm:gap-2.5">
             <OwnerSwitcher compact />
 
             <HeaderDivider className="hidden sm:block" />
