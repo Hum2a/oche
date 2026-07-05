@@ -28,6 +28,7 @@ import { useScoreCelebration } from '@/hooks/useScoreCelebration';
 import { useScoreKeyboard } from '@/hooks/useScoreKeyboard';
 import { useScoreOutbox } from '@/hooks/useScoreOutbox';
 import { api } from '@/lib/api';
+import { useAuth } from '@/lib/auth';
 import { computeSessionProgress, playerProgressFor } from '@/lib/session-progress';
 import { canUndo, getUndoTarget } from '@/lib/score-undo';
 import { useLiveStatus } from '@/lib/live-status';
@@ -37,17 +38,23 @@ import { cn } from '@/lib/utils';
 /** Primary screen: active sessions with picker, editable live scores, and end-session. */
 export function Overview() {
   const { t } = useTranslation();
+  const { ownerId, switchingVenue } = useAuth();
   const [searchParams] = useSearchParams();
   const sessionParam = searchParams.get('session');
 
   const { data, isLoading, error, refetch, isRefetching } = useQuery({
-    queryKey: ['sessions'],
+    queryKey: ['sessions', ownerId],
     queryFn: () => api.listSessions(),
+    enabled: Boolean(ownerId) && !switchingVenue,
   });
 
   const activeSessions = useMemo(() => data?.data.filter((s) => s.status === 'active') ?? [], [data?.data]);
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    setSelectedId(null);
+  }, [ownerId]);
 
   useEffect(() => {
     if (!sessionParam) return;
@@ -62,6 +69,7 @@ export function Overview() {
     return activeSessions[0]!.id;
   }, [activeSessions, selectedId]);
 
+  if (switchingVenue || !ownerId) return <SessionOverviewSkeleton />;
   if (isLoading) return <SessionOverviewSkeleton />;
   if (error) {
     return (
@@ -118,6 +126,7 @@ function appendScoreEvent(current: Session, playerId: string, delta: number, new
 
 function SessionPanel({ id }: { id: string }) {
   const { t } = useTranslation();
+  const { ownerId, switchingVenue } = useAuth();
   const qc = useQueryClient();
   const { setConnected } = useLiveStatus();
   const { spawnBurst } = useMotionBurst();
@@ -136,10 +145,12 @@ function SessionPanel({ id }: { id: string }) {
   const [focusedIndex, setFocusedIndex] = useState(0);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
 
+  const sessionQueryKey = ['session', ownerId, id] as const;
+
   const onScoreSyncError = useCallback(() => {
-    qc.invalidateQueries({ queryKey: ['session', id] });
+    qc.invalidateQueries({ queryKey: sessionQueryKey });
     setSaveError(t('overview.saveError'));
-  }, [qc, id, t]);
+  }, [qc, sessionQueryKey, t]);
 
   const { enqueue: enqueueScore, flushAll: flushScores, setAbsolute, hasPendingSync } =
     useScoreOutbox({ sessionId: id, onSyncError: onScoreSyncError });
@@ -147,7 +158,7 @@ function SessionPanel({ id }: { id: string }) {
   const { connected } = useLiveSession(id, (m) => {
     if (m.type === 'score') {
       let applied = false;
-      qc.setQueryData<Session>(['session', id], (prev) => {
+      qc.setQueryData<Session>(sessionQueryKey, (prev) => {
         if (!prev) return prev;
         const player = prev.players.find((p) => p.id === m.playerId);
         if (
@@ -177,7 +188,7 @@ function SessionPanel({ id }: { id: string }) {
       if (applied) celebrateRemote(m.playerId, m.newScore);
     }
     if (m.type === 'status') {
-      qc.invalidateQueries({ queryKey: ['session', id] });
+      qc.invalidateQueries({ queryKey: sessionQueryKey });
       qc.invalidateQueries({ queryKey: ['sessions'] });
       qc.invalidateQueries({ queryKey: ['sessions', 'history'] });
     }
@@ -194,10 +205,10 @@ function SessionPanel({ id }: { id: string }) {
     refetch,
     isRefetching,
   } = useQuery({
-    queryKey: ['session', id],
+    queryKey: sessionQueryKey,
     queryFn: async () => {
       const server = await api.getSession(id);
-      const cached = qc.getQueryData<Session>(['session', id]);
+      const cached = qc.getQueryData<Session>(sessionQueryKey);
       if (!cached) return server;
       return {
         ...server,
@@ -216,6 +227,7 @@ function SessionPanel({ id }: { id: string }) {
     refetchInterval: connected ? false : 5_000,
     refetchOnMount: connected ? false : true,
     refetchOnWindowFocus: !connected,
+    enabled: Boolean(ownerId) && !switchingVenue,
   });
 
   const gameId = resolveGameId(session?.title ?? '');
@@ -238,7 +250,7 @@ function SessionPanel({ id }: { id: string }) {
   const bump = useCallback(
     async (playerId: string, delta: number, sourceEl?: HTMLElement | null) => {
       setSaveError(null);
-      const current = qc.getQueryData<Session>(['session', id]);
+      const current = qc.getQueryData<Session>(sessionQueryKey);
       if (!current) return;
 
       const player = current.players.find((p) => p.id === playerId);
@@ -247,7 +259,7 @@ function SessionPanel({ id }: { id: string }) {
       if (newScore === prevScore) return;
 
       qc.setQueryData<Session>(
-        ['session', id],
+        sessionQueryKey,
         appendScoreEvent(
           {
             ...current,
@@ -262,12 +274,12 @@ function SessionPanel({ id }: { id: string }) {
       celebrateBump(playerId, prevScore, newScore, delta, sourceEl);
       enqueueScore(playerId, delta);
     },
-    [qc, id, celebrateBump, enqueueScore],
+    [qc, sessionQueryKey, celebrateBump, enqueueScore],
   );
 
   async function overwriteScore(playerId: string, newScore: number) {
     setSaveError(null);
-    const current = qc.getQueryData<Session>(['session', id]);
+    const current = qc.getQueryData<Session>(sessionQueryKey);
     if (!current) return;
 
     const player = current.players.find((p) => p.id === playerId);
@@ -276,7 +288,7 @@ function SessionPanel({ id }: { id: string }) {
     const delta = newScore - prevScore;
 
     qc.setQueryData<Session>(
-      ['session', id],
+      sessionQueryKey,
       appendScoreEvent(
         {
           ...current,
@@ -296,12 +308,12 @@ function SessionPanel({ id }: { id: string }) {
     if (!undoEnabled) return;
     setSaveError(null);
     await flushScores();
-    const current = qc.getQueryData<Session>(['session', id]);
+    const current = qc.getQueryData<Session>(sessionQueryKey);
     if (!current) return;
     const target = getUndoTarget(current);
     if (!target) return;
     void bump(target.playerId, target.inverseDelta);
-  }, [undoEnabled, flushScores, qc, id, bump]);
+  }, [undoEnabled, flushScores, qc, sessionQueryKey, bump]);
 
   const keyboardHandlers = useMemo(
     () => ({
@@ -349,6 +361,7 @@ function SessionPanel({ id }: { id: string }) {
     }
   }
 
+  if (switchingVenue || !ownerId) return <SessionOverviewSkeleton />;
   if (isLoading) return <SessionOverviewSkeleton />;
   if (error || !session) {
     return (

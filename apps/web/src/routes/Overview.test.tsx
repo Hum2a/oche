@@ -43,6 +43,17 @@ vi.mock('@/lib/api', () => ({
   },
 }));
 
+vi.mock('@/lib/auth', () => ({
+  useAuth: () => ({
+    ready: true,
+    switchingVenue: false,
+    ownerId: 'owner-a',
+    apiKey: 'demo-key-a',
+    switchVenue: vi.fn(),
+    refreshToken: vi.fn(),
+  }),
+}));
+
 import { api } from '@/lib/api';
 
 function renderOverview() {
@@ -104,7 +115,7 @@ describe('Overview', () => {
     await user.click(increase);
     await user.click(increase);
 
-    const cached = qc.getQueryData<typeof session>(['session', SESSION_ID]);
+    const cached = qc.getQueryData<typeof session>(['session', 'owner-a', SESSION_ID]);
     expect(cached?.players[0]?.score).toBe(43);
     expect(patchScores).not.toHaveBeenCalled();
 

@@ -23,6 +23,17 @@ vi.mock('@/lib/api', () => ({
   },
 }));
 
+vi.mock('@/lib/auth', () => ({
+  useAuth: () => ({
+    ready: true,
+    switchingVenue: false,
+    ownerId: 'owner-a',
+    apiKey: 'demo-key-a',
+    switchVenue: vi.fn(),
+    refreshToken: vi.fn(),
+  }),
+}));
+
 import { api } from '@/lib/api';
 
 const SESSION_ID = 'cccccccc-cccc-cccc-cccc-cccccccccccc';

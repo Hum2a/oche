@@ -2,6 +2,7 @@ import { AnimatedOutlet } from '@/components/motion/AnimatedOutlet';
 import { AppFooter } from '@/components/AppFooter';
 import { AppHeader } from '@/components/AppHeader';
 import { OfflineBanner } from '@/components/OfflineBanner';
+import { VenueSwitchBridge } from '@/components/VenueSwitchBridge';
 
 export default function App() {
   return (
@@ -12,6 +13,7 @@ export default function App() {
         <AnimatedOutlet />
       </main>
       <AppFooter />
+      <VenueSwitchBridge />
     </div>
   );
 }

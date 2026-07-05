@@ -1,12 +1,14 @@
 import { DEMO_OWNERS, AuthTokenResponse, type DemoOwnerKey } from '@oche/shared';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { queryClient } from '@/lib/query';
+import { queryClient, shouldPersistQueryKey } from '@/lib/query';
+import { runVenueSwitchPrepare } from '@/lib/venue-switch';
 import { DEMO_VENUES, clearAuthSession, getApiKey, getOwnerId, setAuthSession } from '@/lib/auth-store';
 
 const BASE = import.meta.env.VITE_API_BASE ?? 'http://localhost:8787';
 
 type AuthContextValue = {
   ready: boolean;
+  switchingVenue: boolean;
   ownerId: string | null;
   apiKey: string;
   switchVenue: (key: string) => Promise<void>;
@@ -39,6 +41,7 @@ async function exchangeToken(apiKey: string): Promise<TokenExchange> {
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
+  const [switchingVenue, setSwitchingVenue] = useState(false);
   const [ownerId, setOwnerId] = useState<string | null>(getOwnerId());
   const [apiKey, setApiKeyState] = useState(getApiKey());
 
@@ -60,8 +63,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const switchVenue = useCallback(
     async (key: string) => {
+      if (key === getApiKey()) return;
+      setSwitchingVenue(true);
+      runVenueSwitchPrepare();
       clearAuthSession();
-      await applySession(key);
+      setOwnerId(null);
+      await queryClient.cancelQueries();
+      queryClient.removeQueries({ predicate: (q) => shouldPersistQueryKey(q.queryKey) });
+      try {
+        await applySession(key);
+      } finally {
+        setSwitchingVenue(false);
+      }
     },
     [applySession],
   );
@@ -81,8 +94,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [applySession]);
 
   const value = useMemo(
-    () => ({ ready, ownerId, apiKey, switchVenue, refreshToken }),
-    [ready, ownerId, apiKey, switchVenue, refreshToken],
+    () => ({ ready, switchingVenue, ownerId, apiKey, switchVenue, refreshToken }),
+    [ready, switchingVenue, ownerId, apiKey, switchVenue, refreshToken],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

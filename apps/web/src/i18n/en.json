@@ -10,6 +10,10 @@
   "offline": {
     "banner": "You're offline - showing your last saved matches. Score changes and uploads need a connection."
   },
+  "venueSwitch": {
+    "switching": "Switching venue",
+    "hint": "Loading this venue's games…"
+  },
   "createSession": {
     "subtitle": "Set up tonight's game, name your players, and optionally add a photo - then we'll put it live on the board."
   },

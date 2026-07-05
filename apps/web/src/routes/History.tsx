@@ -9,6 +9,7 @@ import { QueryEmpty, QueryError } from '@/components/QueryFeedback';
 import { Button } from '@/components/ui/button';
 import { HistoryListSkeleton } from '@/components/ui/skeleton';
 import { api } from '@/lib/api';
+import { useAuth } from '@/lib/auth';
 import {
   DEFAULT_HISTORY_FILTERS,
   applyHistoryFilters,
@@ -30,6 +31,7 @@ function useDebouncedValue<T>(value: T, ms: number): T {
 /** Match history: virtualised list with cursor pagination and client-side filters. */
 export function History() {
   const { t } = useTranslation();
+  const { ownerId, switchingVenue } = useAuth();
   const parentRef = useRef<HTMLDivElement>(null);
   const [filters, setFilters] = useState<HistoryFiltersState>(DEFAULT_HISTORY_FILTERS);
   const debouncedSearch = useDebouncedValue(filters.search, 200);
@@ -41,7 +43,7 @@ export function History() {
 
   const { data, isLoading, error, fetchNextPage, hasNextPage, isFetchingNextPage, refetch, isRefetching } =
     useInfiniteQuery({
-      queryKey: ['sessions', 'history', apiStatus ?? 'all'],
+      queryKey: ['sessions', 'history', ownerId, apiStatus ?? 'all'],
       queryFn: ({ pageParam }) =>
         api.listSessions({
           cursor: pageParam ?? undefined,
@@ -50,6 +52,7 @@ export function History() {
         }),
       initialPageParam: null as string | null,
       getNextPageParam: (last) => last.nextCursor,
+      enabled: Boolean(ownerId) && !switchingVenue,
     });
 
   const rows = useMemo(() => data?.pages.flatMap((p) => p.data) ?? [], [data?.pages]);
@@ -78,6 +81,7 @@ export function History() {
     }
   }, [virtualItems, filteredRows.length, hasNextPage, isFetchingNextPage, fetchNextPage]);
 
+  if (switchingVenue || !ownerId) return <HistoryListSkeleton />;
   if (isLoading) return <HistoryListSkeleton />;
   if (error) {
     return (

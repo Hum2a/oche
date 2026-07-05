@@ -16,12 +16,14 @@ import { SessionVideo, type SessionVideoHandle } from '@/components/SessionVideo
 import { Button } from '@/components/ui/button';
 import { SessionDetailSkeleton } from '@/components/ui/skeleton';
 import { api } from '@/lib/api';
+import { useAuth } from '@/lib/auth';
 import type { ScorecardLabels } from '@/lib/export-scorecard';
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 
 /** Session detail: scoreboard, score timeline, video, and media upload. */
 export function SessionDetail() {
   const { id = '' } = useParams();
+  const { ownerId, switchingVenue } = useAuth();
   const navigate = useNavigate();
   const { t } = useTranslation();
   const online = useOnlineStatus();
@@ -34,9 +36,9 @@ export function SessionDetail() {
     refetch,
     isRefetching,
   } = useQuery({
-    queryKey: ['session', id],
+    queryKey: ['session', ownerId, id],
     queryFn: () => api.getSession(id),
-    enabled: Boolean(id),
+    enabled: Boolean(ownerId) && Boolean(id) && !switchingVenue,
   });
 
   const scorecardLabels: ScorecardLabels = {
@@ -58,6 +60,7 @@ export function SessionDetail() {
     else navigate('/history');
   }
 
+  if (switchingVenue || !ownerId) return <SessionDetailSkeleton />;
   if (isLoading) return <SessionDetailSkeleton />;
   if (error || !session) {
     return (
