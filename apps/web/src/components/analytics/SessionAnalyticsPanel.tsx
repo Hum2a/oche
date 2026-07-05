@@ -1,6 +1,7 @@
 import type { GameId } from '@/content/game-guides';
 import type { Session } from '@oche/shared';
 import { useEffect, useId, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   computeSessionAnalytics,
   formatMomentum,
@@ -38,6 +39,7 @@ function StatPill({ label, value }: { label: string; value: string }) {
 }
 
 function AnalyticsBody({ analytics, animateKey }: { analytics: SessionAnalytics; animateKey: number }) {
+  const { t } = useTranslation();
   const maxVisits = Math.max(1, ...analytics.players.map((p) => p.visits));
 
   return (
@@ -50,10 +52,10 @@ function AnalyticsBody({ analytics, animateKey }: { analytics: SessionAnalytics;
       </blockquote>
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <StatPill label="Visits" value={String(analytics.totalVisits)} />
-        <StatPill label="Avg visit" value={analytics.avgVisitSize != null ? String(analytics.avgVisitSize) : '-'} />
-        <StatPill label="Pace" value={formatMomentum(analytics.momentum)} />
-        <StatPill label="Duration" value={formatPlayingTime(analytics.durationMs)} />
+        <StatPill label={t('analytics.statVisits')} value={String(analytics.totalVisits)} />
+        <StatPill label={t('analytics.statAvgVisit')} value={analytics.avgVisitSize != null ? String(analytics.avgVisitSize) : '-'} />
+        <StatPill label={t('analytics.statPace')} value={formatMomentum(analytics.momentum)} />
+        <StatPill label={t('analytics.statDuration')} value={formatPlayingTime(analytics.durationMs)} />
       </div>
 
       <AnalyticsCharts charts={analytics.charts} animateKey={animateKey} />
@@ -61,7 +63,7 @@ function AnalyticsBody({ analytics, animateKey }: { analytics: SessionAnalytics;
       {analytics.players.some((p) => p.visits > 0) ? (
         <div>
           <p className="mb-2 text-[10px] font-medium uppercase tracking-wide text-[var(--color-muted)]">
-            Visits by player
+            {t('analytics.visitsByPlayer')}
           </p>
           <ul className="space-y-2">
             {analytics.players.map((p, i) => (
@@ -89,11 +91,11 @@ function AnalyticsBody({ analytics, animateKey }: { analytics: SessionAnalytics;
           <table className="w-full min-w-[20rem] text-left text-xs">
             <thead className="border-b border-[var(--color-line)] bg-[var(--color-canvas)]/40 text-[10px] uppercase tracking-wide text-[var(--color-muted)]">
               <tr>
-                <th className="px-3 py-2 font-medium">Player</th>
-                <th className="px-3 py-2 font-medium">Visits</th>
-                <th className="px-3 py-2 font-medium">Avg</th>
-                <th className="px-3 py-2 font-medium">Best</th>
-                <th className="px-3 py-2 font-medium">Trend</th>
+                <th className="px-3 py-2 font-medium">{t('analytics.tablePlayer')}</th>
+                <th className="px-3 py-2 font-medium">{t('analytics.tableVisits')}</th>
+                <th className="px-3 py-2 font-medium">{t('analytics.tableAvg')}</th>
+                <th className="px-3 py-2 font-medium">{t('analytics.tableBest')}</th>
+                <th className="px-3 py-2 font-medium">{t('analytics.tableTrend')}</th>
               </tr>
             </thead>
             <tbody>
@@ -113,7 +115,7 @@ function AnalyticsBody({ analytics, animateKey }: { analytics: SessionAnalytics;
 
       {analytics.mode === 'final' && analytics.winnerName ? (
         <p className="text-center text-xs text-[var(--color-oche)]">
-          Final result · {analytics.winnerName} leads the leg
+          {t('analytics.finalResult', { name: analytics.winnerName })}
         </p>
       ) : null}
     </div>
@@ -122,6 +124,7 @@ function AnalyticsBody({ analytics, animateKey }: { analytics: SessionAnalytics;
 
 /** Toggleable live / final analytics - sits at the foot of the scoreboard. */
 export function SessionAnalyticsPanel({ session, gameId, mode, debut = false, className }: SessionAnalyticsPanelProps) {
+  const { t } = useTranslation();
   const contentId = useId();
   const storageKey = `oche-analytics-open-${session.id}-${mode}`;
   const [open, setOpen] = useState(() => {
@@ -162,8 +165,8 @@ export function SessionAnalyticsPanel({ session, gameId, mode, debut = false, cl
     });
   };
 
-  const title = mode === 'final' ? 'Final analytics' : 'Live analytics';
-  const hint = mode === 'final' ? 'Generated for this leg' : 'Updates as you score';
+  const title = mode === 'final' ? t('analytics.finalTitle') : t('analytics.liveTitle');
+  const hint = mode === 'final' ? t('analytics.finalHint') : t('analytics.liveHint');
 
   return (
     <section

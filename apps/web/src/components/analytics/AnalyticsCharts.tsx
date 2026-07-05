@@ -1,4 +1,5 @@
 import { useMemo, type CSSProperties, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   DEFAULT_CHART_PAD,
   estimatePathLength,
@@ -35,9 +36,19 @@ function ChartEmpty({ message }: { message: string }) {
   );
 }
 
-function ScoreRaceChart({ series, label, animateKey }: { series: LineSeries[]; label: string; animateKey: number }) {
+function ScoreRaceChart({
+  series,
+  label,
+  animateKey,
+  emptyMessage,
+}: {
+  series: LineSeries[];
+  label: string;
+  animateKey: number;
+  emptyMessage: string;
+}) {
   const active = series.filter((s) => s.points.length > 1);
-  if (!active.length) return <ChartEmpty message="Lines appear once players start scoring." />;
+  if (!active.length) return <ChartEmpty message={emptyMessage} />;
 
   const pad = DEFAULT_CHART_PAD;
   const allVisits = active.flatMap((s) => s.points.map((p) => p.visit));
@@ -162,11 +173,19 @@ function ScoreRaceChart({ series, label, animateKey }: { series: LineSeries[]; l
   );
 }
 
-function VisitSharePie({ slices, animateKey }: { slices: PieSlice[]; animateKey: number }) {
+function VisitSharePie({
+  slices,
+  animateKey,
+  emptyMessage,
+}: {
+  slices: PieSlice[];
+  animateKey: number;
+  emptyMessage: string;
+}) {
   const active = slices.filter((s) => s.value > 0);
   const arcs = useMemo(() => pieArcs(active, PIE_SIZE / 2, PIE_SIZE / 2, PIE_SIZE / 2 - 4), [active]);
 
-  if (!active.length) return <ChartEmpty message="Pie fills in as visits are logged." />;
+  if (!active.length) return <ChartEmpty message={emptyMessage} />;
 
   return (
     <figure key={`pie-${animateKey}`} className="flex flex-col items-center gap-3 sm:flex-row sm:items-start">
@@ -224,8 +243,18 @@ function VisitSharePie({ slices, animateKey }: { slices: PieSlice[]; animateKey:
   );
 }
 
-function VisitSizeBars({ bars, animateKey }: { bars: VisitBar[]; animateKey: number }) {
-  if (!bars.length) return <ChartEmpty message="Columns grow with each visit." />;
+function VisitSizeBars({
+  bars,
+  animateKey,
+  emptyMessage,
+  caption,
+}: {
+  bars: VisitBar[];
+  animateKey: number;
+  emptyMessage: string;
+  caption: string;
+}) {
+  if (!bars.length) return <ChartEmpty message={emptyMessage} />;
 
   const pad = { top: 8, right: 8, bottom: 22, left: 8 };
   const maxPts = Math.max(...bars.map((b) => b.points), 1);
@@ -269,7 +298,7 @@ function VisitSizeBars({ bars, animateKey }: { bars: VisitBar[]; animateKey: num
           );
         })}
       </svg>
-      <figcaption className="mt-1 text-center text-[10px] text-[var(--color-muted)]">Visit # · column height = points</figcaption>
+      <figcaption className="mt-1 text-center text-[10px] text-[var(--color-muted)]">{caption}</figcaption>
     </figure>
   );
 }
@@ -281,18 +310,20 @@ type AnalyticsChartsProps = {
 
 /** Line, pie, and column charts derived from session score events. */
 export function AnalyticsCharts({ charts, animateKey }: AnalyticsChartsProps) {
+  const { t } = useTranslation();
+
   return (
     <div className="space-y-3">
-      <ChartCard title="Score race" subtitle={charts.scoreRaceLabel}>
-        <ScoreRaceChart series={charts.scoreRace} label={charts.scoreRaceLabel} animateKey={animateKey} />
+      <ChartCard title={t('analytics.scoreRace')} subtitle={charts.scoreRaceLabel}>
+        <ScoreRaceChart series={charts.scoreRace} label={charts.scoreRaceLabel} animateKey={animateKey} emptyMessage={t('analytics.lineEmpty')} />
       </ChartCard>
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <ChartCard title="Visit share" subtitle="Who’s been on the oche">
-          <VisitSharePie slices={charts.visitShare} animateKey={animateKey} />
+        <ChartCard title={t('analytics.visitShare')} subtitle={t('analytics.visitShareSub')}>
+          <VisitSharePie slices={charts.visitShare} animateKey={animateKey} emptyMessage={t('analytics.pieEmpty')} />
         </ChartCard>
-        <ChartCard title="Visit sizes" subtitle="Points per throw, in order">
-          <VisitSizeBars bars={charts.visitBars} animateKey={animateKey} />
+        <ChartCard title={t('analytics.visitSizes')} subtitle={t('analytics.visitSizesSub')}>
+          <VisitSizeBars bars={charts.visitBars} animateKey={animateKey} emptyMessage={t('analytics.barsEmpty')} caption={t('analytics.visitSizesCaption')} />
         </ChartCard>
       </div>
     </div>

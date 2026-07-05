@@ -24,7 +24,7 @@ It maps directly to the homework brief and is designed to be **walked through an
 | **OpenAPI docs** | https://oche.humza-butt.space/docs/ |
 | **Repository** | https://github.com/humza-butt/oche |
 
-**Quick demo path (~2 min):** open production → edit a score on the live dashboard → open a second tab to see the broadcast → `/history` → click a completed session → video plays with poster + seek.
+**Quick demo path (~2 min):** open production → edit a score → expand **Live analytics** → **Share board** link in a second tab for WebSocket sync → **End session** → completion panel + final analytics → `/history` (completed only) → session detail → video + click score timeline to seek → export scorecard.
 
 ---
 
@@ -46,7 +46,7 @@ It maps directly to the homework brief and is designed to be **walked through an
 
 | Requirement | Implementation |
 | ----------- | -------------- |
-| List previous sessions | `/history` with cursor pagination + virtualised list |
+| List previous sessions | `/history` with `?status=completed`, cursor pagination + virtualised list + title search |
 | Click → load session | `/history/:id` → `SessionDetail.tsx` |
 | Plays video of game | `<video>` with MP4 byte-range seek; optional HLS source |
 
@@ -54,7 +54,7 @@ It maps directly to the homework brief and is designed to be **walked through an
 
 | Method | Path | Purpose |
 | ------ | ---- | ------- |
-| GET | `/sessions` | List sessions (owner-scoped, paginated) |
+| GET | `/sessions` | List sessions (owner-scoped, paginated; optional `?status=completed`) |
 | GET | `/sessions/:id` | One session + players + score events |
 | POST | `/sessions` | Create session with players |
 | PATCH | `/sessions/:id` | Update scores and/or status; broadcasts live |
@@ -110,7 +110,9 @@ Each is defensible in interview - tied to production thinking, not scope creep f
 | **Create session + end session** | Full session lifecycle, not just read-only demo data |
 | **OpenAPI + `/docs`** | API discoverability for Hub integrations |
 | **Playwright e2e + axe a11y** | Quality signal for customer-facing UI |
-| **PWA + offline history** | Venue Wi‑Fi drops; read-only cache keeps history usable |
+| **PWA + offline history** | Venue Wi-Fi drops; read-only cache keeps history usable |
+| **Live progress + analytics** | Checkout bars, SVG charts, witty remarks; final report on session end |
+| **Operator UX (Tier 8)** | Post-session CTA, share link, keyboard shortcuts, append-only undo, timeline video seek |
 
 Full tier list: [docs/ROADMAP.md](docs/ROADMAP.md) · [docs/EXTRAS.md](docs/EXTRAS.md).
 

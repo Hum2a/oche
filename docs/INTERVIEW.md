@@ -15,6 +15,9 @@ Public talking points for the 501 Cloud Developer follow-up. Rehearse the **90-s
 5. **Security** - show `packages/db/src/schema.ts` RLS policies; `withPrincipal()` in API routes.
 6. **Proof** - run `npm run db:rls:check` or `npm run test:rls` (isolation is tested, not assumed).
 7. **Cloud** - mention staging vs production: separate Neon branches, Worker envs, R2 buckets, custom domains.
+8. **Analytics** - expand live/final analytics panel; charts animate in on session end.
+9. **Operator polish** - share board link for second device; keyboard `?` shortcuts; undo appends correcting event (not delete).
+10. **History** - completed-only list by default; search by title; timeline click seeks video (demo mapping).
 
 ---
 

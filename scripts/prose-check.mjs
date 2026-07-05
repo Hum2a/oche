@@ -3,7 +3,7 @@
  * Fail CI if the em dash (U+2014) appears in tracked source/docs.
  * Run with --fix to apply the same replacements as a one-off cleanup.
  */
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 
 const EM = '\u2014';

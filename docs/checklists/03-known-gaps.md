@@ -15,6 +15,8 @@ Priority: 🔴 fix/explain before demo · 🟡 should fix if time · 🟢 defer 
 | ✅  | ~~No “create session” UI~~ | Fixed: `/sessions/new` form                    | -                                              |
 | 🟡  | No session picker          | Fixed: tabs when multiple actives              | -                                              |
 | 🟡  | Can’t mark completed in UI | Fixed: “End session” on Overview               | -                                              |
+| ✅  | History mixed active + completed | Fixed: `?status=completed` default on History | -                                              |
+| ✅  | No score undo | Fixed: append-only inverse delta undo | Explain audit trail in interview               |
 
 ---
 

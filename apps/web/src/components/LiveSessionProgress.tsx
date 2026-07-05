@@ -1,5 +1,6 @@
 import type { SessionProgress } from '@/lib/session-progress';
 import { formatPlayingTime } from '@/lib/session-progress';
+import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 
 type LiveSessionProgressProps = {
@@ -35,6 +36,7 @@ function StatCard({
 
 /** At-a-glance live game stats - leader, visits, checkout zone, recent throws. */
 export function LiveSessionProgress({ progress, playerNames, className }: LiveSessionProgressProps) {
+  const { t } = useTranslation();
   const leaderName = progress.leaderId ? (playerNames.get(progress.leaderId) ?? '-') : '-';
   const leaderStat = progress.players.find((p) => p.playerId === progress.leaderId);
   const is501 = progress.gameId === '501';
@@ -68,14 +70,14 @@ export function LiveSessionProgress({ progress, playerNames, className }: LiveSe
       </div>
 
       <div className="grid gap-2 sm:grid-cols-3">
-        <StatCard label="Leading" value={leaderName} hint={leaderHint} accent />
+        <StatCard label={t('progress.leader')} value={leaderName} hint={leaderHint} accent />
         <StatCard
-          label="Visits"
+          label={t('progress.visits')}
           value={String(progress.totalVisits)}
           hint={progress.totalVisits === 1 ? '1 score change' : 'Total score changes'}
         />
         <StatCard
-          label={is501 ? 'Checkout' : 'Top score'}
+          label={is501 ? t('progress.checkoutZone') : 'Top score'}
           value={
             is501
               ? progress.checkoutZoneCount > 0
@@ -90,7 +92,7 @@ export function LiveSessionProgress({ progress, playerNames, className }: LiveSe
       {progress.recent.length > 0 ? (
         <div className="mt-4 border-t border-[var(--color-line)] pt-3">
           <p className="mb-2 text-[10px] font-medium uppercase tracking-wide text-[var(--color-muted)]">
-            Recent visits
+            {t('progress.recentVisits')}
           </p>
           <ul className="space-y-1.5">
             {progress.recent.map((item, i) => (
@@ -108,9 +110,7 @@ export function LiveSessionProgress({ progress, playerNames, className }: LiveSe
         </div>
       ) : (
         <p className="mt-4 border-t border-[var(--color-line)] pt-3 text-sm text-[var(--color-muted)]">
-          {is501
-            ? 'No visits yet - use − to subtract each throw from what’s left on the board.'
-            : 'No score changes yet - tap +/− when someone scores.'}
+          {is501 ? t('progress.noVisits501') : t('progress.noVisitsGeneral')}
         </p>
       )}
     </section>

@@ -71,7 +71,7 @@ export function ParticleBurst({ x, y, kind, onDone }: ParticleBurstProps) {
 
     const originX = size / 2;
     const originY = size / 2;
-    let particles = createParticles(originX, originY, count, kind);
+    const particles = createParticles(originX, originY, count, kind);
     let raf = 0;
     let start = 0;
 

@@ -89,6 +89,26 @@ Shared **501 / Oche** motion vocabulary (bubbles, liquid, oche-green accents) ac
 
 ---
 
+## 7.7 Operator UX (submission polish)
+
+Lane-side workflows beyond the homework minimum.
+
+| Feature | Location |
+| ------- | -------- |
+| Live + final analytics | `SessionAnalyticsPanel.tsx`, `session-analytics.ts`, SVG charts |
+| Post-session completion | `SessionCompletePanel.tsx` → history link + export scorecard |
+| Share board deep link | `ShareSessionButton.tsx`, `/?session={uuid}` on Overview |
+| History filter + search | `GET /sessions?status=completed`, title search on History |
+| Keyboard shortcuts | `useScoreKeyboard.ts`, `ScoreShortcutsHelp.tsx` (`1-9`, `+/-`, `u`, `?`) |
+| Undo last visit | `score-undo.ts` - inverse delta PATCH (append-only audit trail) |
+| Timeline video seek | Click score event → proportional seek in `SessionVideo` |
+
+**Undo honesty:** does not delete `score_events`; appends a compensating event. Same production audit pattern.
+
+**Video seek honesty:** proportional by visit order only; production would use frame markers or sidecar JSON.
+
+---
+
 ## Commands
 
 ```bash

@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SessionAnalyticsPanel } from '@/components/analytics/SessionAnalyticsPanel';
@@ -10,7 +11,7 @@ import { QueryError } from '@/components/QueryFeedback';
 import { ScoreTimeline } from '@/components/ScoreTimeline';
 import { SessionId } from '@/components/SessionId';
 import { SessionMediaSection } from '@/components/SessionMediaSection';
-import { SessionVideo } from '@/components/SessionVideo';
+import { SessionVideo, type SessionVideoHandle } from '@/components/SessionVideo';
 import { Button } from '@/components/ui/button';
 import { SessionDetailSkeleton } from '@/components/ui/skeleton';
 import { api } from '@/lib/api';
@@ -22,6 +23,7 @@ export function SessionDetail() {
   const { id = '' } = useParams();
   const { t } = useTranslation();
   const online = useOnlineStatus();
+  const videoRef = useRef<SessionVideoHandle>(null);
   const {
     data: session,
     isLoading,
@@ -88,7 +90,12 @@ export function SessionDetail() {
       <GameGuideCard gameId={resolveGameId(session.title)} className="mb-2" />
 
       {session.videoUrl ? (
-        <SessionVideo videoUrl={session.videoUrl} videoPoster={session.videoPoster} hlsUrl={session.hlsUrl} />
+        <SessionVideo
+          ref={videoRef}
+          videoUrl={session.videoUrl}
+          videoPoster={session.videoPoster}
+          hlsUrl={session.hlsUrl}
+        />
       ) : (
         <p className="text-[var(--color-muted)]">{t('sessionDetail.noVideo')}</p>
       )}
@@ -117,7 +124,18 @@ export function SessionDetail() {
         className="mt-2"
       />
 
-      <ScoreTimeline events={session.scoreEvents} players={session.players} />
+      <ScoreTimeline
+        events={session.scoreEvents}
+        players={session.players}
+        onVisitSelect={
+          session.videoUrl
+            ? (visitIndex, visitCount) => {
+                const ratio = visitCount > 1 ? visitIndex / (visitCount - 1) : 0;
+                videoRef.current?.seekToRatio(ratio);
+              }
+            : undefined
+        }
+      />
     </article>
   );
 }

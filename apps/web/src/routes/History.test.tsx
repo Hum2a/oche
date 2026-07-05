@@ -59,6 +59,9 @@ describe('History', () => {
     renderHistory();
 
     expect(await screen.findByLabelText('Match history')).toBeInTheDocument();
+    expect(api.listSessions).toHaveBeenCalledWith(
+      expect.objectContaining({ status: 'completed' }),
+    );
     const link = screen.getByRole('link', { name: /Office League Final/i });
     expect(link).toHaveAttribute('href', `/history/${SESSION_ID}`);
   });

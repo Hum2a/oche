@@ -8,7 +8,7 @@ import { serializeSession, serializeSessionSummary } from '../lib/serialize.js';
 export async function listSessions(
   db: Db,
   ownerId: string,
-  opts: { limit: number; cursor: ListCursor | null },
+  opts: { limit: number; cursor: ListCursor | null; status?: 'active' | 'completed' | null },
 ) {
   return withPrincipal(db, ownerId, async (tx) => {
     const cursorDate = opts.cursor ? new Date(opts.cursor.createdAt) : null;
@@ -20,10 +20,16 @@ export async function listSessions(
           )
         : undefined;
 
+    const statusFilter = opts.status ? eq(sessions.status, opts.status) : undefined;
+    const whereClause =
+      cursorFilter && statusFilter
+        ? and(cursorFilter, statusFilter)
+        : (cursorFilter ?? statusFilter);
+
     const list = await tx
       .select()
       .from(sessions)
-      .where(cursorFilter)
+      .where(whereClause)
       .orderBy(desc(sessions.createdAt), desc(sessions.id))
       .limit(opts.limit + 1);
 

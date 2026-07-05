@@ -96,6 +96,22 @@ Legend: **Impact** (interviewer signal) · **Effort** (S/M/L)
 
 ---
 
+## Tier 8 - Submission polish (operator UX)
+
+|     | Enhancement                         | Notes                                              |
+| --- | ----------------------------------- | -------------------------------------------------- |
+| [x] | Post-session completion panel       | `SessionCompletePanel` - history + export          |
+| [x] | History `?status=completed` filter  | API + UI toggle include active                     |
+| [x] | Share board deep link               | `/?session=` + `ShareSessionButton`                |
+| [x] | Keyboard scoring shortcuts          | `useScoreKeyboard` + help overlay                  |
+| [x] | Undo last visit (append-only)       | `score-undo.ts` - inverse delta PATCH              |
+| [x] | History title search                | Client-side filter on virtualised list             |
+| [x] | Live + final analytics charts       | SVG line/pie/bar in `AnalyticsCharts`              |
+| [x] | Timeline → video proportional seek  | `SessionVideo` ref + clickable `ScoreTimeline`       |
+| [x] | i18n sweep (overview/history/UI)    | `en.json` keys for operator-facing copy            |
+
+---
+
 ## Suggested sprint plan
 
 **Sprint A (submit-ready, ~1 day)**  
