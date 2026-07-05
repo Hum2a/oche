@@ -114,8 +114,13 @@
   },
   "sessionDetail": {
     "notFound": "We couldn't find that match - it may have been removed or you don't have access.",
+    "back": "Back",
     "backToHistory": "Back to history",
     "exportScorecard": "Export scorecard",
+    "previewScorecard": "Preview scorecard",
+    "closePreview": "Close",
+    "printScorecard": "Print / Save PDF",
+    "scorecardWinner": "{{name}} takes the leg",
     "noVideo": "No video for this one - just the scores and the memories.",
     "scoreHistory": "Score history",
     "timelineSeekHint": "Approximate seek by visit order (demo mapping)."

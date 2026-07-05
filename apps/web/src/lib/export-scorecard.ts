@@ -32,6 +32,10 @@ function formatDate(iso: string): string {
   });
 }
 
+export function formatScorecardDate(iso: string): string {
+  return formatDate(iso);
+}
+
 function scorecardHtml(session: Session, labels: ScorecardLabels): string {
   const playerNames = new Map(session.players.map((p) => [p.id, p.name]));
 

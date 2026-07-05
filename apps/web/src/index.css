@@ -329,6 +329,35 @@
     animation-delay: calc(var(--col-i, 0) * 55ms + 160ms);
   }
 
+  .oche-scorecard-backdrop {
+    animation: oche-fade-in var(--duration-normal) var(--ease-oche) both;
+  }
+
+  .oche-scorecard-panel {
+    animation: oche-scorecard-modal-in 0.4s var(--ease-spring) forwards;
+    opacity: 1;
+  }
+
+  .oche-scorecard-winner {
+    animation: oche-scorecard-winner-in 0.45s var(--ease-spring) 0.08s both;
+  }
+
+  .oche-scorecard-stagger > * {
+    animation: oche-scorecard-row-in var(--duration-normal) var(--ease-oche) forwards;
+    animation-delay: calc(var(--i, 0) * 45ms + 120ms);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .oche-scorecard-backdrop,
+    .oche-scorecard-panel,
+    .oche-scorecard-winner,
+    .oche-scorecard-stagger > * {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+
   /* ── Intro splash - 501 logo → bubbles → liquid reveal ── */
   .intro-app-pending {
     visibility: hidden;
@@ -1081,5 +1110,36 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes oche-scorecard-modal-in {
+  from {
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes oche-scorecard-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes oche-scorecard-winner-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
