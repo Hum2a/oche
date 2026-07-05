@@ -1,4 +1,4 @@
-# Oche — Game Session Dashboard · Cloud Developer Build Kit
+# Oche - Game Session Dashboard · Cloud Developer Build Kit
 
 A phased Cursor prompt kit for the 501 Cloud Developer homework: a **React Game Session Dashboard** + REST API + Postgres, on Cloudflare, with **staging + production** environments, **RLS-hardened** migrations, a full Cursor/agent rule set, an extensive npm script deck, heaps of tests, and extensive docs. Project name: **Oche** (the darts throwing line). Hosted at **oche.humza-butt.space**.
 
@@ -6,12 +6,12 @@ A phased Cursor prompt kit for the 501 Cloud Developer homework: a **React Game 
 
 ---
 
-## Read first — maximalist build, used wisely
+## Read first - maximalist build, used wisely
 
 You've opted for the comprehensive version. It's a strong signal for a Security-minded / cloud role **only if** two things hold:
 
 1. **Core before polish.** Get Phases 0–8 working and deployed to staging before you invest in Phases 9–13. A dashboard that loads sessions, edits scores live, and plays a video beats a beautiful repo that doesn't run.
-2. **Defend every file.** They explicitly said you'll _walk through and extend_ this. Don't add anything — a rule file, a policy, a script — you can't explain in the interview. Unexplained complexity reads worse than tasteful restraint.
+2. **Defend every file.** They explicitly said you'll _walk through and extend_ this. Don't add anything - a rule file, a policy, a script - you can't explain in the interview. Unexplained complexity reads worse than tasteful restraint.
 
 Everything below maps to a rubric item, a README section they grade, or a security/ops signal you can speak to.
 
@@ -45,7 +45,7 @@ oche/
 │   ├── shared/              Zod schemas + shared TS types + WS message types
 │   └── config/              shared eslint/tsconfig/tailwind presets
 ├── services/
-│   └── transcoder/          (optional) FFmpeg — offline script or paid Container
+│   └── transcoder/          (optional) FFmpeg - offline script or paid Container
 ├── infra/                   wrangler.toml (envs), hyperdrive/R2/DO bindings, DNS notes
 ├── scripts/                 loc.mjs · rules-sync.mjs · doctor.mjs · stats.mjs · rls-check.mjs · banner.mjs
 ├── .cursor/rules/           00…130 .mdc  (mirrored to .claude/rules + .agents/rules)
@@ -72,7 +72,7 @@ Two long-lived environments, fully isolated so a staging mistake can never touch
 | App URL      | `oche-staging.humza-butt.space`     | `oche.humza-butt.space`     |
 | API URL      | `oche-api-staging.humza-butt.space` | `oche-api.humza-butt.space` |
 
-**DNS (CNAME on the `humza-butt.space` Cloudflare zone):** each hostname is a single-level subdomain of the apex, so it's covered by the free Universal SSL `*.humza-butt.space` cert (deeper nesting like `api.oche.…` would need paid Advanced Certificate Manager — avoid it).
+**DNS (CNAME on the `humza-butt.space` Cloudflare zone):** each hostname is a single-level subdomain of the apex, so it's covered by the free Universal SSL `*.humza-butt.space` cert (deeper nesting like `api.oche.…` would need paid Advanced Certificate Manager - avoid it).
 
 ```
 oche                 CNAME  oche.pages.dev            (prod SPA, proxied)
@@ -87,7 +87,7 @@ Add each as a **custom domain** in the respective Pages/Workers project so Cloud
 
 ## Cost & free tier (verified current)
 
-**Everything except the optional FFmpeg Container runs on free tiers — target spend £0.** Your custom domain is free because the `humza-butt.space` zone is already on Cloudflare; you're only adding CNAME records and per-project custom domains.
+**Everything except the optional FFmpeg Container runs on free tiers - target spend £0.** Your custom domain is free because the `humza-butt.space` zone is already on Cloudflare; you're only adding CNAME records and per-project custom domains.
 
 | Component                          | Free? | Note                                                                       |
 | ---------------------------------- | ----- | -------------------------------------------------------------------------- |
@@ -266,14 +266,14 @@ postinstall    print banner once (guarded off in CI)
 
 ---
 
-## Phase 0 — Monorepo scaffold & tooling
+## Phase 0 - Monorepo scaffold & tooling
 
-**Goal:** A clean npm-workspaces monorepo that installs, type-checks, lints, builds, and renders a styled shadcn Button — with every script present as a placeholder and both env config files stubbed.
+**Goal:** A clean npm-workspaces monorepo that installs, type-checks, lints, builds, and renders a styled shadcn Button - with every script present as a placeholder and both env config files stubbed.
 
 **Prompt:**
 
 ```
-Scaffold an npm-workspaces TypeScript monorepo named "oche" (no pnpm/yarn — use a "workspaces" array
+Scaffold an npm-workspaces TypeScript monorepo named "oche" (no pnpm/yarn - use a "workspaces" array
 in the root package.json covering apps/*, packages/*, services/*).
 - tsconfig.base.json (strict, ES2022, moduleResolution "bundler") extended by each package; packages/config
   holds shared eslint + tsconfig + tailwind presets.
@@ -298,7 +298,7 @@ Ensure `npm install`, `npm run typecheck`, `npm run lint`, `npm run build` pass 
 
 ---
 
-## Phase 1 — Cursor/agent rules + AGENTS/CLAUDE + sync
+## Phase 1 - Cursor/agent rules + AGENTS/CLAUDE + sync
 
 **Goal:** The full numbered rule set, plus a one-source-of-truth sync to `.claude` and `.agents`.
 
@@ -324,7 +324,7 @@ Implement scripts/rules-sync.mjs (`npm run rules:sync`): copy .cursor/rules/*.md
 
 ---
 
-## Phase 2 — Database: schema, RLS, migrations, seed (Neon + Hyperdrive + Drizzle)
+## Phase 2 - Database: schema, RLS, migrations, seed (Neon + Hyperdrive + Drizzle)
 
 **Goal:** A relational schema where **every table is RLS-protected**, with migrations that encode the policies, and seed data for staging.
 
@@ -334,7 +334,7 @@ Implement scripts/rules-sync.mjs (`npm run rules:sync`): copy .cursor/rules/*.md
 In packages/db implement the Drizzle schema per the data contract (sessions, players, score_events) with FKs,
 the status check, owner_id on sessions, and an index on players(session_id).
 
-RLS — apply to EVERY table:
+RLS - apply to EVERY table:
 - Call .enableRLS() on each table and define policies with Drizzle's pgPolicy / crudPolicy (from
   drizzle-orm/neon) so db:generate emits them into the migration SQL.
 - Ownership model for the take-home: a least-privileged app role (e.g. pgRole('oche_app')) and policies that
@@ -342,7 +342,7 @@ RLS — apply to EVERY table:
   players/score_events (no owner_id), policy via a subquery to the parent session's owner_id.
 - Add a raw-SQL migration step that runs `ALTER TABLE <t> FORCE ROW LEVEL SECURITY;` on all tables so even
   the table owner is subject to policies.
-- Document in code comments the PRODUCTION upgrade: replace the GUC with JWT auth — Neon authenticatedRole +
+- Document in code comments the PRODUCTION upgrade: replace the GUC with JWT auth - Neon authenticatedRole +
   authUid(sessions.owner_id) so auth.user_id() from the JWT drives access (Neon RLS / Data API).
 
 Tooling:
@@ -356,7 +356,7 @@ Tooling:
   names/scores/placeholder photo_url, sample video_url + poster for completed, some score_events. Idempotent.
 
 packages/shared: Zod schemas for Session, Player, ScoreEvent, CreateSessionInput, PatchSessionInput, response
-envelopes, and WS message types — kept in agreement with the Drizzle types.
+envelopes, and WS message types - kept in agreement with the Drizzle types.
 Write packages/db/README.md covering the Neon branch setup (main + staging), Hyperdrive, and the RLS model.
 ```
 
@@ -364,7 +364,7 @@ Write packages/db/README.md covering the Neon branch setup (main + staging), Hyp
 
 ---
 
-## Phase 3 — REST API (Hono Worker)
+## Phase 3 - REST API (Hono Worker)
 
 **Goal:** The four endpoints, validated, secure, owner-scoped via RLS.
 
@@ -390,7 +390,7 @@ In apps/api implement the Hono REST API over the Drizzle/Neon-via-Hyperdrive lay
 
 ---
 
-## Phase 4 — Real-time via SQLite Durable Object
+## Phase 4 - Real-time via SQLite Durable Object
 
 **Goal:** Live updates the idiomatic, free-tier Cloudflare way.
 
@@ -398,7 +398,7 @@ In apps/api implement the Hono REST API over the Drizzle/Neon-via-Hyperdrive lay
 
 ```
 Implement a Durable Object `SessionRoom` in apps/api using HIBERNATABLE WebSockets:
-- Declare it with the SQLite storage backend (new_sqlite_classes migration) — required for the free plan.
+- Declare it with the SQLite storage backend (new_sqlite_classes migration) - required for the free plan.
 - Clients connect to WS /sessions/:id/live; the Worker authorises the principal, then routes to the DO keyed
   by session id.
 - On a score PATCH, the API tells that SessionRoom to broadcast a typed message
@@ -414,7 +414,7 @@ Add a Playwright test: a score change in one tab appears live in a second tab.
 
 ---
 
-## Phase 5 — React SPA shell
+## Phase 5 - React SPA shell
 
 **Goal:** Routing, data layer, layout, theme.
 
@@ -426,7 +426,7 @@ Build apps/web shell:
 - TanStack Query client (staleTime, retry, dedupe); a typed api client from packages/shared; a useLiveSession
   hook (WebSocket + auto-reconnect + polling fallback).
 - Responsive layout (header/nav/content) from shadcn primitives + Tailwind; theme tokens (light/dark) in
-  index.css; container queries via Tailwind v4. Deliberate accent + spacing — not default shadcn.
+  index.css; container queries via Tailwind v4. Deliberate accent + spacing - not default shadcn.
 - Reusable loading (Skeleton) / error (Alert) / empty states; accessible focus management on route change.
 - Read APP env (staging vs prod API base URL) from Vite env vars.
 Keep state server-driven via TanStack Query; no global store.
@@ -436,7 +436,7 @@ Keep state server-driven via TanStack Query; no global store.
 
 ---
 
-## Phase 6 — Session Overview
+## Phase 6 - Session Overview
 
 **Goal:** Primary screen with editable scores + live updates.
 
@@ -458,7 +458,7 @@ Build the Session Overview view:
 
 ---
 
-## Phase 7 — Match History + video
+## Phase 7 - Match History + video
 
 **Goal:** History list → detail → video.
 
@@ -468,7 +468,7 @@ Build the Session Overview view:
 Build Match History:
 - "/history": paginated list (title, date, status, player count, poster thumbnail); virtualize if long; each
   row links to detail.
-- "/history/:id": loads full session and plays its game VIDEO — <video> with poster, preload="metadata",
+- "/history/:id": loads full session and plays its game VIDEO - <video> with poster, preload="metadata",
   controls, width/height (no CLS), captions slot. Serve video from R2 with byte-range so seeking works and
   the whole file isn't downloaded. If an hls_url exists, use HLS with MP4 fallback and the Media Capabilities
   API to choose the best source.
@@ -479,7 +479,7 @@ Build Match History:
 
 ---
 
-## Phase 8 — Media handling (R2)
+## Phase 8 - Media handling (R2)
 
 **Goal:** Make "efficient handling of images/video" real.
 
@@ -490,14 +490,14 @@ Wire real media handling against per-env R2 buckets (oche-media / oche-media-sta
 - An upload endpoint with strict mime + size validation for photos and videos; store keys in the DB.
 - Serve media with long-cache immutable hashed keys, byte-range for video, and SIGNED short-lived URLs for
   any private asset.
-- Images: responsive AVIF/WebP variants (Cloudflare Images or a sharp step — document the choice).
+- Images: responsive AVIF/WebP variants (Cloudflare Images or a sharp step - document the choice).
 - Video: posters served; preload metadata only; document the streaming strategy.
 Update the README media section as you go (Phase 10).
 ```
 
 **Done:** photos served as responsive AVIF/WebP with caching; video from R2 with range + poster; uploads validated; signed URLs for private assets; per-env buckets.
 
-### Phase 8b — FFmpeg poster + HLS (OPTIONAL — the only paid-plan component)
+### Phase 8b - FFmpeg poster + HLS (OPTIONAL - the only paid-plan component)
 
 > Cloudflare Containers + Queues need the Workers Paid plan ($5/mo). Default to the free offline path.
 
@@ -522,16 +522,16 @@ generate poster + one HLS rendition, write to R2, update DB; idempotent, small i
 
 ---
 
-## Phase 9 — Tests (heaps)
+## Phase 9 - Tests (heaps)
 
-**Goal:** Broad, deep coverage — a primary seniority signal for this role.
+**Goal:** Broad, deep coverage - a primary seniority signal for this role.
 
 **Prompt:**
 
 ```
 Build an extensive test suite. Aim for MANY focused unit tests, not a few big ones.
 
-Unit (Vitest) — cover every branch and error path:
+Unit (Vitest) - cover every branch and error path:
 - schema: each field valid/invalid, boundary values, unknown-key rejection, every envelope shape.
 - API handlers: happy path + EACH validation failure + 404 + RLS-denied + pagination edges (empty, last page).
 - score logic: increments, direct set, score_event creation, negative/overflow guards.
@@ -542,7 +542,7 @@ Unit (Vitest) — cover every branch and error path:
 Integration:
 - test:integration against a disposable Neon branch (or pglite): real inserts/queries through the db layer.
 - test:rls: connect as the app role, set app.current_owner to owner A, assert you canNOT read owner B's
-  sessions/players/score_events for SELECT/UPDATE/DELETE — proves the RLS backstop.
+  sessions/players/score_events for SELECT/UPDATE/DELETE - proves the RLS backstop.
 
 Component / e2e / a11y / visual:
 - React component tests for Overview + History (loading/error/empty, optimistic update rollback).
@@ -560,7 +560,7 @@ Playwright boots web + local API via webServer.
 
 ---
 
-## Phase 10 — Documentation (extensive)
+## Phase 10 - Documentation (extensive)
 
 **Goal:** The README is graded; the docs hub signals seniority and supports the interview.
 
@@ -569,17 +569,17 @@ Playwright boots web + local API via webServer.
 ```
 Write the documentation hub.
 
-README.md — lead with badges + a screenshot/GIF, then the FIVE GRADED SECTIONS, concrete to this codebase:
-1. Frontend performance — code splitting, TanStack Query caching/dedupe + optimistic updates, virtualization,
+README.md - lead with badges + a screenshot/GIF, then the FIVE GRADED SECTIONS, concrete to this codebase:
+1. Frontend performance - code splitting, TanStack Query caching/dedupe + optimistic updates, virtualization,
    image lazy + srcset/AVIF, metadata-only video preload, no-CLS sizing, preconnect, bundle budget.
-2. Efficient images/video — R2 + edge caching + immutable keys, responsive AVIF/WebP, byte-range video,
+2. Efficient images/video - R2 + edge caching + immutable keys, responsive AVIF/WebP, byte-range video,
    posters, optional HLS + Media Capabilities source selection, signed URLs.
-3. At scale — Postgres read replicas + Hyperdrive pooling, cursor pagination + indexing, queue-based
+3. At scale - Postgres read replicas + Hyperdrive pooling, cursor pagination + indexing, queue-based
    transcoding, WS fan-out scaling (DO sharding/hibernation), edge caching (KV), observability, rate limiting.
-4. Security — input validation, RLS backstop (explain the model), SQLi (parameterised Drizzle), XSS + CSP,
+4. Security - input validation, RLS backstop (explain the model), SQLi (parameterised Drizzle), XSS + CSP,
    CORS, signed/expiring media URLs, secrets per env, PII: player names + photos are personal data → GDPR
    (minimisation, retention, erasure), upload validation, staging/prod isolation.
-5. Production mitigations — concrete per item: JWT auth + RBAC (and the Neon-RLS JWT upgrade), WAF, secret
+5. Production mitigations - concrete per item: JWT auth + RBAC (and the Neon-RLS JWT upgrade), WAF, secret
    rotation, monitoring/alerting, backups, least-privilege Cloudflare tokens, dependency scanning.
 Also: quick start (setup → neon branches → migrate → seed → dev), the API contract, env/domain table, and a
 "trade-offs & what I'd extend" note.
@@ -593,14 +593,14 @@ Supporting docs:
   docs/RUNBOOK.md (deploy/rollback/incident), docs/API.md (links OpenAPI), docs/FAQ.md, docs/TROUBLESHOOTING.md.
 - CONTRIBUTING.md, CHANGELOG.md (Keep a Changelog), SUBMISSION.md (problem, live URLs, the 5 answers linked).
 - `docs:api` (TypeDoc) → docs/api.
-Keep it accurate — wrong docs are worse than none.
+Keep it accurate - wrong docs are worse than none.
 ```
 
 **Done:** README leads with the 5 graded sections; ADRs + the docs hub + diagrams + SUBMISSION exist and are accurate; TypeDoc builds.
 
 ---
 
-## Phase 11 — npm scripts & DX
+## Phase 11 - npm scripts & DX
 
 **Goal:** Implement the custom scripts so the whole catalogue is real.
 
@@ -609,10 +609,10 @@ Keep it accurate — wrong docs are worse than none.
 ```
 Implement the custom scripts under scripts/ (Node ESM, minimal deps; zero-dep ANSI for colour; guard fun
 output off in CI):
-- loc.mjs (`loc`): lines-of-code report via cloc or scc — by language, plus a tests-vs-src ratio, boxed table.
-- stats.mjs (`stats`): files, total LOC, test count, built bundle sizes, last commit — pretty table.
+- loc.mjs (`loc`): lines-of-code report via cloc or scc - by language, plus a tests-vs-src ratio, boxed table.
+- stats.mjs (`stats`): files, total LOC, test count, built bundle sizes, last commit - pretty table.
 - doctor.mjs (`doctor`): Node matches .nvmrc; wrangler authenticated; staging Neon reachable; required env
-  vars present; R2 + Hyperdrive bindings resolve — pass/fail table.
+  vars present; R2 + Hyperdrive bindings resolve - pass/fail table.
 - rls-check.mjs (`db:rls:check`): per the Phase 2 spec.
 - rules-sync.mjs / rules:check (from Phase 1).
 - size.mjs (`size`): bundle size vs budget (gzip + brotli), non-zero exit if over.
@@ -624,9 +624,9 @@ Wire `check`, `test:ci`, `prepublishOnly`/release. Confirm every catalogue scrip
 
 ---
 
-## Phase 12 — CI/CD + staging & production deploy
+## Phase 12 - CI/CD + staging & production deploy
 
-**Goal:** Green checks on PRs, automatic staging on `develop`, gated production on `main`/tags — all on your domain.
+**Goal:** Green checks on PRs, automatic staging on `develop`, gated production on `main`/tags - all on your domain.
 
 **Prompt:**
 
@@ -658,9 +658,9 @@ rollback in docs/RUNBOOK.md. Provide a one-command local bootstrap (env + instal
 
 ---
 
-## Phase 13 — Polish, release & interview prep
+## Phase 13 - Polish, release & interview prep
 
-**Goal:** Be ready to walk through and extend — which they said they'll do.
+**Goal:** Be ready to walk through and extend - which they said they'll do.
 
 **Prompt:**
 
@@ -669,7 +669,7 @@ Final pass: `npm run check` green; `db:rls:check` green; verify BOTH envs live (
 broadcast live, simulate animates, history → video plays with poster + seek). Tidy to conventional commits;
 tag v1.0.0; set repo description, topics, social preview.
 
-Create docs/INTERVIEW.md — a walkthrough script + crisp answers to likely "extend it" questions:
+Create docs/INTERVIEW.md - a walkthrough script + crisp answers to likely "extend it" questions:
 - Add real auth + RBAC, and flip RLS from the GUC stand-in to JWT (Neon authenticatedRole + authUid).
 - Scale WebSockets to 10k concurrent sessions (DO sharding, hibernation, pub/sub).
 - Thousands of sessions in the list (cursor pagination, indexes, edge caching).
@@ -703,4 +703,4 @@ Keep answers specific to your implementation.
 
 ### Closing note
 
-This is the maximalist build — RLS everywhere, two environments on your domain, a complete rule set, heaps of tests, and a real docs hub. It's a serious Cloud Developer signal, but its value is unlocked by the two rules at the top: **ship the core to staging first**, and **be able to defend every file**. Do that and the breadth becomes evidence of judgement rather than noise.
+This is the maximalist build - RLS everywhere, two environments on your domain, a complete rule set, heaps of tests, and a real docs hub. It's a serious Cloud Developer signal, but its value is unlocked by the two rules at the top: **ship the core to staging first**, and **be able to defend every file**. Do that and the breadth becomes evidence of judgement rather than noise.

@@ -1,5 +1,5 @@
 # =============================================================================
-# Oche — .cursorindexingignore  (INDEXING ONLY)
+# Oche - .cursorindexingignore  (INDEXING ONLY)
 # Excluded from codebase indexing & semantic search, but still @-mentionable.
 # Use for build output, lockfiles, binaries, and duplicate docs you may open on demand.
 # Secrets belong in .cursorignore (hard block), not here.
@@ -9,7 +9,7 @@
 node_modules/
 **/node_modules/
 
-# --- Lockfiles (large, low signal — @-mention if you need to debug a resolution) ---
+# --- Lockfiles (large, low signal - @-mention if you need to debug a resolution) ---
 package-lock.json
 **/package-lock.json
 pnpm-lock.yaml
@@ -61,7 +61,7 @@ playwright/.cache/
 **/__screenshots__/
 **/__snapshots__/
 
-# --- Generated docs (TypeDoc — @-mention a specific symbol doc if needed) ---
+# --- Generated docs (TypeDoc - @-mention a specific symbol doc if needed) ---
 docs/api/
 
 # --- Agent rule mirrors (.cursor/rules is the source of truth) ---

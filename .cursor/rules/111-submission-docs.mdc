@@ -4,7 +4,7 @@ globs: "SUBMISSION.md,README.md,docs/checklists/**,docs/HOMEWORK-SPEC.md,docs/IN
 ---
 # Submission & reviewer-facing documentation
 
-Write for engineers at **501 Entertainment** who build venue-facing hub products (live games, hospitality UX). Tone: **professional, clear, and personable** — confident without hype; honest about trade-offs.
+Write for engineers at **501 Entertainment** who build venue-facing hub products (live games, hospitality UX). Tone: **professional, clear, and personable** - confident without hype; honest about trade-offs.
 
 ## Spec is the checklist
 
@@ -20,7 +20,7 @@ Before editing submission docs, read [docs/HOMEWORK-SPEC.md](../../docs/HOMEWORK
 
 | File | Role |
 | --- | --- |
-| `SUBMISSION.md` | Primary hand-in cover sheet — links, brief coverage, extras, doc index |
+| `SUBMISSION.md` | Primary hand-in cover sheet - links, brief coverage, extras, doc index |
 | `README.md` | Graded written answers + stack; keep claims accurate to code |
 | `docs/HOMEWORK-SPEC.md` | Spec mapping table when implementation status changes |
 | `docs/checklists/01-homework-rubric.md` | Tick rubric items when closed |
@@ -35,14 +35,14 @@ Update these **in the same change** when you ship rubric-relevant features, chan
 
 Keep it scannable (reviewers skim first):
 
-1. **Opening** — one paragraph: what Oche is, stack in plain terms, why it fits the brief (venue live scores + history + video).
-2. **Live links** — staging, production, API (only URLs you have verified).
-3. **Brief coverage** — bullet list mirroring the homework spec sections; use ✓ only when deployed and tested.
-4. **README answers** — one line per graded topic + link to README / `docs/`.
-5. **Notable extras** — RLS, WebSockets, env isolation, etc.; tie each to something 501 cares about (security, formats, scale).
-6. **Doc index** — pointer to `docs/README.md`, roadmaps, checklists.
+1. **Opening** - one paragraph: what Oche is, stack in plain terms, why it fits the brief (venue live scores + history + video).
+2. **Live links** - staging, production, API (only URLs you have verified).
+3. **Brief coverage** - bullet list mirroring the homework spec sections; use ✓ only when deployed and tested.
+4. **README answers** - one line per graded topic + link to README / `docs/`.
+5. **Notable extras** - RLS, WebSockets, env isolation, etc.; tie each to something 501 cares about (security, formats, scale).
+6. **Doc index** - pointer to `docs/README.md`, roadmaps, checklists.
 
-Do **not** duplicate full README essays in SUBMISSION.md — summarise and link.
+Do **not** duplicate full README essays in SUBMISSION.md - summarise and link.
 
 ## Tone guide (501-facing)
 

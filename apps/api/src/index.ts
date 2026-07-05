@@ -1,5 +1,5 @@
 /**
- * Oche API — Cloudflare Worker entry (REST + SessionRoom Durable Object).
+ * Oche API - Cloudflare Worker entry (REST + SessionRoom Durable Object).
  */
 import { createApp } from './app.js';
 

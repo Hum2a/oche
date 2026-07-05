@@ -12,7 +12,7 @@ config({ path: resolve(repoRoot, '.env') });
 
 const databaseUrl = process.env.DATABASE_URL;
 if (!databaseUrl) {
-  console.error('DATABASE_URL missing — copy .env.example to .env and fill Neon URL.');
+  console.error('DATABASE_URL missing - copy .env.example to .env and fill Neon URL.');
   process.exit(1);
 }
 

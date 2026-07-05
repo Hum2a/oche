@@ -1,8 +1,8 @@
-# Submission — Oche (501 Cloud Developer take-home)
+# Submission - Oche (501 Cloud Developer take-home)
 
 **Candidate:** Humza Butt  
 **Role:** Cloud Developer · 501 Entertainment Limited  
-**Project:** Oche — a Game Session Dashboard for venue live scores, match history, and game video.
+**Project:** Oche - a Game Session Dashboard for venue live scores, match history, and game video.
 
 ---
 
@@ -28,13 +28,13 @@ It maps directly to the homework brief and is designed to be **walked through an
 
 ---
 
-## Homework requirements — coverage
+## Homework requirements - coverage
 
 ### Session overview ✓
 
 | Requirement | Implementation |
 | ----------- | -------------- |
-| Session ID | `SessionId` component — truncated UUID + copy |
+| Session ID | `SessionId` component - truncated UUID + copy |
 | Players (names + scores) | Live dashboard (`Overview.tsx`) with +/- score controls |
 | Player photo | `PlayerAvatar` with responsive `srcset`; seed + upload paths |
 | Status (active / completed) | Badge on overview; end-session flow marks completed |
@@ -83,7 +83,7 @@ The brief asks for short explanations on five topics. Each is in [README.md](REA
 
 ## Alignment with the Cloud Developer role
 
-501’s job spec emphasises web mastery, media formats, security, SQL, and cloud — not just the homework bullets.
+501’s job spec emphasises web mastery, media formats, security, SQL, and cloud - not just the homework bullets.
 
 | Skill area | How Oche demonstrates it |
 | ---------- | ------------------------ |
@@ -93,17 +93,17 @@ The brief asks for short explanations on five topics. Each is in [README.md](REA
 | **Cloud infrastructure** | Cloudflare Workers + Pages + R2 + Hyperdrive; Neon branching for env isolation; CI/CD on GitHub Actions |
 | **Know your formats** | R2 media pipeline, signed URLs, byte-range MP4, HLS schema + transcode script, Media Capabilities source ranking |
 | **Security-minded** | RLS on every table (proven by tests), no stack traces to clients, staging/prod secret isolation |
-| **Communicative / trustworthy** | ADRs, diagrams, runbooks, honest gap list — see [03-known-gaps.md](docs/checklists/03-known-gaps.md) |
+| **Communicative / trustworthy** | ADRs, diagrams, runbooks, honest gap list - see [03-known-gaps.md](docs/checklists/03-known-gaps.md) |
 
 ---
 
 ## Notable extras (beyond the brief)
 
-Each is defensible in interview — tied to production thinking, not scope creep for its own sake.
+Each is defensible in interview - tied to production thinking, not scope creep for its own sake.
 
 | Extra | Why it matters for 501 |
 | ----- | -------------------- |
-| **RLS + isolation tests** | Multi-venue / multi-operator data separation — defence in depth beyond app filters |
+| **RLS + isolation tests** | Multi-venue / multi-operator data separation - defence in depth beyond app filters |
 | **Durable Object WebSockets** | Real-time scores at the edge without a separate socket server |
 | **Staging + production** | Same pipeline reviewers expect in a cloud role; no “works on my machine” |
 | **R2 upload from UI** | Operator workflow: attach photos/video to a session without a separate tool |
@@ -129,7 +129,7 @@ npm run check        # typecheck · lint · unit tests · bundle budget
 
 API smoke test: `curl -H "x-oche-owner: demo-key-a" http://localhost:8787/sessions`
 
-Windows-friendly — no manual `cp` or `psql` required. See [README.md](README.md).
+Windows-friendly - no manual `cp` or `psql` required. See [README.md](README.md).
 
 ---
 
@@ -162,4 +162,4 @@ Details: [docs/checklists/03-known-gaps.md](docs/checklists/03-known-gaps.md) ·
 
 ---
 
-**Prepared for:** walk-through, explanation, and extension in follow-up interview — as requested in the homework brief.
+**Prepared for:** walk-through, explanation, and extension in follow-up interview - as requested in the homework brief.

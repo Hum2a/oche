@@ -9,7 +9,7 @@ type UseScoreOutboxOptions = {
   onSyncError: () => void;
 };
 
-/** Debounced score PATCH queue — UI updates instantly; server sync batches in the background. */
+/** Debounced score PATCH queue - UI updates instantly; server sync batches in the background. */
 export function useScoreOutbox({ sessionId, onSyncError }: UseScoreOutboxOptions) {
   const outboxRef = useRef<Map<string, number>>(new Map());
   const inFlightRef = useRef<Map<string, number>>(new Map());

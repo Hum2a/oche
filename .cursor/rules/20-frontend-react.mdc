@@ -6,4 +6,4 @@ globs: "apps/web/**/*.{ts,tsx}"
 - Route components are lazy-loaded (code splitting). No global store.
 - Live updates via the `useLiveSession` WebSocket hook; polling is the documented fallback.
 - API base URL comes from `import.meta.env.VITE_API_BASE` (per-env).
-- Form inputs: use `TextField` / `SelectField` / `FileField` with required `tooltip` — see **33-field-tooltips**.
+- Form inputs: use `TextField` / `SelectField` / `FileField` with required `tooltip` - see **33-field-tooltips**.

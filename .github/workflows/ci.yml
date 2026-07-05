@@ -1,4 +1,4 @@
-# Full verification pipeline — runs on main only to keep CI minutes down.
+# Full verification pipeline - runs on main only to keep CI minutes down.
 name: CI
 
 on:
@@ -76,7 +76,7 @@ jobs:
           OCHE_JWT_SECRET: ${{ secrets.OCHE_JWT_SECRET }}
         run: |
           if [ -z "$DATABASE_URL" ]; then
-            echo "::warning::DATABASE_URL secret not set — skipping e2e (configure in repo Settings → Secrets)"
+            echo "::warning::DATABASE_URL secret not set - skipping e2e (configure in repo Settings → Secrets)"
             exit 0
           fi
           npm run test:e2e

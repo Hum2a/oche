@@ -14,7 +14,7 @@
 
 ## Production queue + Container pipeline
 
-End-to-end design for Tier 5 (not wired in take-home — explain in interview):
+End-to-end design for Tier 5 (not wired in take-home - explain in interview):
 
 ```mermaid
 sequenceDiagram

@@ -1,4 +1,4 @@
-# 0004 — Row-Level Security on every table
+# 0004 - Row-Level Security on every table
 
 - **Status:** Accepted
 - **Date:** 2026-06

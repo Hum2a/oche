@@ -6,7 +6,7 @@ globs: "apps/api/**/*.ts"
 
 ## Rate limiting
 
-- Use `RateLimiter` Durable Object (`RATE_LIMITER` binding) — one DO per IP.
+- Use `RateLimiter` Durable Object (`RATE_LIMITER` binding) - one DO per IP.
 - Do not reintroduce global in-memory Maps for production limits.
 - Exempt `/health` and `/openapi.json` from rate limit.
 
@@ -18,13 +18,13 @@ globs: "apps/api/**/*.ts"
 
 ## Logging
 
-- Use `logInfo` / `logWarn` / `logError` from `lib/logger.ts` — JSON only, no raw `console.log` in routes.
+- Use `logInfo` / `logWarn` / `logError` from `lib/logger.ts` - JSON only, no raw `console.log` in routes.
 - Every response gets `X-Trace-Id`; include `traceId` in 500 JSON body.
 
 ## Health
 
 - Shallow: `GET /health` (no DB).
-- Readiness: `GET /health?deep=1` — `select 1`; return 503 if DB unreachable.
+- Readiness: `GET /health?deep=1` - `select 1`; return 503 if DB unreachable.
 
 ## Docs
 

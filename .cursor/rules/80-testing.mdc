@@ -3,8 +3,8 @@ description: Testing expectations
 globs: "**/*.{test,spec}.{ts,tsx}"
 ---
 - Many small, focused unit tests covering every branch + error path.
-- SPA: Vitest + Testing Library in `apps/web/src/**/*.test.tsx` — mock `api`, wrap with QueryClient.
-- Contract: `npm run test:contracts` — OpenAPI paths + Zod schema alignment.
-- Visual: `npm run test:visual` — Playwright `@visual` snapshots (1280×720 viewport).
+- SPA: Vitest + Testing Library in `apps/web/src/**/*.test.tsx` - mock `api`, wrap with QueryClient.
+- Contract: `npm run test:contracts` - OpenAPI paths + Zod schema alignment.
+- Visual: `npm run test:visual` - Playwright `@visual` snapshots (1280×720 viewport).
 - `test:rls` must prove owner A cannot read owner B's rows (select/update/delete).
 - Coverage thresholds: db/shared/api >= 90%, web >= 80%. Deterministic; fake timers for DO/simulate.

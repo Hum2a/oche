@@ -1,4 +1,4 @@
-# Tier 7 — Nice extras
+# Tier 7 - Nice extras
 
 Optional polish for interview “product thinking” questions. All features are **off or graceful** when env vars are unset.
 
@@ -15,7 +15,7 @@ Optional polish for interview “product thinking” questions. All features are
 
 **Behaviour:** History list and session detail work from cache offline. Score bumps, uploads, and API key management require network.
 
-**Try it:** Load `/history`, go offline (DevTools → Network → Offline), refresh — cached rows still render.
+**Try it:** Load `/history`, go offline (DevTools → Network → Offline), refresh - cached rows still render.
 
 ---
 
@@ -26,7 +26,7 @@ Optional polish for interview “product thinking” questions. All features are
 | Export helper | `apps/web/src/lib/export-scorecard.ts`      |
 | UI            | “Export scorecard” on session detail header |
 
-Opens a print-ready page (title, final scores, score event table). User saves as PDF via browser print dialog — no server round-trip, no extra bundle weight.
+Opens a print-ready page (title, final scores, score event table). User saves as PDF via browser print dialog - no server round-trip, no extra bundle weight.
 
 ---
 
@@ -71,7 +71,7 @@ Build runs `export-openapi.mjs` before Vite so Pages ships a self-contained spec
 
 ## 7.6 Arcade motion system
 
-Shared **501 / Oche** motion vocabulary (bubbles, liquid, oche-green accents) across the SPA — not just the intro splash.
+Shared **501 / Oche** motion vocabulary (bubbles, liquid, oche-green accents) across the SPA - not just the intro splash.
 
 | Piece | Location |
 | ----- | -------- |
@@ -94,7 +94,7 @@ Shared **501 / Oche** motion vocabulary (bubbles, liquid, oche-green accents) ac
 ```bash
 npm run export:openapi   # refresh public/openapi.json
 npm run build:web:staging
-# PWA only in production build — npm run build -w apps/web
+# PWA only in production build - npm run build -w apps/web
 ```
 
 ---

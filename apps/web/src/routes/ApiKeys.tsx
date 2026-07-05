@@ -82,7 +82,7 @@ export function ApiKeys() {
           role="status"
         >
           <p className="font-medium text-[var(--color-chalk)]">
-            Copy this key now — it won’t be shown again.
+            Copy this key now - it won’t be shown again.
           </p>
           <code className="mt-2 block break-all font-mono text-xs">{revealedKey}</code>
           <Button

@@ -8,21 +8,21 @@ Public talking points for the 501 Cloud Developer follow-up. Rehearse the **90-s
 
 ## 90-second demo script
 
-1. **Live dashboard** — open production (or staging). Point out session ID, player photos, scores, active status.
-2. **Edit a score** — bump a player score; show it persists after reload.
-3. **Real-time** — open a second tab; change a score in one tab; it appears in the other (Durable Object WebSocket).
-4. **Match history** — `/history` → click a completed session → video plays (poster, seek via byte-range).
-5. **Security** — show `packages/db/src/schema.ts` RLS policies; `withPrincipal()` in API routes.
-6. **Proof** — run `npm run db:rls:check` or `npm run test:rls` (isolation is tested, not assumed).
-7. **Cloud** — mention staging vs production: separate Neon branches, Worker envs, R2 buckets, custom domains.
+1. **Live dashboard** - open production (or staging). Point out session ID, player photos, scores, active status.
+2. **Edit a score** - bump a player score; show it persists after reload.
+3. **Real-time** - open a second tab; change a score in one tab; it appears in the other (Durable Object WebSocket).
+4. **Match history** - `/history` → click a completed session → video plays (poster, seek via byte-range).
+5. **Security** - show `packages/db/src/schema.ts` RLS policies; `withPrincipal()` in API routes.
+6. **Proof** - run `npm run db:rls:check` or `npm run test:rls` (isolation is tested, not assumed).
+7. **Cloud** - mention staging vs production: separate Neon branches, Worker envs, R2 buckets, custom domains.
 
 ---
 
-## Graded README — how to talk through each section
+## Graded README - how to talk through each section
 
 ### Frontend performance
 
-**One-liner:** “I treat the dashboard like a venue screen — fast first paint, no jank on score updates, and bounded bundle size.”
+**One-liner:** “I treat the dashboard like a venue screen - fast first paint, no jank on score updates, and bounded bundle size.”
 
 **Points to hit:**
 - Lazy-loaded routes; TanStack Query for cache + dedupe + optimistic score PATCH with rollback
@@ -97,7 +97,7 @@ Public talking points for the 501 Cloud Developer follow-up. Rehearse the **90-s
 | **GDPR / data residency** | EU Neon region; retention job on media; erasure endpoint that deletes R2 objects + DB rows |
 | **Why Postgres not Mongo/Firestore?** | Relational session/player/score model; ACID score updates; RLS is a Postgres strength |
 | **Why Cloudflare not AWS?** | Edge Workers + R2 zero egress + DO for stateful WS; Neon for managed Postgres branching |
-| **Why not Next.js?** | Dashboard is authenticated SPA with live WS — no SEO need; Vite keeps Worker/Pages deploy simple |
+| **Why not Next.js?** | Dashboard is authenticated SPA with live WS - no SEO need; Vite keeps Worker/Pages deploy simple |
 
 ---
 
@@ -130,7 +130,7 @@ Full gap list: [checklists/03-known-gaps.md](./checklists/03-known-gaps.md).
 ## Questions to ask them (optional)
 
 - How does the 501 Hub split venue-operator vs player-facing surfaces today?
-- Where does live game state originate — on-prem hardware, edge devices, or cloud?
+- Where does live game state originate - on-prem hardware, edge devices, or cloud?
 - What media formats do venues upload today, and is transcoding centralised?
 
 Shows curiosity about their domain without overstepping the take-home scope.

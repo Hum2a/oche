@@ -1,6 +1,6 @@
 /**
  * Proves the RLS backstop: as the least-privileged `oche_app` role, owner A's principal
- * cannot see owner B's rows — even with a deliberately unscoped query.
+ * cannot see owner B's rows - even with a deliberately unscoped query.
  * Requires DATABASE_URL pointing at a migrated + seeded test branch, connected as oche_app.
  * Run via `npm run test:rls`.
  */

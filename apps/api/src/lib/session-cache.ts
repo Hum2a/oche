@@ -62,6 +62,6 @@ export async function putCachedSessionList(
       expirationTtl: KV_LIST_TTL_SEC,
     });
   } catch {
-    /* KV cache is best-effort — never fail the API response */
+    /* KV cache is best-effort - never fail the API response */
   }
 }

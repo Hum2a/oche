@@ -1,4 +1,4 @@
-/* Oche — typed WebSocket protocol shared by the Durable Object and the SPA. */
+/* Oche - typed WebSocket protocol shared by the Durable Object and the SPA. */
 import { z } from 'zod';
 
 export const WsScoreMessage = z.object({

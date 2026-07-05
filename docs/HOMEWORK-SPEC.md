@@ -8,9 +8,9 @@ Reference for the **Cloud Developer** role and **technical take-home** at 501 En
 
 ## Company & role context
 
-**501 Entertainment Limited** — founded 2018; global leader in social entertainment systems for hospitality and leisure venues. Products turn traditional activities (darts, golf, and more) into digitally enhanced **competitive socialising** experiences, deployed across **40+ countries**.
+**501 Entertainment Limited** - founded 2018; global leader in social entertainment systems for hospitality and leisure venues. Products turn traditional activities (darts, golf, and more) into digitally enhanced **competitive socialising** experiences, deployed across **40+ countries**.
 
-**Role:** Cloud Developer — contribute to the customer-facing **501 Hub** (“do-everything” web app) by building REST APIs and React UIs, plus internal utilities where appropriate.
+**Role:** Cloud Developer - contribute to the customer-facing **501 Hub** (“do-everything” web app) by building REST APIs and React UIs, plus internal utilities where appropriate.
 
 **Location:** Westmead, Aylesford (hybrid/on-site per job listing).
 
@@ -22,14 +22,14 @@ Reference for the **Cloud Developer** role and **technical take-home** at 501 En
 | ----- | -------------- |
 | **Mastery of the web** | HTML, CSS, modern JavaScript; React and frameworks at scale |
 | **Know your formats** | Image/video containers, codecs, transcoding and optimisation for web |
-| **Wisdom in perpetuity** | Emerging standards and APIs — proactive learning |
+| **Wisdom in perpetuity** | Emerging standards and APIs - proactive learning |
 | **Security-minded** | Operational security in cloud; protecting player/venue data at scale |
 | **Communicative** | Explain ideas at technical and non-technical levels |
 | **Trustworthy** | Reasonable commitments, clear delivery |
 
 **Minimum experience signals:** 5+ years HTML/CSS/JS · 3+ React · 2+ SQL · Git · cloud admin (Azure/GCP/AWS or equivalent).
 
-Oche uses **Cloudflare + Neon** as the cloud platform — equivalent capability story to the hyperscalers, with edge-first deployment.
+Oche uses **Cloudflare + Neon** as the cloud platform - equivalent capability story to the hyperscalers, with edge-first deployment.
 
 ---
 
@@ -82,7 +82,7 @@ Provide a short explanation covering:
 
 | Requirement | Oche implementation | Verify |
 | ----------- | ------------------- | ------ |
-| React dashboard | `apps/web` — Vite, React 19, TanStack Query | Open `/` |
+| React dashboard | `apps/web` - Vite, React 19, TanStack Query | Open `/` |
 | Session ID | `SessionId` on Overview + SessionDetail | Copy button works |
 | Players + scores | `Overview.tsx` | Edit scores |
 | Player photo | `PlayerAvatar` + seed/upload | Photos visible |

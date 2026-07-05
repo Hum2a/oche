@@ -58,7 +58,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let cancelled = false;
     applySession(getApiKey())
       .catch(() => {
-        /* JWT optional — API key header still works for fetch */
+        /* JWT optional - API key header still works for fetch */
       })
       .finally(() => {
         if (!cancelled) setReady(true);

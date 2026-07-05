@@ -1,4 +1,4 @@
-# 0006 — Tailwind v4 + shadcn/ui
+# 0006 - Tailwind v4 + shadcn/ui
 
 - **Status:** Accepted
 - **Date:** 2026-06

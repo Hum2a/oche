@@ -4,7 +4,7 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
-## [1.0.0] — 2026-06
+## [1.0.0] - 2026-06
 
 ### Added
 

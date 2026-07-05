@@ -12,7 +12,7 @@ globs: "{apps/web,tests}/**/*.{ts,tsx}"
 
 ## Contract tests
 
-- `tests/contracts/` — OpenAPI paths must match homework + `@oche/shared` Zod schemas stay aligned.
+- `tests/contracts/` - OpenAPI paths must match homework + `@oche/shared` Zod schemas stay aligned.
 - Run: `npm run test:contracts`
 
 ## Visual regression

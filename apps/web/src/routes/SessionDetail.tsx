@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { SessionAnalyticsPanel } from '@/components/analytics/SessionAnalyticsPanel';
 import { GameGuideCard } from '@/components/GameGuideCard';
 import { resolveGameId } from '@/content/game-guides';
 import { AnimatedScore } from '@/components/AnimatedScore';
@@ -108,6 +109,13 @@ export function SessionDetail() {
           </li>
         ))}
       </ul>
+
+      <SessionAnalyticsPanel
+        session={session}
+        gameId={resolveGameId(session.title)}
+        mode="final"
+        className="mt-2"
+      />
 
       <ScoreTimeline events={session.scoreEvents} players={session.players} />
     </article>

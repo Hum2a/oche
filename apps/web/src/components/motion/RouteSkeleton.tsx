@@ -9,7 +9,7 @@ function ShimmerBlock({ className }: { className: string }) {
   return <div className={`oche-shimmer rounded-md bg-[var(--color-line)] ${className}`} aria-hidden />;
 }
 
-/** Route-aware Suspense fallback — skeleton matches destination layout. */
+/** Route-aware Suspense fallback - skeleton matches destination layout. */
 export function RouteSkeleton() {
   const { pathname } = useLocation();
 

@@ -23,7 +23,7 @@ body:
     id: alternatives
     attributes:
       label: Alternatives considered
-      description: Optional — what else did you think about?
+      description: Optional - what else did you think about?
 
   - type: checkboxes
     id: scope

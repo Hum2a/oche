@@ -1,4 +1,4 @@
-# 0008 — Testing strategy
+# 0008 - Testing strategy
 
 - **Status:** Accepted
 - **Date:** 2026-06

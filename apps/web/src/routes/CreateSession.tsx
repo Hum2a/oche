@@ -14,17 +14,17 @@ import { uploadMedia } from '@/lib/upload-media';
 import { cn } from '@/lib/utils';
 
 const TITLE_HINTS: Record<GameId, string> = {
-  '501': 'Friday Night 501 — Lane 3',
-  'around-the-clock': 'Birthday Bash — Around the Clock',
-  cricket: 'League Night — Cricket',
-  killer: 'Walk-in — Bullseye Bonanza',
-  general: 'Office League — Quarterfinal',
+  '501': 'Friday Night 501 - Lane 3',
+  'around-the-clock': 'Birthday Bash - Around the Clock',
+  cricket: 'League Night - Cricket',
+  killer: 'Walk-in - Bullseye Bonanza',
+  general: 'Office League - Quarterfinal',
 };
 
 function titleForGuide(gameId: GameId, rawTitle: string): string {
   const trimmed = rawTitle.trim();
   if (resolveGameId(trimmed) === gameId) return trimmed;
-  return `${GAME_GUIDES[gameId].name} — ${trimmed}`;
+  return `${GAME_GUIDES[gameId].name} - ${trimmed}`;
 }
 
 /** Create a session with players and optional photos. */
@@ -117,7 +117,7 @@ export function CreateSession() {
         players: withPhotos,
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Photo upload didn’t work — try a smaller image.');
+      setError(err instanceof Error ? err.message : 'Photo upload didn’t work - try a smaller image.');
     } finally {
       setUploading(false);
       setUploadProgress(0);

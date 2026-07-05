@@ -15,11 +15,11 @@ Workflows are tuned for a solo take-home: **heavy jobs run on `main` only** to s
 
 ## Composite action
 
-[`.github/actions/setup`](../.github/actions/setup/action.yml) — Node from `.nvmrc` + `npm ci` (shared by CI, CodeQL, deploys).
+[`.github/actions/setup`](../.github/actions/setup/action.yml) - Node from `.nvmrc` + `npm ci` (shared by CI, CodeQL, deploys).
 
 ## Dependabot
 
-[`.github/dependabot.yml`](../.github/dependabot.yml) — weekly npm + GitHub Actions update PRs (grouped labels `dependencies`).
+[`.github/dependabot.yml`](../.github/dependabot.yml) - weekly npm + GitHub Actions update PRs (grouped labels `dependencies`).
 
 ## Repository hygiene
 
@@ -52,8 +52,8 @@ Enable in **Settings → General**:
 
 **Environments:**
 
-- `staging` — no required reviewers (auto deploy)
-- `production` — **required reviewers** before tag deploy
+- `staging` - no required reviewers (auto deploy)
+- `production` - **required reviewers** before tag deploy
 
 ## Secrets checklist
 

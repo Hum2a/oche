@@ -45,7 +45,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'openapi.json'],
       manifest: {
-        name: 'Oche — Game Session Dashboard',
+        name: 'Oche - Game Session Dashboard',
         short_name: 'Oche',
         description: 'Venue scoreboard for 501-style sessions',
         theme_color: '#c41e3a',

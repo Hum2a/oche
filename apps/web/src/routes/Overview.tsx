@@ -8,6 +8,7 @@ import { MilestoneBanner } from '@/components/motion/MilestoneBanner';
 import { AnimatedPanel } from '@/components/motion/AnimatedPanel';
 import { useMotionBurst } from '@/components/motion/MotionBurstContext';
 import { GameGuideCard } from '@/components/GameGuideCard';
+import { SessionAnalyticsPanel } from '@/components/analytics/SessionAnalyticsPanel';
 import { LiveSessionProgress } from '@/components/LiveSessionProgress';
 import { PlayerAvatar } from '@/components/PlayerAvatar';
 import { ScoreEditor } from '@/components/ScoreEditor';
@@ -119,7 +120,7 @@ function SessionPanel({ id }: { id: string }) {
 
   const onScoreSyncError = useCallback(() => {
     qc.invalidateQueries({ queryKey: ['session', id] });
-    setSaveError('Couldn’t save that score — we’ve put the numbers back.');
+    setSaveError('Couldn’t save that score - we’ve put the numbers back.');
   }, [qc, id]);
 
   const { enqueue: enqueueScore, flushAll: flushScores, setAbsolute, hasPendingSync } =
@@ -278,7 +279,7 @@ function SessionPanel({ id }: { id: string }) {
       await qc.invalidateQueries({ queryKey: ['sessions', 'history'] });
     } catch {
       setLiquidPhase('idle');
-      setSaveError('Couldn’t finish the game — give it another go.');
+      setSaveError('Couldn’t finish the game - give it another go.');
     } finally {
       setEnding(false);
     }
@@ -427,6 +428,12 @@ function SessionPanel({ id }: { id: string }) {
           );
         })}
       </ul>
+
+      {completedStamp ? (
+        <SessionAnalyticsPanel session={session} gameId={gameId} mode="final" debut className="mt-6" />
+      ) : (
+        <SessionAnalyticsPanel session={session} gameId={gameId} mode="live" className="mt-6" />
+      )}
     </section>
   );
 }

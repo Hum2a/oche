@@ -17,7 +17,7 @@ async function main() {
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error('DATABASE_URL is required');
   if (looksLikeProd(url)) {
-    throw new Error('Refusing db:reset — DATABASE_URL looks like production. Use a local or staging URL.');
+    throw new Error('Refusing db:reset - DATABASE_URL looks like production. Use a local or staging URL.');
   }
 
   const db = createDb(url);

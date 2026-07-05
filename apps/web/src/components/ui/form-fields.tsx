@@ -7,7 +7,7 @@ export const fieldControlClass =
 
 const inputClass = cn(fieldControlClass, 'w-full px-3 py-2');
 
-/** Info control — hover or focus on ? reveals the tooltip bubble. */
+/** Info control - hover or focus on ? reveals the tooltip bubble. */
 export function FieldTooltipIcon({
   tipId,
   text,
@@ -62,7 +62,7 @@ function FieldLabelRow({ label, tooltip, htmlFor, tipId }: LabelRowProps) {
 
 export type TextFieldProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, 'title'> & {
   label: string;
-  /** Required helper text — shown as tooltip and aria-describedby. */
+  /** Required helper text - shown as tooltip and aria-describedby. */
   tooltip: string;
 };
 

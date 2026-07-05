@@ -1,4 +1,4 @@
-/** Score bounds — keep in sync with apps/api/src/lib/scores.ts */
+/** Score bounds - keep in sync with apps/api/src/lib/scores.ts */
 export const SCORE_MIN = 0;
 export const SCORE_MAX = 999;
 

@@ -1,4 +1,4 @@
-/* Oche — canonical data + API schemas. All data sources normalise to these shapes. */
+/* Oche - canonical data + API schemas. All data sources normalise to these shapes. */
 import { z } from 'zod';
 
 export const SessionStatus = z.enum(['active', 'completed']);

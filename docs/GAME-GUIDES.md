@@ -1,6 +1,6 @@
-# Game guides — how to play
+# Game guides - how to play
 
-Playful venue instructions shown in the Oche dashboard. **501 Entertainment** runs competitive-socialising games (darts first) — operators and players should never wonder “what are we playing?”.
+Playful venue instructions shown in the Oche dashboard. **501 Entertainment** runs competitive-socialising games (darts first) - operators and players should never wonder “what are we playing?”.
 
 ## Source of truth (code)
 
@@ -26,7 +26,7 @@ All copy lives in one file:
 
 ## Adding or editing a game
 
-1. Add or update an entry in `GAME_GUIDES` (playful but accurate — venue staff may read this aloud).
+1. Add or update an entry in `GAME_GUIDES` (playful but accurate - venue staff may read this aloud).
 2. If new mode: extend `GameId` and add to `GAME_OPTIONS`.
 3. Update `resolveGameId()` if titles use new keywords (or document explicit picker-only mode).
 4. Update seed session titles in `packages/db/src/seed.ts` if demo data should showcase the mode.
@@ -35,7 +35,7 @@ All copy lives in one file:
 ## Tone
 
 - Clear rules first, personality second (one wry line per guide is enough).
-- Always include **“On this board”** — ties rules to Oche +/− scoring.
+- Always include **“On this board”** - ties rules to Oche +/− scoring.
 - Avoid jargon without a one-line explanation.
 
 ## Cursor rule

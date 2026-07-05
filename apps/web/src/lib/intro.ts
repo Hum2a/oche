@@ -23,7 +23,7 @@ export function markIntroShown(): void {
   }
 }
 
-/** Total intro length before unmount (ms) — keep in sync with CSS animation delays. */
+/** Total intro length before unmount (ms) - keep in sync with CSS animation delays. */
 export const INTRO_DURATION_MS = 3800;
 
 export const INTRO_TIMELINE = {

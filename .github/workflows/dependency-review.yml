@@ -1,4 +1,4 @@
-# Flags risky dependency changes on PRs targeting main (lightweight — no build).
+# Flags risky dependency changes on PRs targeting main (lightweight - no build).
 name: Dependency review
 
 on:

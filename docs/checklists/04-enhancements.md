@@ -1,4 +1,4 @@
-# 04 — Enhancements backlog
+# 04 - Enhancements backlog
 
 Prioritised ideas to refine the site **after** core homework criteria and staging deploy are green. Grouped for interview “extend it” questions.
 
@@ -6,7 +6,7 @@ Legend: **Impact** (interviewer signal) · **Effort** (S/M/L)
 
 ---
 
-## Tier 1 — High impact, homework-aligned (do first)
+## Tier 1 - High impact, homework-aligned (do first)
 
 |     | Enhancement                                     | Impact                     | Effort | Notes                   |
 | --- | ----------------------------------------------- | -------------------------- | ------ | ----------------------- |
@@ -19,7 +19,7 @@ Legend: **Impact** (interviewer signal) · **Effort** (S/M/L)
 
 ---
 
-## Tier 2 — UX & dashboard polish
+## Tier 2 - UX & dashboard polish
 
 |     | Enhancement                          | Impact                | Effort | Notes                            |
 | --- | ------------------------------------ | --------------------- | ------ | -------------------------------- |
@@ -34,7 +34,7 @@ Legend: **Impact** (interviewer signal) · **Effort** (S/M/L)
 
 ---
 
-## Tier 3 — Media (role-specific signal)
+## Tier 3 - Media (role-specific signal)
 
 |     | Enhancement                             | Impact                | Effort | Notes                                 |
 | --- | --------------------------------------- | --------------------- | ------ | ------------------------------------- |
@@ -47,7 +47,7 @@ Legend: **Impact** (interviewer signal) · **Effort** (S/M/L)
 
 ---
 
-## Tier 4 — Auth & multi-tenant (interview “extend it”)
+## Tier 4 - Auth & multi-tenant (interview “extend it”)
 
 |     | Enhancement                              | Impact          | Effort | Notes                                              |
 | --- | ---------------------------------------- | --------------- | ------ | -------------------------------------------------- |
@@ -58,7 +58,7 @@ Legend: **Impact** (interviewer signal) · **Effort** (S/M/L)
 
 ---
 
-## Tier 5 — Scale & reliability
+## Tier 5 - Scale & reliability
 
 |     | Enhancement                    | Impact                    | Effort | Notes                                |
 | --- | ------------------------------ | ------------------------- | ------ | ------------------------------------ |
@@ -71,7 +71,7 @@ Legend: **Impact** (interviewer signal) · **Effort** (S/M/L)
 
 ---
 
-## Tier 6 — Quality & DX
+## Tier 6 - Quality & DX
 
 |     | Enhancement                   | Impact          | Effort | Notes                                            |
 | --- | ----------------------------- | --------------- | ------ | ------------------------------------------------ |
@@ -84,7 +84,7 @@ Legend: **Impact** (interviewer signal) · **Effort** (S/M/L)
 
 ---
 
-## Tier 7 — Nice extras (time permitting)
+## Tier 7 - Nice extras (time permitting)
 
 |     | Enhancement                    | Notes                                          |
 | --- | ------------------------------ | ---------------------------------------------- |
@@ -105,7 +105,7 @@ Tier 1 all · Tier 2 “End session” + session ID · Complete [02-pre-submissi
 Tier 2 picker + score timeline · Tier 3 seed photos + srcset · Rehearse [INTERVIEW.md](../INTERVIEW.md)
 
 **Sprint C (if they ask to extend live)**  
-Pick one from Tier 4 + one from Tier 5 — JWT auth and DO rate limit are strong answers.
+Pick one from Tier 4 + one from Tier 5 - JWT auth and DO rate limit are strong answers.
 
 ---
 

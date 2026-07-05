@@ -2,7 +2,7 @@
 description: Oche project overview, stack, environments and golden rules
 alwaysApply: true
 ---
-# Oche — project rules (always)
+# Oche - project rules (always)
 Game Session Dashboard for the 501 Cloud Developer take-home. React SPA + Hono API + Neon Postgres on Cloudflare, with staging + production.
 Golden rules:
 - Core before polish: the brief (sessions list, editable live scores, match history + video, the 4 REST endpoints, a DB) must work and be deployed to staging before adding breadth.
@@ -11,4 +11,4 @@ Golden rules:
 - staging and production are isolated (Neon branch, Worker env, R2 bucket per env). Never mix secrets.
 - Don't add anything you can't explain in the follow-up interview.
 - When rubric-relevant work ships, update `SUBMISSION.md`, spec mapping, and checklists in the same change (see `.cursor/rules/111-submission-docs.mdc`).
-- New routes and async UI must follow page-load motion rules (see `.cursor/rules/31-page-load-motion.mdc`) — animated skeletons, `AnimatedOutlet`, no abrupt pop-in.
+- New routes and async UI must follow page-load motion rules (see `.cursor/rules/31-page-load-motion.mdc`) - animated skeletons, `AnimatedOutlet`, no abrupt pop-in.

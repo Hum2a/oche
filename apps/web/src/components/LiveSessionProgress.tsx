@@ -33,9 +33,9 @@ function StatCard({
   );
 }
 
-/** At-a-glance live game stats — leader, visits, checkout zone, recent throws. */
+/** At-a-glance live game stats - leader, visits, checkout zone, recent throws. */
 export function LiveSessionProgress({ progress, playerNames, className }: LiveSessionProgressProps) {
-  const leaderName = progress.leaderId ? (playerNames.get(progress.leaderId) ?? '—') : '—';
+  const leaderName = progress.leaderId ? (playerNames.get(progress.leaderId) ?? '-') : '-';
   const leaderStat = progress.players.find((p) => p.playerId === progress.leaderId);
   const is501 = progress.gameId === '501';
 
@@ -109,8 +109,8 @@ export function LiveSessionProgress({ progress, playerNames, className }: LiveSe
       ) : (
         <p className="mt-4 border-t border-[var(--color-line)] pt-3 text-sm text-[var(--color-muted)]">
           {is501
-            ? 'No visits yet — use − to subtract each throw from what’s left on the board.'
-            : 'No score changes yet — tap +/− when someone scores.'}
+            ? 'No visits yet - use − to subtract each throw from what’s left on the board.'
+            : 'No score changes yet - tap +/− when someone scores.'}
         </p>
       )}
     </section>

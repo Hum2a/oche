@@ -3,7 +3,7 @@ main = "src/index.ts"
 compatibility_date = "2025-01-01"
 compatibility_flags = ["nodejs_compat"]
 
-# Local dev defaults — DATABASE_URL goes in apps/api/.dev.vars (see scripts/wrangler-dev.mjs)
+# Local dev defaults - DATABASE_URL goes in apps/api/.dev.vars (see scripts/wrangler-dev.mjs)
 [vars]
 ENVIRONMENT = "development"
 APP_ORIGIN = "http://localhost:5173"

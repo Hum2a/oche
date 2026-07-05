@@ -9,7 +9,7 @@ export function avatarSrcSet(url: string): string | undefined {
   return `${small} 40w, ${large} 80w`;
 }
 
-/** Poster/thumbnail srcset — ui-avatars density variants or Cloudflare-style width params. */
+/** Poster/thumbnail srcset - ui-avatars density variants or Cloudflare-style width params. */
 export function posterSrcSet(url: string): string | undefined {
   if (url.includes('ui-avatars.com')) {
     const u = new URL(url);

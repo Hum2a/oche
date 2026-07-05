@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Oche release manager — semver git tags, monorepo version sync, CHANGELOG updates.
+ * Oche release manager - semver git tags, monorepo version sync, CHANGELOG updates.
  * Pushing a v* tag triggers deploy-production.yml on GitHub Actions.
  */
 import { spawnSync } from 'node:child_process';
@@ -310,7 +310,7 @@ function updateChangelog(newTag, latestTag, commitChanges) {
   const text = readFileSync(CHANGELOG_FILE, 'utf8');
   const versionNumber = semverFromTag(newTag).replace(/-.*$/, '');
   const releaseDate = new Date().toISOString().slice(0, 10);
-  const header = `## [${versionNumber}] — ${releaseDate}`;
+  const header = `## [${versionNumber}] - ${releaseDate}`;
   const section = `${header}\n\n${commitChanges}\n`;
 
   const lines = text.split('\n');
@@ -366,7 +366,7 @@ function deleteExistingTag(tag) {
   const local = runQuiet('git', ['tag', '-l', tag]);
   if (!remote && !local) return;
 
-  console.log(`Tag ${tag} already exists — removing old tag`);
+  console.log(`Tag ${tag} already exists - removing old tag`);
   if (remote) run('git', ['push', '--delete', 'origin', tag], { allowFail: true, silent: true });
   if (local) run('git', ['tag', '-d', tag], { allowFail: true, silent: true });
 }
@@ -422,7 +422,7 @@ const versionSemver = semverFromTag(newTag);
 const updateChangelogFile = !opts.name && existsSync(CHANGELOG_FILE);
 
 if (opts.dryRun) {
-  console.log('\nDry run — would release:');
+  console.log('\nDry run - would release:');
   console.log(`  Tag:              ${newTag}`);
   console.log(`  Version pins:     ${versionSemver}`);
   console.log(`  Update CHANGELOG: ${updateChangelogFile ? 'yes' : 'no'}`);

@@ -25,39 +25,39 @@ async function main() {
   const rows = [
     {
       owner: OWNER_A,
-      title: 'Friday Night 501 — Lane 3',
+      title: 'Friday Night 501 - Lane 3',
       status: 'active' as const,
       players: ['Aisha', 'Ben', 'Cara'],
     },
     {
       owner: OWNER_A,
-      title: 'Office League — Quarterfinal',
+      title: 'Office League - Quarterfinal',
       status: 'completed' as const,
       players: ['Dan', 'Eve'],
       hasVideo: true,
     },
     {
       owner: OWNER_A,
-      title: 'Birthday Bash — Around the Clock',
+      title: 'Birthday Bash - Around the Clock',
       status: 'active' as const,
       players: ['Finn', 'Gita', 'Hugo', 'Ivy'],
     },
     {
       owner: OWNER_B,
-      title: 'Members Cup — Heat 1',
+      title: 'Members Cup - Heat 1',
       status: 'completed' as const,
       players: ['Jack', 'Kira'],
       hasVideo: true,
     },
     {
       owner: OWNER_B,
-      title: 'Walk-in — Bullseye Bonanza',
+      title: 'Walk-in - Bullseye Bonanza',
       status: 'active' as const,
       players: ['Leo', 'Mia'],
     },
     {
       owner: OWNER_B,
-      title: 'Charity Night — Final',
+      title: 'Charity Night - Final',
       status: 'completed' as const,
       players: ['Nina', 'Omar', 'Priya'],
       hasVideo: true,
@@ -92,7 +92,7 @@ async function main() {
   }
 
   // eslint-disable-next-line no-console
-  console.log('Seeded 6 sessions across 2 owners (A + B) — RLS isolation ready.');
+  console.log('Seeded 6 sessions across 2 owners (A + B) - RLS isolation ready.');
   process.exit(0);
 }
 

@@ -7,7 +7,7 @@ import { join } from 'node:path';
 const BUDGET_KB = 220; // SPA JS budget
 const dir = 'apps/web/dist/assets';
 if (!existsSync(dir)) {
-  console.log('No build found — run `npm run build` first.');
+  console.log('No build found - run `npm run build` first.');
   process.exit(0);
 }
 
