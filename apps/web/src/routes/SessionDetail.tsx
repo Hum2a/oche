@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { useRef } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useRef, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SessionAnalyticsPanel } from '@/components/analytics/SessionAnalyticsPanel';
 import { GameGuideCard } from '@/components/GameGuideCard';
@@ -8,6 +8,7 @@ import { resolveGameId } from '@/content/game-guides';
 import { AnimatedScore } from '@/components/AnimatedScore';
 import { PlayerAvatar } from '@/components/PlayerAvatar';
 import { QueryError } from '@/components/QueryFeedback';
+import { ScorecardPreviewModal } from '@/components/ScorecardPreviewModal';
 import { ScoreTimeline } from '@/components/ScoreTimeline';
 import { SessionId } from '@/components/SessionId';
 import { SessionMediaSection } from '@/components/SessionMediaSection';
@@ -15,15 +16,17 @@ import { SessionVideo, type SessionVideoHandle } from '@/components/SessionVideo
 import { Button } from '@/components/ui/button';
 import { SessionDetailSkeleton } from '@/components/ui/skeleton';
 import { api } from '@/lib/api';
-import { exportSessionScorecard } from '@/lib/export-scorecard';
+import type { ScorecardLabels } from '@/lib/export-scorecard';
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 
 /** Session detail: scoreboard, score timeline, video, and media upload. */
 export function SessionDetail() {
   const { id = '' } = useParams();
+  const navigate = useNavigate();
   const { t } = useTranslation();
   const online = useOnlineStatus();
   const videoRef = useRef<SessionVideoHandle>(null);
+  const [scorecardOpen, setScorecardOpen] = useState(false);
   const {
     data: session,
     isLoading,
@@ -36,7 +39,7 @@ export function SessionDetail() {
     enabled: Boolean(id),
   });
 
-  const scorecardLabels = {
+  const scorecardLabels: ScorecardLabels = {
     title: t('scorecard.title'),
     session: t('scorecard.session'),
     status: t('scorecard.status'),
@@ -50,6 +53,11 @@ export function SessionDetail() {
     footer: t('scorecard.footer'),
   };
 
+  function handleBack() {
+    if (window.history.length > 1) navigate(-1);
+    else navigate('/history');
+  }
+
   if (isLoading) return <SessionDetailSkeleton />;
   if (error || !session) {
     return (
@@ -58,36 +66,50 @@ export function SessionDetail() {
         onRetry={() => void refetch()}
         retrying={isRefetching}
         action={
-          <Button asChild variant="outline">
-            <Link to="/history">{t('sessionDetail.backToHistory')}</Link>
+          <Button type="button" variant="outline" onClick={handleBack}>
+            {t('sessionDetail.back')}
           </Button>
         }
       />
     );
   }
 
+  const gameId = resolveGameId(session.title);
   const topScore = Math.max(...session.players.map((p) => p.score));
   const leaderIds = new Set(session.players.filter((p) => p.score === topScore && topScore > 0).map((p) => p.id));
-  const sessionSnapshot = session;
-
-  function handleExport() {
-    exportSessionScorecard(sessionSnapshot, scorecardLabels);
-  }
 
   return (
     <article className="oche-enter-up grid gap-6">
+      <Button
+        type="button"
+        variant="ghost"
+        size="sm"
+        className="oche-press -ml-2 w-fit gap-1.5 text-[var(--color-muted)] hover:text-[var(--color-chalk)]"
+        onClick={handleBack}
+      >
+        <span aria-hidden className="text-base leading-none">
+          ←
+        </span>
+        {t('sessionDetail.back')}
+      </Button>
+
       <header className="oche-enter-up flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold">{session.title}</h1>
           <SessionId id={session.id} />
           <p className="text-sm text-[var(--color-muted)] capitalize">{session.status}</p>
         </div>
-        <Button type="button" variant="outline" className="oche-export-slide" onClick={handleExport}>
+        <Button
+          type="button"
+          variant="outline"
+          className="oche-export-slide"
+          onClick={() => setScorecardOpen(true)}
+        >
           {t('sessionDetail.exportScorecard')}
         </Button>
       </header>
 
-      <GameGuideCard gameId={resolveGameId(session.title)} className="mb-2" />
+      <GameGuideCard gameId={gameId} className="mb-2" />
 
       {session.videoUrl ? (
         <SessionVideo
@@ -117,12 +139,7 @@ export function SessionDetail() {
         ))}
       </ul>
 
-      <SessionAnalyticsPanel
-        session={session}
-        gameId={resolveGameId(session.title)}
-        mode="final"
-        className="mt-2"
-      />
+      <SessionAnalyticsPanel session={session} gameId={gameId} mode="final" className="mt-2" />
 
       <ScoreTimeline
         events={session.scoreEvents}
@@ -135,6 +152,14 @@ export function SessionDetail() {
               }
             : undefined
         }
+      />
+
+      <ScorecardPreviewModal
+        open={scorecardOpen}
+        onClose={() => setScorecardOpen(false)}
+        session={session}
+        labels={scorecardLabels}
+        gameId={gameId}
       />
     </article>
   );
