@@ -8,9 +8,18 @@ export const fieldControlClass =
 const inputClass = cn(fieldControlClass, 'w-full px-3 py-2');
 
 /** Info control — hover or focus on ? reveals the tooltip bubble. */
-export function FieldTooltipIcon({ tipId, text }: { tipId: string; text: string }) {
+export function FieldTooltipIcon({
+  tipId,
+  text,
+  placement = 'bottom',
+}: {
+  tipId: string;
+  text: string;
+  /** Prefer `top` in sticky headers so the bubble is not clipped. */
+  placement?: 'top' | 'bottom';
+}) {
   return (
-    <span className="field-tooltip group/icon relative inline-flex">
+    <span className="field-tooltip group/icon relative z-50 inline-flex">
       <button
         type="button"
         className="oche-press flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[var(--color-line)] bg-[var(--color-canvas)] text-[10px] font-bold text-[var(--color-muted)] hover:border-[var(--color-oche)]/50 hover:text-[var(--color-chalk)]"
@@ -22,7 +31,10 @@ export function FieldTooltipIcon({ tipId, text }: { tipId: string; text: string 
       <span
         role="tooltip"
         id={tipId}
-        className="pointer-events-none absolute left-1/2 top-full z-20 mt-2 w-56 -translate-x-1/2 rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-xs leading-snug text-[var(--color-chalk)] opacity-0 shadow-lg transition-opacity duration-[var(--duration-fast)] group-hover/icon:opacity-100 group-focus-within/icon:opacity-100"
+        className={cn(
+          'pointer-events-none absolute left-1/2 z-50 w-56 -translate-x-1/2 rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-xs leading-snug text-[var(--color-chalk)] opacity-0 shadow-lg transition-opacity duration-[var(--duration-fast)] group-hover/icon:opacity-100 group-focus-within/icon:opacity-100',
+          placement === 'top' ? 'bottom-full mb-2' : 'top-full mt-2',
+        )}
       >
         {text}
       </span>

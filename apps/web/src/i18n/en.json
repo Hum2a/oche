@@ -1,8 +1,8 @@
 {
   "nav": {
-    "liveSessions": "Live sessions",
-    "matchHistory": "Match history",
-    "newSession": "New session",
+    "liveSessions": "Live",
+    "matchHistory": "History",
+    "newSession": "New",
     "apiKeys": "Tablet keys",
     "apiDocs": "Developer docs",
     "source": "Source"

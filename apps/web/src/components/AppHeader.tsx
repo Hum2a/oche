@@ -35,9 +35,11 @@ export function AppHeader() {
   );
 
   return (
-    <header className="oche-surface relative sticky top-0 z-30 overflow-hidden border-b border-[var(--color-line)] bg-[var(--color-surface)]/90 backdrop-blur-md">
+    <header className="oche-surface relative sticky top-0 z-30 border-b border-[var(--color-line)] bg-[var(--color-surface)]/90 backdrop-blur-md">
       {onLiveRoute && connected && tier === 'arcade' ? (
-        <AmbientBubbles active density={8} />
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+          <AmbientBubbles active density={8} />
+        </div>
       ) : null}
 
       <div className="relative mx-auto max-w-5xl px-4 sm:px-5">
@@ -48,7 +50,7 @@ export function AppHeader() {
             className="min-w-0 flex-1 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             aria-label="Primary"
           >
-            <div className="inline-flex rounded-lg border border-[var(--color-line)] bg-[var(--color-canvas)]/70 p-0.5">
+            <div className="inline-flex shrink-0 rounded-lg border border-[var(--color-line)] bg-[var(--color-canvas)]/70 p-0.5">
               <TabStrip items={navTabs} activeId={activeId} ariaLabel="Primary" />
             </div>
           </nav>
@@ -80,21 +82,6 @@ export function AppHeader() {
                 <Link to="/settings/keys">{t('nav.apiKeys')}</Link>
               </Button>
               <ThemeToggle />
-            </div>
-
-            <HeaderDivider className="hidden lg:block" />
-
-            <div className="hidden items-center gap-0.5 lg:flex">
-              <Button variant="ghost" size="sm" className="h-9 px-2.5 text-xs" asChild>
-                <a href="https://github.com/humza-butt/oche" target="_blank" rel="noreferrer">
-                  {t('nav.source')}
-                </a>
-              </Button>
-              <Button variant="ghost" size="sm" className="h-9 px-2.5 text-xs" asChild>
-                <a href="/docs/" target="_blank" rel="noreferrer">
-                  {t('nav.apiDocs')}
-                </a>
-              </Button>
             </div>
           </div>
         </div>

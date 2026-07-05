@@ -11,12 +11,14 @@ export function SessionPicker({
   onSelect: (id: string) => void;
 }) {
   return (
-    <TabStrip
-      className="mb-6"
-      ariaLabel="Active sessions"
-      activeId={selectedId}
-      onSelect={onSelect}
-      items={sessions.map((s) => ({ id: s.id, label: s.title }))}
-    />
+    <div className="mb-6 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <TabStrip
+        className="inline-flex w-max"
+        ariaLabel="Active sessions"
+        activeId={selectedId}
+        onSelect={onSelect}
+        items={sessions.map((s) => ({ id: s.id, label: s.title }))}
+      />
+    </div>
   );
 }

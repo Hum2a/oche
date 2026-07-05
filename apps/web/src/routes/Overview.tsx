@@ -8,7 +8,7 @@ import { MilestoneBanner } from '@/components/motion/MilestoneBanner';
 import { AnimatedPanel } from '@/components/motion/AnimatedPanel';
 import { useMotionBurst } from '@/components/motion/MotionBurstContext';
 import { GameGuideCard } from '@/components/GameGuideCard';
-import { AnimatedScore } from '@/components/AnimatedScore';
+import { LiveSessionProgress } from '@/components/LiveSessionProgress';
 import { PlayerAvatar } from '@/components/PlayerAvatar';
 import { ScoreEditor } from '@/components/ScoreEditor';
 import { ScoreStepButton } from '@/components/ScoreStepButton';
@@ -22,6 +22,7 @@ import { useLiveSession } from '@/hooks/useLiveSession';
 import { useScoreCelebration } from '@/hooks/useScoreCelebration';
 import { useScoreOutbox } from '@/hooks/useScoreOutbox';
 import { api } from '@/lib/api';
+import { computeSessionProgress, playerProgressFor } from '@/lib/session-progress';
 import { useLiveStatus } from '@/lib/live-status';
 import { shouldApplyWsScoreUpdate } from '@/lib/ws-score';
 import { cn } from '@/lib/utils';
@@ -82,6 +83,22 @@ export function Overview() {
   );
 }
 
+function appendScoreEvent(current: Session, playerId: string, delta: number, newScore: number): Session {
+  return {
+    ...current,
+    scoreEvents: [
+      ...(current.scoreEvents ?? []),
+      {
+        id: crypto.randomUUID(),
+        playerId,
+        delta,
+        newScore,
+        createdAt: new Date().toISOString(),
+      },
+    ],
+  };
+}
+
 function SessionPanel({ id }: { id: string }) {
   const { t } = useTranslation();
   const qc = useQueryClient();
@@ -126,12 +143,17 @@ function SessionPanel({ id }: { id: string }) {
           return prev;
         }
         applied = true;
-        return {
-          ...prev,
-          players: prev.players.map((p) =>
-            p.id === m.playerId ? { ...p, score: m.newScore } : p,
-          ),
-        };
+        return appendScoreEvent(
+          {
+            ...prev,
+            players: prev.players.map((p) =>
+              p.id === m.playerId ? { ...p, score: m.newScore } : p,
+            ),
+          },
+          m.playerId,
+          m.delta,
+          m.newScore,
+        );
       });
       if (applied) celebrateRemote(m.playerId, m.newScore);
     }
@@ -165,6 +187,10 @@ function SessionPanel({ id }: { id: string }) {
           const cachedPlayer = cached.players.find((p) => p.id === sp.id);
           return cachedPlayer ? { ...sp, score: cachedPlayer.score } : sp;
         }),
+        scoreEvents:
+          (cached.scoreEvents?.length ?? 0) >= (server.scoreEvents?.length ?? 0)
+            ? cached.scoreEvents
+            : server.scoreEvents,
       };
     },
     staleTime: connected ? Infinity : 5_000,
@@ -172,6 +198,16 @@ function SessionPanel({ id }: { id: string }) {
     refetchOnMount: connected ? false : true,
     refetchOnWindowFocus: !connected,
   });
+
+  const gameId = resolveGameId(session?.title ?? '');
+  const progress = useMemo(
+    () => (session ? computeSessionProgress(session, gameId) : null),
+    [session, gameId],
+  );
+  const playerNames = useMemo(
+    () => new Map(session?.players.map((p) => [p.id, p.name]) ?? []),
+    [session?.players],
+  );
 
   async function bump(playerId: string, delta: number, sourceEl?: HTMLElement | null) {
     setSaveError(null);
@@ -183,10 +219,18 @@ function SessionPanel({ id }: { id: string }) {
     const newScore = prevScore + delta;
     if (newScore === prevScore) return;
 
-    qc.setQueryData<Session>(['session', id], {
-      ...current,
-      players: current.players.map((p) => (p.id === playerId ? { ...p, score: newScore } : p)),
-    });
+    qc.setQueryData<Session>(
+      ['session', id],
+      appendScoreEvent(
+        {
+          ...current,
+          players: current.players.map((p) => (p.id === playerId ? { ...p, score: newScore } : p)),
+        },
+        playerId,
+        delta,
+        newScore,
+      ),
+    );
 
     celebrateBump(playerId, prevScore, newScore, delta, sourceEl);
     enqueueScore(playerId, delta);
@@ -200,13 +244,22 @@ function SessionPanel({ id }: { id: string }) {
     const player = current.players.find((p) => p.id === playerId);
     const prevScore = player?.score ?? 0;
     if (newScore === prevScore) return;
+    const delta = newScore - prevScore;
 
-    qc.setQueryData<Session>(['session', id], {
-      ...current,
-      players: current.players.map((p) => (p.id === playerId ? { ...p, score: newScore } : p)),
-    });
+    qc.setQueryData<Session>(
+      ['session', id],
+      appendScoreEvent(
+        {
+          ...current,
+          players: current.players.map((p) => (p.id === playerId ? { ...p, score: newScore } : p)),
+        },
+        playerId,
+        delta,
+        newScore,
+      ),
+    );
 
-    celebrateBump(playerId, prevScore, newScore, newScore - prevScore);
+    celebrateBump(playerId, prevScore, newScore, delta);
     await setAbsolute(playerId, newScore);
   }
 
@@ -286,31 +339,74 @@ function SessionPanel({ id }: { id: string }) {
         </p>
       ) : null}
 
-      <GameGuideCard
-        gameId={resolveGameId(session.title)}
-        defaultOpen={session.status === 'active'}
-        className="mb-6"
-      />
+      {progress ? <LiveSessionProgress progress={progress} playerNames={playerNames} /> : null}
+
+      <GameGuideCard gameId={gameId} defaultOpen={false} className="mb-6" />
 
       <ul className="grid gap-3" aria-live="polite" aria-atomic="false">
-        {session.players.map((p) => (
+        {session.players.map((p) => {
+          const stats = progress ? playerProgressFor(progress, p.id) : undefined;
+          const is501 = gameId === '501';
+
+          return (
           <li
             key={p.id}
             className={cn(
-              'oche-score-row group/score relative flex items-center justify-between rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-3',
+              'oche-score-row group/score relative flex flex-col gap-3 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between',
               pulseId === p.id && pulseRemote && 'oche-score-pulse-remote',
               pulseId === p.id && !pulseRemote && 'oche-score-pulse-local',
+              stats?.isLeader && 'border-[var(--color-oche)]/30',
             )}
           >
-            <span className="flex items-center gap-3">
-              <PlayerAvatar
-                name={p.name}
-                photoUrl={p.photoUrl}
-                className={pulseId === p.id && pulseRemote ? 'ring-2 ring-[var(--color-oche)]/60' : undefined}
-              />
-              <span className="font-medium">{p.name}</span>
-            </span>
-            <span className="flex items-center gap-3">
+            <div className="min-w-0 flex-1">
+              <span className="flex items-center gap-3">
+                <PlayerAvatar
+                  name={p.name}
+                  photoUrl={p.photoUrl}
+                  className={pulseId === p.id && pulseRemote ? 'ring-2 ring-[var(--color-oche)]/60' : undefined}
+                />
+                <span className="flex min-w-0 flex-col gap-0.5">
+                  <span className="flex flex-wrap items-center gap-2">
+                    <span className="font-medium">{p.name}</span>
+                    {stats?.isLeader ? (
+                      <span className="rounded-full bg-[var(--color-oche)]/15 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-[var(--color-oche)]">
+                        Leading
+                      </span>
+                    ) : null}
+                    {stats?.inCheckout ? (
+                      <span className="rounded-full bg-[var(--color-amber)]/15 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-[var(--color-amber)]">
+                        Checkout
+                      </span>
+                    ) : null}
+                  </span>
+                  {stats && is501 && stats.progressPct != null ? (
+                    <div className="flex items-center gap-2">
+                      <div
+                        className="h-1.5 max-w-40 flex-1 overflow-hidden rounded-full bg-[var(--color-line)]"
+                        role="progressbar"
+                        aria-valuenow={stats.progressPct}
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-label={`${p.name} checkout progress`}
+                      >
+                        <div
+                          className="h-full rounded-full bg-[var(--color-oche)] transition-[width] duration-[var(--duration-normal)]"
+                          style={{ width: `${stats.progressPct}%` }}
+                        />
+                      </div>
+                      <span className="text-[10px] tabular-nums text-[var(--color-muted)]">
+                        {stats.score} left · {stats.progressPct}%
+                      </span>
+                    </div>
+                  ) : null}
+                  <span className="text-xs text-[var(--color-muted)]">
+                    {stats?.lastVisit != null ? `Last visit ${stats.lastVisit}` : 'No visits yet'}
+                    {stats && stats.visits > 0 ? ` · ${stats.visits} visit${stats.visits === 1 ? '' : 's'}` : ''}
+                  </span>
+                </span>
+              </span>
+            </div>
+            <span className="flex shrink-0 items-center justify-end gap-3">
               <ScoreStepButton
                 direction="down"
                 label={`Decrease ${p.name}`}
@@ -328,7 +424,8 @@ function SessionPanel({ id }: { id: string }) {
               />
             </span>
           </li>
-        ))}
+          );
+        })}
       </ul>
     </section>
   );

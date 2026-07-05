@@ -22,7 +22,7 @@ export function OwnerSwitcher({ compact = false }: OwnerSwitcherProps) {
           Venue
         </label>
         <span className="hidden text-xs font-medium text-[var(--color-muted)] sm:inline">Venue</span>
-        <FieldTooltipIcon tipId={tipId} text={FIELD_TOOLTIPS.venueOwner} />
+        <FieldTooltipIcon tipId={tipId} text={FIELD_TOOLTIPS.venueOwner} placement="top" />
         <select
           id={selectId}
           value={apiKey}

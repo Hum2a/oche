@@ -55,7 +55,7 @@ export function TabStrip({ items, activeId, ariaLabel, className, onSelect }: Ta
 
   const tabClass = (selected: boolean) =>
     cn(
-      'oche-press oche-interactive relative z-10 max-w-full truncate rounded-md px-3 py-2 text-xs font-medium sm:text-sm',
+      'oche-press oche-interactive relative z-10 shrink-0 whitespace-nowrap rounded-md px-2.5 py-1.5 text-xs font-medium sm:px-3 sm:py-2 sm:text-sm',
       selected ? 'text-[var(--color-chalk)]' : 'text-[var(--color-muted)] hover:text-[var(--color-chalk)]',
     );
 
@@ -64,7 +64,7 @@ export function TabStrip({ items, activeId, ariaLabel, className, onSelect }: Ta
       ref={containerRef}
       role="tablist"
       aria-label={ariaLabel}
-      className={cn('relative flex flex-wrap gap-1', className)}
+      className={cn('relative flex flex-nowrap items-center gap-0.5', className)}
     >
       {indicator.visible ? (
         <span
