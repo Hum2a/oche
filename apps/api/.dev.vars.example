@@ -1,4 +1,6 @@
-﻿# Wrangler local dev secrets (gitignored).
-# Populated automatically: npm run setup:dev-vars:sync (reads root .env)
-DATABASE_URL=""
+﻿# Local Wrangler secrets (copy to .dev.vars — gitignored).
+# Run: npm run setup:dev-vars && npm run setup:dev-vars:sync
+
+DATABASE_URL="postgresql://USER:PASSWORD@HOST/neondb?sslmode=require"
 MEDIA_SIGNING_SECRET="dev-media-signing-secret-change-in-prod"
+OCHE_JWT_SECRET="dev-jwt-secret-change-in-prod"

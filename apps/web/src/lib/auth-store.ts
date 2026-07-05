@@ -28,7 +28,7 @@ export function getOwnerId(): string | null {
   return ownerId;
 }
 
-export function setAuthSession(next: { token: string; ownerId: string; apiKey: string }) {
+export function setAuthSession(next: { token: string | null; ownerId: string; apiKey: string }) {
   token = next.token;
   ownerId = next.ownerId;
   apiKey = next.apiKey as DemoOwnerKey;

@@ -3,10 +3,12 @@ main = "src/index.ts"
 compatibility_date = "2025-01-01"
 compatibility_flags = ["nodejs_compat"]
 
-# Local dev defaults - DATABASE_URL goes in apps/api/.dev.vars (see scripts/wrangler-dev.mjs)
+# Local dev defaults - secrets also in apps/api/.dev.vars (see scripts/wrangler-dev.mjs)
 [vars]
 ENVIRONMENT = "development"
 APP_ORIGIN = "http://localhost:5173"
+OCHE_JWT_SECRET = "dev-jwt-secret-change-in-prod"
+MEDIA_SIGNING_SECRET = "dev-media-signing-secret-change-in-prod"
 
 # Durable Objects
 [[durable_objects.bindings]]
