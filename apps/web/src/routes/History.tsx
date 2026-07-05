@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { HistoryFiltersPanel } from '@/components/HistoryFiltersPanel';
-import { PosterThumb } from '@/components/PosterThumb';
+import { HistorySessionCard } from '@/components/HistorySessionCard';
 import { QueryEmpty, QueryError } from '@/components/QueryFeedback';
 import { Button } from '@/components/ui/button';
 import { HistoryListSkeleton } from '@/components/ui/skeleton';
@@ -16,15 +16,7 @@ import {
   type HistoryFiltersState,
 } from '@/lib/history-filters';
 
-const ROW_HEIGHT = 72;
-
-function formatWhen(iso: string) {
-  return new Date(iso).toLocaleDateString(undefined, {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
-}
+const ROW_HEIGHT = 88;
 
 function useDebouncedValue<T>(value: T, ms: number): T {
   const [debounced, setDebounced] = useState(value);
@@ -158,28 +150,10 @@ export function History() {
                       {isFetchingNextPage ? t('history.loadingMore') : t('history.scrollForMore')}
                     </div>
                   ) : (
-                    <Link
-                      to={`/history/${s!.id}`}
-                      className="oche-history-card oche-surface oche-lift flex h-full items-center gap-4 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-2 hover:border-[var(--color-oche)]/60"
-                      style={{ animationDelay: `${Math.min(item.index, 8) * 45}ms` }}
-                    >
-                      {s!.videoPoster ? (
-                        <PosterThumb src={s!.videoPoster} className="oche-history-card__poster" />
-                      ) : (
-                        <span
-                          aria-hidden
-                          className="oche-history-card__poster flex aspect-video h-11 w-20 shrink-0 items-center justify-center rounded bg-[var(--color-line)] text-xs text-[var(--color-muted)]"
-                        >
-                          {t('history.noVideo')}
-                        </span>
-                      )}
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate font-medium">{s!.title}</span>
-                        <span className="text-sm text-[var(--color-muted)]">
-                          {formatWhen(s!.createdAt)} · {s!.playerCount} players · {s!.status}
-                        </span>
-                      </span>
-                    </Link>
+                    <HistorySessionCard
+                      session={s!}
+                      animationDelayMs={Math.min(item.index, 8) * 45}
+                    />
                   )}
                 </li>
               );

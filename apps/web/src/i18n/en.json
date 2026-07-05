@@ -56,6 +56,11 @@
     "loadingMore": "Loading more…",
     "scrollForMore": "Scroll for more",
     "noVideo": "No video",
+    "cardMeta": "Match details",
+    "tagLive": "Live",
+    "tagCompleted": "Completed",
+    "tagPlayers": "{{count}} players",
+    "tagVideo": "Clip",
     "filters": {
       "ariaLabel": "Match history filters",
       "toggleLabel": "Refine results",

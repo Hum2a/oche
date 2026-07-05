@@ -482,6 +482,134 @@
   .oche-history-card {
     animation: oche-card-deal 0.45s var(--ease-spring) both;
     transform-origin: center left;
+    background-image: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--history-accent, var(--color-oche)) 6%, transparent),
+      transparent 55%
+    );
+  }
+
+  .oche-history-card--501 {
+    --history-accent: var(--color-oche);
+  }
+
+  .oche-history-card--clock {
+    --history-accent: var(--color-amber);
+  }
+
+  .oche-history-card--killer {
+    --history-accent: #e879f9;
+  }
+
+  .oche-history-card--cricket {
+    --history-accent: #6eb5ff;
+  }
+
+  .oche-history-card--general {
+    --history-accent: var(--color-muted);
+  }
+
+  .oche-history-card--live {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--history-accent) 22%, transparent);
+  }
+
+  .oche-history-card__glow {
+    background: radial-gradient(
+      ellipse 80% 120% at 0% 50%,
+      color-mix(in srgb, var(--history-accent) 12%, transparent),
+      transparent 70%
+    );
+  }
+
+  .oche-history-card__poster-fallback.oche-history-card__poster--501 {
+    background: linear-gradient(145deg, color-mix(in srgb, var(--color-oche) 75%, #1a1f18), #0f1410);
+  }
+
+  .oche-history-card__poster-fallback.oche-history-card__poster--clock {
+    background: linear-gradient(145deg, color-mix(in srgb, var(--color-amber) 70%, #1f1810), #14100c);
+  }
+
+  .oche-history-card__poster-fallback.oche-history-card__poster--killer {
+    background: linear-gradient(145deg, #7c3aed, #3b0764);
+  }
+
+  .oche-history-card__poster-fallback.oche-history-card__poster--cricket {
+    background: linear-gradient(145deg, #2563eb, #0c1929);
+  }
+
+  .oche-history-card__poster-fallback.oche-history-card__poster--general {
+    background: linear-gradient(145deg, #3f3f46, #18181b);
+  }
+
+  .oche-history-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: 9999px;
+    border: 1px solid var(--color-line);
+    background: color-mix(in srgb, var(--color-canvas) 65%, transparent);
+    padding: 0.125rem 0.5rem;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--color-muted);
+  }
+
+  .oche-history-tag--live {
+    border-color: color-mix(in srgb, var(--color-oche) 45%, var(--color-line));
+    background: color-mix(in srgb, var(--color-oche) 14%, var(--color-canvas));
+    color: var(--color-chalk);
+  }
+
+  .oche-history-tag--live::before {
+    content: '';
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 9999px;
+    background: var(--color-oche);
+    box-shadow: 0 0 6px var(--color-oche);
+    animation: oche-live-pulse 1.6s ease-in-out infinite;
+  }
+
+  .oche-history-tag--completed {
+    border-color: color-mix(in srgb, var(--color-muted) 35%, var(--color-line));
+  }
+
+  .oche-history-tag--game-501 {
+    border-color: color-mix(in srgb, var(--color-oche) 35%, var(--color-line));
+    color: color-mix(in srgb, var(--color-oche) 85%, var(--color-chalk));
+  }
+
+  .oche-history-tag--game-around-the-clock {
+    border-color: color-mix(in srgb, var(--color-amber) 35%, var(--color-line));
+    color: color-mix(in srgb, var(--color-amber) 90%, var(--color-chalk));
+  }
+
+  .oche-history-tag--game-killer {
+    border-color: color-mix(in srgb, #e879f9 35%, var(--color-line));
+    color: #e879f9;
+  }
+
+  .oche-history-tag--game-cricket {
+    border-color: color-mix(in srgb, #6eb5ff 35%, var(--color-line));
+    color: #6eb5ff;
+  }
+
+  .oche-history-tag--video {
+    border-color: color-mix(in srgb, #fb7185 35%, var(--color-line));
+    color: #fb7185;
+  }
+
+  @keyframes oche-live-pulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.55;
+      transform: scale(0.85);
+    }
   }
 
   .oche-history-card:hover {
