@@ -1,11 +1,6 @@
 import type { GameId } from '@/content/game-guides';
 import type { Player, ScoreEvent, Session } from '@oche/shared';
-import {
-  type LineSeries,
-  type PieSlice,
-  type VisitBar,
-  playerColor,
-} from '@/lib/analytics-charts';
+import { type LineSeries, type PieSlice, type VisitBar, playerColor } from '@/lib/analytics-charts';
 import { get501StartScore } from '@/lib/session-progress';
 
 export type PlayerAnalytics = {
@@ -170,14 +165,21 @@ function buildCharts(session: Session, gameId: GameId, events: ScoreEvent[]): Se
   };
 }
 
-function buildRemark(analytics: Omit<SessionAnalytics, 'remark' | 'subRemark'>, session: Session, gameId: GameId): { remark: string; subRemark: string } {
+function buildRemark(
+  analytics: Omit<SessionAnalytics, 'remark' | 'subRemark'>,
+  session: Session,
+  gameId: GameId,
+): { remark: string; subRemark: string } {
   const { mode, players, totalVisits, biggestVisit, momentum, winnerName, avgVisitSize } = analytics;
   const seed = `${session.id}-${mode}-${totalVisits}`;
 
   if (totalVisits === 0) {
     return {
       remark: 'The oche is quiet - chalk your fingers and call “game on”.',
-      subRemark: mode === 'final' ? 'No visits logged this leg. Was it all banter?' : 'Analytics wake up once the scoring starts.',
+      subRemark:
+        mode === 'final'
+          ? 'No visits logged this leg. Was it all banter?'
+          : 'Analytics wake up once the scoring starts.',
     };
   }
 
@@ -207,13 +209,22 @@ function buildRemark(analytics: Omit<SessionAnalytics, 'remark' | 'subRemark'>, 
   }
 
   if (momentum === 'heating') {
-    remarks.push('The scoring is heating up - someone’s found the doubles.', 'Momentum’s building. This leg’s getting spicy.');
+    remarks.push(
+      'The scoring is heating up - someone’s found the doubles.',
+      'Momentum’s building. This leg’s getting spicy.',
+    );
   } else if (momentum === 'cooling') {
-    remarks.push('Pace is slowing - nerves, pint break, or both.', 'Cooling off now. Classic “just need double top” energy.');
+    remarks.push(
+      'Pace is slowing - nerves, pint break, or both.',
+      'Cooling off now. Classic “just need double top” energy.',
+    );
   }
 
   if (gameId === '501' && mode === 'live') {
-    remarks.push('Lower numbers win here - keep an eye on who’s closest to checkout.', '501 countdown: every visit counts down the drama.');
+    remarks.push(
+      'Lower numbers win here - keep an eye on who’s closest to checkout.',
+      '501 countdown: every visit counts down the drama.',
+    );
   }
 
   if (avgVisitSize != null && avgVisitSize >= 60) {
@@ -226,7 +237,9 @@ function buildRemark(analytics: Omit<SessionAnalytics, 'remark' | 'subRemark'>, 
 
   const subRemarks = [
     `${totalVisits} visit${totalVisits === 1 ? '' : 's'} on the board.`,
-    hottest ? `${hottest.name} leads activity with ${hottest.visits} visit${hottest.visits === 1 ? '' : 's'}.` : '',
+    hottest
+      ? `${hottest.name} leads activity with ${hottest.visits} visit${hottest.visits === 1 ? '' : 's'}.`
+      : '',
     biggestVisit ? `Biggest throw: ${biggestVisit.points} (${biggestVisit.playerName}).` : '',
   ].filter(Boolean);
 

@@ -22,9 +22,7 @@ export async function listSessions(
 
     const statusFilter = opts.status ? eq(sessions.status, opts.status) : undefined;
     const whereClause =
-      cursorFilter && statusFilter
-        ? and(cursorFilter, statusFilter)
-        : (cursorFilter ?? statusFilter);
+      cursorFilter && statusFilter ? and(cursorFilter, statusFilter) : (cursorFilter ?? statusFilter);
 
     const list = await tx
       .select()

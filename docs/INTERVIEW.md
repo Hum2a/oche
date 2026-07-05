@@ -29,6 +29,7 @@ Public talking points for the 501 Cloud Developer follow-up. Rehearse the **90-s
 **One-liner:** “I treat the dashboard like a venue screen - fast first paint, no jank on score updates, and bounded bundle size.”
 
 **Points to hit:**
+
 - Lazy-loaded routes; TanStack Query for cache + dedupe + optimistic score PATCH with rollback
 - Virtualised history list for long session lists
 - Images: fixed dimensions, lazy load, `srcset` where available
@@ -44,6 +45,7 @@ Public talking points for the 501 Cloud Developer follow-up. Rehearse the **90-s
 **One-liner:** “Media goes to R2 behind the CDN; the browser only fetches what the viewport or playback position needs.”
 
 **Points to hit:**
+
 - Immutable hashed keys + long cache headers on public assets
 - Signed, short-lived URLs for private uploads
 - MP4 with HTTP Range for seek without full download
@@ -57,6 +59,7 @@ Public talking points for the 501 Cloud Developer follow-up. Rehearse the **90-s
 **One-liner:** “Today’s choices work for demo scale; I’d add pagination depth, async media, and observability before thousands of concurrent venues.”
 
 **Points to hit:**
+
 - Keyset/cursor pagination (already on list API) + composite indexes
 - Hyperdrive connection pooling; Neon read replicas for read-heavy history
 - Transcoding: R2 upload event → Queue → FFmpeg Container, retries + DLQ, multiple renditions (360p/720p/HLS)
@@ -68,6 +71,7 @@ Public talking points for the 501 Cloud Developer follow-up. Rehearse the **90-s
 **One-liner:** “Player names and photos are personal data; I assume a bug in application code and enforce isolation in the database.”
 
 **Points to hit:**
+
 - Zod strict on all inputs
 - RLS **forced** on every table; `withPrincipal()` sets `app.current_owner` per transaction
 - Append-only `score_events` audit trail
@@ -80,6 +84,7 @@ Public talking points for the 501 Cloud Developer follow-up. Rehearse the **90-s
 **One-liner:** “The take-home uses a demo API key; production swaps in real auth and layers WAF, monitoring, and rotation on top of RLS.”
 
 **Points to hit:**
+
 - JWT or venue SSO → Worker verification → Neon `authenticatedRole` + RLS on `auth.uid()`
 - Cloudflare WAF + rate limits; least-privilege deploy tokens
 - Secret rotation; dependency scanning (CodeQL, Dependabot)
@@ -90,31 +95,31 @@ Public talking points for the 501 Cloud Developer follow-up. Rehearse the **90-s
 
 ## Likely “extend it” questions
 
-| Question | Direction |
-| -------- | --------- |
+| Question                                        | Direction                                                                                                                                         |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Why arcade motion in an operator dashboard?** | Instant feedback for score changes; same 501 brand language as the intro; particles are non-blocking overlays with reduced-motion + tier controls |
-| **Share board vs Copy match ref?** | Share copies a deep link (`/?session=`) for another device; Copy is the raw UUID for support/logs |
-| **What happens when you switch demo venues?** | Clear persisted React Query cache, navigate off stale session routes, exchange auth, reload owner-scoped queries - RLS already isolates rows |
-| **Add auth + RBAC** | Auth provider → JWT in Worker → map to owner UUID → RLS policies use `auth.uid()` instead of GUC |
-| **10k concurrent WebSocket sessions** | DO per session (already); shard hot sessions; hibernation; backpressure on broadcast; consider pub/sub fan-out |
-| **Thousands of sessions in history** | Virtualised list (done); keyset pagination (done); add search index on `created_at` + owner |
-| **Real transcoding pipeline** | R2 event → Queue → Container FFmpeg → write HLS manifest back to R2 → update session row |
-| **Observability** | OpenTelemetry from Worker; trace IDs through DO and Hyperdrive; SLOs on PATCH latency and WS connect time |
-| **GDPR / data residency** | EU Neon region; retention job on media; erasure endpoint that deletes R2 objects + DB rows |
-| **Why Postgres not Mongo/Firestore?** | Relational session/player/score model; ACID score updates; RLS is a Postgres strength |
-| **Why Cloudflare not AWS?** | Edge Workers + R2 zero egress + DO for stateful WS; Neon for managed Postgres branching |
-| **Why not Next.js?** | Dashboard is authenticated SPA with live WS - no SEO need; Vite keeps Worker/Pages deploy simple |
+| **Share board vs Copy match ref?**              | Share copies a deep link (`/?session=`) for another device; Copy is the raw UUID for support/logs                                                 |
+| **What happens when you switch demo venues?**   | Clear persisted React Query cache, navigate off stale session routes, exchange auth, reload owner-scoped queries - RLS already isolates rows      |
+| **Add auth + RBAC**                             | Auth provider → JWT in Worker → map to owner UUID → RLS policies use `auth.uid()` instead of GUC                                                  |
+| **10k concurrent WebSocket sessions**           | DO per session (already); shard hot sessions; hibernation; backpressure on broadcast; consider pub/sub fan-out                                    |
+| **Thousands of sessions in history**            | Virtualised list (done); keyset pagination (done); add search index on `created_at` + owner                                                       |
+| **Real transcoding pipeline**                   | R2 event → Queue → Container FFmpeg → write HLS manifest back to R2 → update session row                                                          |
+| **Observability**                               | OpenTelemetry from Worker; trace IDs through DO and Hyperdrive; SLOs on PATCH latency and WS connect time                                         |
+| **GDPR / data residency**                       | EU Neon region; retention job on media; erasure endpoint that deletes R2 objects + DB rows                                                        |
+| **Why Postgres not Mongo/Firestore?**           | Relational session/player/score model; ACID score updates; RLS is a Postgres strength                                                             |
+| **Why Cloudflare not AWS?**                     | Edge Workers + R2 zero egress + DO for stateful WS; Neon for managed Postgres branching                                                           |
+| **Why not Next.js?**                            | Dashboard is authenticated SPA with live WS - no SEO need; Vite keeps Worker/Pages deploy simple                                                  |
 
 ---
 
 ## Things to flag honestly
 
-| Topic | What to say |
-| ----- | ----------- |
-| Demo API key in bundle | Take-home stand-in; production uses JWT and never ships secrets in the SPA |
+| Topic                  | What to say                                                                   |
+| ---------------------- | ----------------------------------------------------------------------------- |
+| Demo API key in bundle | Take-home stand-in; production uses JWT and never ships secrets in the SPA    |
 | WS `?key=` query param | Browser can’t set custom headers on WebSocket; production uses cookie session |
-| FFmpeg offline only | Avoids paid Container hours in a take-home; architecture doc shows queue path |
-| E2E in CI | May need `DATABASE_URL` secret; RLS tests prove the critical isolation path |
+| FFmpeg offline only    | Avoids paid Container hours in a take-home; architecture doc shows queue path |
+| E2E in CI              | May need `DATABASE_URL` secret; RLS tests prove the critical isolation path   |
 
 Full gap list: [checklists/03-known-gaps.md](./checklists/03-known-gaps.md).
 
@@ -122,16 +127,16 @@ Full gap list: [checklists/03-known-gaps.md](./checklists/03-known-gaps.md).
 
 ## Files worth having open
 
-| File | Why |
-| ---- | --- |
-| `apps/web/src/routes/Overview.tsx` | Live scores + optimistic PATCH |
-| `apps/api/src/routes/sessions.ts` | REST handlers + `withPrincipal()` |
-| `apps/api/src/durable-objects/session-room.ts` | WebSocket broadcast |
-| `packages/db/src/schema.ts` | Tables + RLS policy definitions |
-| `packages/db/src/with-principal.ts` | How RLS context is set |
-| `apps/web/src/routes/History.tsx` | Virtualised history + filters |
-| `apps/web/src/components/HistorySessionCard.tsx` | Tagged cards + game-format accents |
-| `apps/web/src/lib/auth.tsx` | Venue switch + owner-scoped cache reset |
+| File                                             | Why                                     |
+| ------------------------------------------------ | --------------------------------------- |
+| `apps/web/src/routes/Overview.tsx`               | Live scores + optimistic PATCH          |
+| `apps/api/src/routes/sessions.ts`                | REST handlers + `withPrincipal()`       |
+| `apps/api/src/durable-objects/session-room.ts`   | WebSocket broadcast                     |
+| `packages/db/src/schema.ts`                      | Tables + RLS policy definitions         |
+| `packages/db/src/with-principal.ts`              | How RLS context is set                  |
+| `apps/web/src/routes/History.tsx`                | Virtualised history + filters           |
+| `apps/web/src/components/HistorySessionCard.tsx` | Tagged cards + game-format accents      |
+| `apps/web/src/lib/auth.tsx`                      | Venue switch + owner-scoped cache reset |
 
 ---
 

@@ -88,9 +88,7 @@ describe('History', () => {
 
     expect(await screen.findByLabelText('Match history')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Refine results/i })).toHaveAttribute('aria-expanded', 'false');
-    expect(api.listSessions).toHaveBeenCalledWith(
-      expect.objectContaining({ status: undefined }),
-    );
+    expect(api.listSessions).toHaveBeenCalledWith(expect.objectContaining({ status: undefined }));
     expect(screen.getByRole('link', { name: /Office League Final/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Friday Night 501/i })).toBeInTheDocument();
   });
@@ -100,10 +98,14 @@ describe('History', () => {
     await screen.findByRole('link', { name: /Friday Night 501/i });
 
     fireEvent.change(screen.getByLabelText('Find a match'), { target: { value: 'Charity' } });
-    expect(await screen.findByText(/No matches for these filters/i, undefined, { timeout: 500 })).toBeInTheDocument();
+    expect(
+      await screen.findByText(/No matches for these filters/i, undefined, { timeout: 500 }),
+    ).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText('Find a match'), { target: { value: '' } });
-    expect(await screen.findByRole('link', { name: /Friday Night 501/i }, { timeout: 500 })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('link', { name: /Friday Night 501/i }, { timeout: 500 }),
+    ).toBeInTheDocument();
 
     expandHistoryFilters();
     const statusGroup = screen.getAllByRole('radiogroup', { name: 'Status' })[0]!;

@@ -13,9 +13,7 @@ const LiveStatusContext = createContext<LiveStatusContextValue>({
 export function LiveStatusProvider({ children }: { children: ReactNode }) {
   const [connected, setConnected] = useState(false);
   return (
-    <LiveStatusContext.Provider value={{ connected, setConnected }}>
-      {children}
-    </LiveStatusContext.Provider>
+    <LiveStatusContext.Provider value={{ connected, setConnected }}>{children}</LiveStatusContext.Provider>
   );
 }
 

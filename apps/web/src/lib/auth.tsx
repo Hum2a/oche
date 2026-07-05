@@ -17,9 +17,7 @@ type AuthContextValue = {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-type TokenExchange =
-  | { kind: 'jwt'; token: string; ownerId: string }
-  | { kind: 'api-key'; ownerId: string };
+type TokenExchange = { kind: 'jwt'; token: string; ownerId: string } | { kind: 'api-key'; ownerId: string };
 
 async function exchangeToken(apiKey: string): Promise<TokenExchange> {
   const res = await fetch(`${BASE}/auth/token`, {

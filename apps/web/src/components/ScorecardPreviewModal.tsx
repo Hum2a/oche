@@ -2,7 +2,8 @@ import type { GameId } from '@/content/game-guides';
 import type { Session } from '@oche/shared';
 import { useEffect, useMemo } from 'react';
 import { createPortal } from 'react-dom';
-import { useTranslation } from 'react-i18next';import { PlayerAvatar } from '@/components/PlayerAvatar';
+import { useTranslation } from 'react-i18next';
+import { PlayerAvatar } from '@/components/PlayerAvatar';
 import { Button } from '@/components/ui/button';
 import { playerColor } from '@/lib/analytics-charts';
 import { exportSessionScorecard, formatScorecardDate, type ScorecardLabels } from '@/lib/export-scorecard';
@@ -38,10 +39,7 @@ export function ScorecardPreviewModal({
   const { t } = useTranslation();
 
   const winnerId = useMemo(() => pickWinnerId(session, gameId), [session, gameId]);
-  const playerNames = useMemo(
-    () => new Map(session.players.map((p) => [p.id, p.name])),
-    [session.players],
-  );
+  const playerNames = useMemo(() => new Map(session.players.map((p) => [p.id, p.name])), [session.players]);
 
   const rankedPlayers = useMemo(() => {
     const sorted = [...session.players];
@@ -91,7 +89,9 @@ export function ScorecardPreviewModal({
       <div
         className="oche-scorecard-panel oche-surface flex max-h-[min(90vh,720px)] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] shadow-2xl shadow-black/50"
         onClick={(e) => e.stopPropagation()}
-      >        <div className="relative shrink-0 border-b border-[var(--color-line)] px-5 pb-4 pt-5">
+      >
+        {' '}
+        <div className="relative shrink-0 border-b border-[var(--color-line)] px-5 pb-4 pt-5">
           <div
             aria-hidden
             className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-[var(--color-oche)] to-transparent"
@@ -101,7 +101,10 @@ export function ScorecardPreviewModal({
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--color-oche)]">
                 {labels.title}
               </p>
-              <h2 id="scorecard-preview-title" className="mt-1 truncate text-xl font-semibold text-[var(--color-chalk)]">
+              <h2
+                id="scorecard-preview-title"
+                className="mt-1 truncate text-xl font-semibold text-[var(--color-chalk)]"
+              >
                 {session.title}
               </h2>
               <p className="mt-1 text-xs text-[var(--color-muted)]">
@@ -124,7 +127,6 @@ export function ScorecardPreviewModal({
             </p>
           ) : null}
         </div>
-
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
           <section>
             <h3 className="mb-2 text-[10px] font-semibold uppercase tracking-wide text-[var(--color-muted)]">
@@ -153,7 +155,9 @@ export function ScorecardPreviewModal({
                       <PlayerAvatar name={player.name} photoUrl={player.photoUrl} className="h-8 w-8" />
                       <span className="truncate font-medium">{player.name}</span>
                     </span>
-                    <span className="score text-xl tabular-nums text-[var(--color-chalk)]">{player.score}</span>
+                    <span className="score text-xl tabular-nums text-[var(--color-chalk)]">
+                      {player.score}
+                    </span>
                   </li>
                 );
               })}
@@ -182,8 +186,12 @@ export function ScorecardPreviewModal({
                         className="hover:bg-[var(--color-canvas)]/30"
                         style={{ ['--i' as string]: index }}
                       >
-                        <td className="px-3 py-2 font-medium">{playerNames.get(event.playerId) ?? labels.player}</td>
-                        <td className="px-3 py-2 tabular-nums text-[var(--color-oche)]">{formatDelta(event.delta)}</td>
+                        <td className="px-3 py-2 font-medium">
+                          {playerNames.get(event.playerId) ?? labels.player}
+                        </td>
+                        <td className="px-3 py-2 tabular-nums text-[var(--color-oche)]">
+                          {formatDelta(event.delta)}
+                        </td>
                         <td className="px-3 py-2 text-right tabular-nums">{event.newScore}</td>
                         <td className="hidden px-3 py-2 text-[var(--color-muted)] sm:table-cell">
                           {formatScorecardDate(event.createdAt)}
@@ -198,7 +206,6 @@ export function ScorecardPreviewModal({
 
           <p className="mt-4 text-center text-[10px] text-[var(--color-muted)]">{labels.footer}</p>
         </div>
-
         <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-[var(--color-line)] bg-[var(--color-surface)] px-5 py-3">
           <Button type="button" variant="ghost" size="sm" onClick={onClose}>
             {t('sessionDetail.closePreview')}

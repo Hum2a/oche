@@ -98,25 +98,25 @@ Legend: **Impact** (interviewer signal) · **Effort** (S/M/L)
 
 ## Tier 8 - Submission polish (operator UX)
 
-|     | Enhancement                         | Notes                                              |
-| --- | ----------------------------------- | -------------------------------------------------- |
-| [x] | Post-session completion panel       | `SessionCompletePanel` - history + export          |
-| [x] | History `?status=completed` filter  | API + UI toggle include active                     |
-| [x] | Share board deep link               | `/?session=` + `ShareSessionButton`                |
-| [x] | Keyboard scoring shortcuts          | `useScoreKeyboard` + help overlay                  |
-| [x] | Undo last visit (append-only)       | `score-undo.ts` - inverse delta PATCH              |
-| [x] | History title search                | Client-side filter on virtualised list             |
-| [x] | Live + final analytics charts       | SVG line/pie/bar in `AnalyticsCharts`              |
-| [x] | Timeline → video proportional seek  | `SessionVideo` ref + clickable `ScoreTimeline`       |
-| [x] | i18n sweep (overview/history/UI)    | `en.json` keys for operator-facing copy            |
-| [x] | History filter panel                | Status, format, video, players, dates, sort + search |
-| [x] | History session cards (tags/gradients) | `HistorySessionCard.tsx` - game-format accents   |
-| [x] | Scorecard preview modal             | `ScorecardPreviewModal` - portal, no clipped overlay |
-| [x] | Session detail back navigation      | `navigate(-1)` with `/history` fallback            |
-| [x] | Venue switch transition             | Overlay + cache reset + owner-scoped query keys      |
-| [x] | Analytics race chart fix            | `seriesLinePath` - aligned ghost/animated paths      |
-| [x] | Rich analytics seed                 | 85 scripted interleaved score events in `seed.ts`    |
-| [x] | Local JWT / venue switch dev vars   | `setup:dev-vars:sync`, API-key fallback in `auth.tsx` |
+|     | Enhancement                            | Notes                                                 |
+| --- | -------------------------------------- | ----------------------------------------------------- |
+| [x] | Post-session completion panel          | `SessionCompletePanel` - history + export             |
+| [x] | History `?status=completed` filter     | API + UI toggle include active                        |
+| [x] | Share board deep link                  | `/?session=` + `ShareSessionButton`                   |
+| [x] | Keyboard scoring shortcuts             | `useScoreKeyboard` + help overlay                     |
+| [x] | Undo last visit (append-only)          | `score-undo.ts` - inverse delta PATCH                 |
+| [x] | History title search                   | Client-side filter on virtualised list                |
+| [x] | Live + final analytics charts          | SVG line/pie/bar in `AnalyticsCharts`                 |
+| [x] | Timeline → video proportional seek     | `SessionVideo` ref + clickable `ScoreTimeline`        |
+| [x] | i18n sweep (overview/history/UI)       | `en.json` keys for operator-facing copy               |
+| [x] | History filter panel                   | Status, format, video, players, dates, sort + search  |
+| [x] | History session cards (tags/gradients) | `HistorySessionCard.tsx` - game-format accents        |
+| [x] | Scorecard preview modal                | `ScorecardPreviewModal` - portal, no clipped overlay  |
+| [x] | Session detail back navigation         | `navigate(-1)` with `/history` fallback               |
+| [x] | Venue switch transition                | Overlay + cache reset + owner-scoped query keys       |
+| [x] | Analytics race chart fix               | `seriesLinePath` - aligned ghost/animated paths       |
+| [x] | Rich analytics seed                    | 85 scripted interleaved score events in `seed.ts`     |
+| [x] | Local JWT / venue switch dev vars      | `setup:dev-vars:sync`, API-key fallback in `auth.tsx` |
 
 ---
 

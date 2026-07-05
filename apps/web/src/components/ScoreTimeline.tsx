@@ -71,15 +71,7 @@ export function ScoreTimeline({ events, players, onVisitSelect }: ScoreTimelineP
   );
 }
 
-function TimelineRow({
-  name,
-  deltaLabel,
-  event,
-}: {
-  name: string;
-  deltaLabel: string;
-  event: ScoreEvent;
-}) {
+function TimelineRow({ name, deltaLabel, event }: { name: string; deltaLabel: string; event: ScoreEvent }) {
   return (
     <div className="flex flex-wrap items-baseline justify-between gap-2">
       <span className="font-medium">

@@ -9,9 +9,7 @@ export type UndoTarget = {
 export function getLastScoringEvent(events: ScoreEvent[] | undefined): ScoreEvent | null {
   const scored = (events ?? []).filter((e) => e.delta !== 0);
   if (!scored.length) return null;
-  return [...scored].sort(
-    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
-  )[0]!;
+  return [...scored].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())[0]!;
 }
 
 export function getUndoTarget(session: Session): UndoTarget | null {

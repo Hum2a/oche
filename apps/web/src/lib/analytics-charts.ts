@@ -119,12 +119,7 @@ export function polylinePoints(
 
 export type PieArc = { d: string; color: string; pct: number; name: string; playerId: string };
 
-export function pieArcs(
-  slices: PieSlice[],
-  cx: number,
-  cy: number,
-  r: number,
-): PieArc[] {
+export function pieArcs(slices: PieSlice[], cx: number, cy: number, r: number): PieArc[] {
   const total = slices.reduce((sum, s) => sum + s.value, 0);
   if (total <= 0) return [];
 

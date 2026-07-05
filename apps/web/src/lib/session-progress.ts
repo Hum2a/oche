@@ -147,9 +147,6 @@ export function formatPlayingTime(ms: number): string {
   return rem > 0 ? `${hours}h ${rem}m` : `${hours}h`;
 }
 
-export function playerProgressFor(
-  progress: SessionProgress,
-  playerId: string,
-): PlayerProgress | undefined {
+export function playerProgressFor(progress: SessionProgress, playerId: string): PlayerProgress | undefined {
   return progress.players.find((p) => p.playerId === playerId);
 }

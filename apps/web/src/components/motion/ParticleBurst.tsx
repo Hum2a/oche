@@ -1,9 +1,5 @@
 import { useEffect, useRef } from 'react';
-import {
-  burstParticleCount,
-  getMotionTier,
-  type BurstKind,
-} from '@/lib/motion-effects';
+import { burstParticleCount, getMotionTier, type BurstKind } from '@/lib/motion-effects';
 
 type Particle = {
   x: number;
@@ -118,11 +114,5 @@ export function ParticleBurst({ x, y, kind, onDone }: ParticleBurstProps) {
     return () => cancelAnimationFrame(raf);
   }, [x, y, kind, onDone]);
 
-  return (
-    <canvas
-      ref={canvasRef}
-      className="pointer-events-none absolute"
-      aria-hidden
-    />
-  );
+  return <canvas ref={canvasRef} className="pointer-events-none absolute" aria-hidden />;
 }

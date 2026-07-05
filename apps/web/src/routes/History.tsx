@@ -57,10 +57,7 @@ export function History() {
 
   const rows = useMemo(() => data?.pages.flatMap((p) => p.data) ?? [], [data?.pages]);
 
-  const filteredRows = useMemo(
-    () => applyHistoryFilters(rows, effectiveFilters),
-    [rows, effectiveFilters],
-  );
+  const filteredRows = useMemo(() => applyHistoryFilters(rows, effectiveFilters), [rows, effectiveFilters]);
 
   const virtualCount = hasNextPage ? filteredRows.length + 1 : filteredRows.length;
 
@@ -85,11 +82,7 @@ export function History() {
   if (isLoading) return <HistoryListSkeleton />;
   if (error) {
     return (
-      <QueryError
-        message={t('history.loadError')}
-        onRetry={() => void refetch()}
-        retrying={isRefetching}
-      />
+      <QueryError message={t('history.loadError')} onRetry={() => void refetch()} retrying={isRefetching} />
     );
   }
 
@@ -100,12 +93,7 @@ export function History() {
     return (
       <div className="oche-enter-up space-y-4">
         <HistoryPageHeader />
-        <HistoryFiltersPanel
-          filters={filters}
-          onChange={setFilters}
-          totalLoaded={0}
-          matchCount={0}
-        />
+        <HistoryFiltersPanel filters={filters} onChange={setFilters} totalLoaded={0} matchCount={0} />
         <QueryEmpty
           title={t('history.emptyTitle')}
           hint={t('history.emptyHint')}
@@ -154,10 +142,7 @@ export function History() {
                       {isFetchingNextPage ? t('history.loadingMore') : t('history.scrollForMore')}
                     </div>
                   ) : (
-                    <HistorySessionCard
-                      session={s!}
-                      animationDelayMs={Math.min(item.index, 8) * 45}
-                    />
+                    <HistorySessionCard session={s!} animationDelayMs={Math.min(item.index, 8) * 45} />
                   )}
                 </li>
               );

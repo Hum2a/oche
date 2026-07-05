@@ -122,7 +122,9 @@ export function HistorySessionCard({ session, animationDelayMs = 0 }: HistorySes
             </span>
           </li>
           <li>
-            <span className={cn('oche-history-tag oche-history-tag--game', `oche-history-tag--game-${gameId}`)}>
+            <span
+              className={cn('oche-history-tag oche-history-tag--game', `oche-history-tag--game-${gameId}`)}
+            >
               {gameName}
             </span>
           </li>

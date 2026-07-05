@@ -86,7 +86,12 @@ type HistoryFiltersPanelProps = {
   matchCount: number;
 };
 
-export function HistoryFiltersPanel({ filters, onChange, totalLoaded, matchCount }: HistoryFiltersPanelProps) {
+export function HistoryFiltersPanel({
+  filters,
+  onChange,
+  totalLoaded,
+  matchCount,
+}: HistoryFiltersPanelProps) {
   const { t } = useTranslation();
   const contentId = useId();
   const [expanded, setExpanded] = useState(false);
@@ -206,54 +211,54 @@ export function HistoryFiltersPanel({ filters, onChange, totalLoaded, matchCount
         <div className="oche-collapse__inner">
           <div id={contentId} className="oche-collapse__body">
             <div className="grid gap-5 border-t border-[var(--color-line)] pt-4 sm:grid-cols-2 xl:grid-cols-3">
-        <FilterGroup
-          label={t('history.filters.status.label')}
-          hint={t('history.filters.status.hint')}
-          name="history-status"
-          value={filters.status}
-          options={statusOptions}
-          onChange={(status) => patch({ status })}
-        />
-        <FilterGroup
-          label={t('history.filters.video.label')}
-          hint={t('history.filters.video.hint')}
-          name="history-video"
-          value={filters.video}
-          options={videoOptions}
-          onChange={(video) => patch({ video })}
-        />
-        <FilterGroup
-          label={t('history.filters.game.label')}
-          hint={t('history.filters.game.hint')}
-          name="history-game"
-          value={filters.gameFormat}
-          options={gameOptions}
-          onChange={(gameFormat) => patch({ gameFormat })}
-        />
-        <FilterGroup
-          label={t('history.filters.players.label')}
-          hint={t('history.filters.players.hint')}
-          name="history-players"
-          value={filters.playerCount}
-          options={playerOptions}
-          onChange={(playerCount) => patch({ playerCount })}
-        />
-        <FilterGroup
-          label={t('history.filters.date.label')}
-          hint={t('history.filters.date.hint')}
-          name="history-date"
-          value={filters.dateRange}
-          options={dateOptions}
-          onChange={(dateRange) => patch({ dateRange })}
-        />
-        <FilterGroup
-          label={t('history.filters.sort.label')}
-          hint={t('history.filters.sort.hint')}
-          name="history-sort"
-          value={filters.sort}
-          options={sortOptions}
-          onChange={(sort) => patch({ sort })}
-        />
+              <FilterGroup
+                label={t('history.filters.status.label')}
+                hint={t('history.filters.status.hint')}
+                name="history-status"
+                value={filters.status}
+                options={statusOptions}
+                onChange={(status) => patch({ status })}
+              />
+              <FilterGroup
+                label={t('history.filters.video.label')}
+                hint={t('history.filters.video.hint')}
+                name="history-video"
+                value={filters.video}
+                options={videoOptions}
+                onChange={(video) => patch({ video })}
+              />
+              <FilterGroup
+                label={t('history.filters.game.label')}
+                hint={t('history.filters.game.hint')}
+                name="history-game"
+                value={filters.gameFormat}
+                options={gameOptions}
+                onChange={(gameFormat) => patch({ gameFormat })}
+              />
+              <FilterGroup
+                label={t('history.filters.players.label')}
+                hint={t('history.filters.players.hint')}
+                name="history-players"
+                value={filters.playerCount}
+                options={playerOptions}
+                onChange={(playerCount) => patch({ playerCount })}
+              />
+              <FilterGroup
+                label={t('history.filters.date.label')}
+                hint={t('history.filters.date.hint')}
+                name="history-date"
+                value={filters.dateRange}
+                options={dateOptions}
+                onChange={(dateRange) => patch({ dateRange })}
+              />
+              <FilterGroup
+                label={t('history.filters.sort.label')}
+                hint={t('history.filters.sort.hint')}
+                name="history-sort"
+                value={filters.sort}
+                options={sortOptions}
+                onChange={(sort) => patch({ sort })}
+              />
             </div>
           </div>
         </div>

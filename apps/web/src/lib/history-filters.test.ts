@@ -61,11 +61,7 @@ describe('history-filters', () => {
     ).toHaveLength(1);
 
     expect(
-      filterHistorySessions(
-        sessions,
-        { ...DEFAULT_HISTORY_FILTERS, gameFormat: 'around-the-clock' },
-        now,
-      ),
+      filterHistorySessions(sessions, { ...DEFAULT_HISTORY_FILTERS, gameFormat: 'around-the-clock' }, now),
     ).toHaveLength(1);
 
     expect(

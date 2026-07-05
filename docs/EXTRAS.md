@@ -21,10 +21,10 @@ Optional polish for interview “product thinking” questions. All features are
 
 ## 7.2 Export session scorecard
 
-| Piece         | Location                                    |
-| ------------- | ------------------------------------------- |
-| Export helper | `apps/web/src/lib/export-scorecard.ts`      |
-| UI            | “Export scorecard” on session detail header |
+| Piece         | Location                                                                                                                               |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Export helper | `apps/web/src/lib/export-scorecard.ts`                                                                                                 |
+| UI            | “Export scorecard” on session detail header                                                                                            |
 | Preview modal | `ScorecardPreviewModal.tsx` - ranked players, winner callout, event table; portal to `document.body` (avoids route transform clipping) |
 
 Opens a print-ready page (title, final scores, score event table). User saves as PDF via browser print dialog - no server round-trip, no extra bundle weight.
@@ -74,15 +74,15 @@ Build runs `export-openapi.mjs` before Vite so Pages ships a self-contained spec
 
 Shared **501 / Oche** motion vocabulary (bubbles, liquid, oche-green accents) across the SPA - not just the intro splash.
 
-| Piece | Location |
-| ----- | -------- |
-| Motion tokens + tier | `apps/web/src/lib/motion-effects.ts`, `hooks/useMotionTier.ts` |
-| Particle bursts | `components/motion/ParticleBurst.tsx`, `MotionBurstContext.tsx` |
-| Score celebrations | `hooks/useScoreCelebration.ts`, `Overview.tsx` |
-| Milestone banner (180 / 501 / bullseye) | `components/motion/MilestoneBanner.tsx` |
-| Session lifecycle | `LiquidWipe.tsx`, `MiniIntroSplash.tsx` (end session + create success) |
-| Ambient header bubbles | `AmbientBubbles.tsx` (live route, arcade tier) |
-| FX intensity toggle | Header button **FX: Low / Med / Max** → `localStorage` key `oche-motion-tier` |
+| Piece                                   | Location                                                                      |
+| --------------------------------------- | ----------------------------------------------------------------------------- |
+| Motion tokens + tier                    | `apps/web/src/lib/motion-effects.ts`, `hooks/useMotionTier.ts`                |
+| Particle bursts                         | `components/motion/ParticleBurst.tsx`, `MotionBurstContext.tsx`               |
+| Score celebrations                      | `hooks/useScoreCelebration.ts`, `Overview.tsx`                                |
+| Milestone banner (180 / 501 / bullseye) | `components/motion/MilestoneBanner.tsx`                                       |
+| Session lifecycle                       | `LiquidWipe.tsx`, `MiniIntroSplash.tsx` (end session + create success)        |
+| Ambient header bubbles                  | `AmbientBubbles.tsx` (live route, arcade tier)                                |
+| FX intensity toggle                     | Header button **FX: Low / Med / Max** → `localStorage` key `oche-motion-tier` |
 
 **Behaviour:** Score PATCH stays optimistic and instant; canvas bursts are decorative overlays capped at ~600ms. `prefers-reduced-motion` disables particles; tier **Low** skips bursts entirely.
 
@@ -94,17 +94,17 @@ Shared **501 / Oche** motion vocabulary (bubbles, liquid, oche-green accents) ac
 
 Lane-side workflows beyond the homework minimum.
 
-| Feature | Location |
-| ------- | -------- |
-| Live + final analytics | `SessionAnalyticsPanel.tsx`, `session-analytics.ts`, SVG charts (`seriesLinePath` race animation) |
-| Post-session completion | `SessionCompletePanel.tsx` → history link + export scorecard |
-| Share board deep link | `ShareSessionButton.tsx` - copies `/?session={uuid}` URL (distinct from **Copy** match ref in `SessionId`) |
-| History filters + search | `HistoryFiltersPanel.tsx`, `history-filters.ts` - status, format, video, players, dates, sort; search always visible |
-| History session cards | `HistorySessionCard.tsx` - tags (date, players, status, format, clip), game-format gradients |
-| Session detail navigation | Back button (`navigate(-1)` with `/history` fallback) |
-| Keyboard shortcuts | `useScoreKeyboard.ts`, `ScoreShortcutsHelp.tsx` (`1-9`, `+/-`, `u`, `?`) |
-| Undo last visit | `score-undo.ts` - inverse delta PATCH (append-only audit trail) |
-| Timeline video seek | Click score event → proportional seek in `SessionVideo` |
+| Feature                   | Location                                                                                                             |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Live + final analytics    | `SessionAnalyticsPanel.tsx`, `session-analytics.ts`, SVG charts (`seriesLinePath` race animation)                    |
+| Post-session completion   | `SessionCompletePanel.tsx` → history link + export scorecard                                                         |
+| Share board deep link     | `ShareSessionButton.tsx` - copies `/?session={uuid}` URL (distinct from **Copy** match ref in `SessionId`)           |
+| History filters + search  | `HistoryFiltersPanel.tsx`, `history-filters.ts` - status, format, video, players, dates, sort; search always visible |
+| History session cards     | `HistorySessionCard.tsx` - tags (date, players, status, format, clip), game-format gradients                         |
+| Session detail navigation | Back button (`navigate(-1)` with `/history` fallback)                                                                |
+| Keyboard shortcuts        | `useScoreKeyboard.ts`, `ScoreShortcutsHelp.tsx` (`1-9`, `+/-`, `u`, `?`)                                             |
+| Undo last visit           | `score-undo.ts` - inverse delta PATCH (append-only audit trail)                                                      |
+| Timeline video seek       | Click score event → proportional seek in `SessionVideo`                                                              |
 
 **Undo honesty:** does not delete `score_events`; appends a compensating event. Same production audit pattern.
 
@@ -116,13 +116,13 @@ Lane-side workflows beyond the homework minimum.
 
 Shows RLS isolation in the interview without a full auth provider.
 
-| Piece | Location |
-| ----- | -------- |
-| Venue select | `OwnerSwitcher.tsx` in header |
-| Auth exchange | `auth.tsx` - `/auth/token` with API-key fallback when JWT not configured |
-| Switch transition | `VenueSwitchOverlay.tsx`, `VenueSwitchBridge.tsx`, `venue-switch.ts` |
-| Cache isolation | React Query keys include `ownerId`; persisted cache cleared on switch |
-| Safe navigation | Leaves `/history/:id`, `/?session=`, `/sessions/new` before loading new owner |
+| Piece             | Location                                                                      |
+| ----------------- | ----------------------------------------------------------------------------- |
+| Venue select      | `OwnerSwitcher.tsx` in header                                                 |
+| Auth exchange     | `auth.tsx` - `/auth/token` with API-key fallback when JWT not configured      |
+| Switch transition | `VenueSwitchOverlay.tsx`, `VenueSwitchBridge.tsx`, `venue-switch.ts`          |
+| Cache isolation   | React Query keys include `ownerId`; persisted cache cleared on switch         |
+| Safe navigation   | Leaves `/history/:id`, `/?session=`, `/sessions/new` before loading new owner |
 
 **Try it:** Open a live board on Venue A → switch to Venue B → full-screen “Switching venue” overlay → land on Venue B’s sessions (no cross-venue 404 on stale session IDs).
 
@@ -132,10 +132,10 @@ Shows RLS isolation in the interview without a full auth provider.
 
 ## 7.9 Rich seed data for analytics
 
-| Piece | Location |
-| ----- | -------- |
+| Piece                 | Location                                                                                         |
+| --------------------- | ------------------------------------------------------------------------------------------------ |
 | Scripted score events | `packages/db/src/seed.ts` - 85 interleaved events across 6 sessions (501, killer, comeback arcs) |
-| Purpose | Live/final analytics charts and race lines have realistic shape in demo |
+| Purpose               | Live/final analytics charts and race lines have realistic shape in demo                          |
 
 Re-seed after pull: `npm run db:seed` (or `db:seed:staging` on deploy).
 

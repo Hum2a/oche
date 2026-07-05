@@ -1,11 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { BubbleCanvas } from '@/components/intro/BubbleCanvas';
-import {
-  INTRO_TIMELINE,
-  markIntroShown,
-  shouldSkipIntro,
-  type IntroPhase,
-} from '@/lib/intro';
+import { INTRO_TIMELINE, markIntroShown, shouldSkipIntro, type IntroPhase } from '@/lib/intro';
 import { cn } from '@/lib/utils';
 
 type IntroSplashProps = {
@@ -45,10 +40,13 @@ export function IntroSplash({ onComplete }: IntroSplashProps) {
     schedule(() => setPhase('bubbles'), logoMs);
     schedule(() => setPhase('flood'), logoMs + bubblesMs);
     schedule(() => setPhase('reveal'), logoMs + bubblesMs + floodMs);
-    schedule(() => {
-      setPhase('done');
-      finish();
-    }, logoMs + bubblesMs + floodMs + revealMs);
+    schedule(
+      () => {
+        setPhase('done');
+        finish();
+      },
+      logoMs + bubblesMs + floodMs + revealMs,
+    );
 
     return () => {
       for (const id of timersRef.current) window.clearTimeout(id);
@@ -94,9 +92,7 @@ export function IntroSplash({ onComplete }: IntroSplashProps) {
         <h1 className="score intro-splash__title text-[clamp(4.5rem,22vw,9rem)] leading-none text-[var(--color-chalk)]">
           501
         </h1>
-        <p className="mt-4 text-sm font-medium tracking-[0.35em] text-[var(--color-oche)] uppercase">
-          Oche
-        </p>
+        <p className="mt-4 text-sm font-medium tracking-[0.35em] text-[var(--color-oche)] uppercase">Oche</p>
       </div>
 
       <div

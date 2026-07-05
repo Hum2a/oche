@@ -20,8 +20,7 @@ export function parseListQuery(url: string): {
   const cursor = cursorRaw ? decodeCursor(cursorRaw) : null;
 
   const statusRaw = params.get('status');
-  const status: ListStatusFilter =
-    statusRaw === 'active' || statusRaw === 'completed' ? statusRaw : null;
+  const status: ListStatusFilter = statusRaw === 'active' || statusRaw === 'completed' ? statusRaw : null;
 
   return { limit, cursor, status };
 }

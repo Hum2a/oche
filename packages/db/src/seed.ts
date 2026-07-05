@@ -14,8 +14,7 @@ import { players, scoreEvents, sessions } from './schema.js';
 const OWNER_A = '11111111-1111-1111-1111-111111111111';
 const OWNER_B = '22222222-2222-2222-2222-222222222222';
 
-const VIDEO_URL =
-  'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4';
+const VIDEO_URL = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4';
 const VIDEO_POSTER =
   'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg';
 
@@ -217,10 +216,7 @@ const SESSION_SPECS: SessionSpec[] = [
   },
 ];
 
-async function seedSession(
-  db: ReturnType<typeof createDb>,
-  spec: SessionSpec,
-): Promise<void> {
+async function seedSession(db: ReturnType<typeof createDb>, spec: SessionSpec): Promise<void> {
   const now = Date.now();
   const sessionStart = new Date(now - spec.startedMinutesAgo * 60_000);
   const sortedVisits = [...spec.visits].sort((a, b) => a.atMinute - b.atMinute);
@@ -272,10 +268,7 @@ async function seedSession(
   }
 
   for (let i = 0; i < playerRows.length; i++) {
-    await db
-      .update(players)
-      .set({ score: runningScores[i]! })
-      .where(eq(players.id, playerRows[i]!.id));
+    await db.update(players).set({ score: runningScores[i]! }).where(eq(players.id, playerRows[i]!.id));
   }
 }
 

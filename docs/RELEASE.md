@@ -10,18 +10,18 @@ Oche uses **semver git tags** (`v*`) for production releases. Pushing a tag trig
 
 ## Commands
 
-| Command | Description |
-| ------- | ----------- |
-| `npm run release:current` | Show latest tag, commit, and `package.json` version |
-| `npm run release:patch` | Patch bump (`v1.0.0` → `v1.0.1`) |
-| `npm run release:minor` | Minor bump (`v1.0.0` → `v1.1.0`) |
-| `npm run release:major` | Major bump (`v1.0.0` → `v2.0.0`) |
-| `npm run release:dry-run` | Preview a patch release without writing or pushing |
-| `npm run release -- --set-tag v1.2.3` | Set an explicit tag |
-| `npm run release -- --name beta` | Pre-release tag (`v1.0.1-beta`, skips CHANGELOG) |
-| `npm run release -- --no-push` | Commit + tag locally only |
-| `npm run release -- --force` | Tag current commit even if it already has a tag |
-| `npm run version:sync` | Sync version pins from root `package.json` only |
+| Command                               | Description                                         |
+| ------------------------------------- | --------------------------------------------------- |
+| `npm run release:current`             | Show latest tag, commit, and `package.json` version |
+| `npm run release:patch`               | Patch bump (`v1.0.0` → `v1.0.1`)                    |
+| `npm run release:minor`               | Minor bump (`v1.0.0` → `v1.1.0`)                    |
+| `npm run release:major`               | Major bump (`v1.0.0` → `v2.0.0`)                    |
+| `npm run release:dry-run`             | Preview a patch release without writing or pushing  |
+| `npm run release -- --set-tag v1.2.3` | Set an explicit tag                                 |
+| `npm run release -- --name beta`      | Pre-release tag (`v1.0.1-beta`, skips CHANGELOG)    |
+| `npm run release -- --no-push`        | Commit + tag locally only                           |
+| `npm run release -- --force`          | Tag current commit even if it already has a tag     |
+| `npm run version:sync`                | Sync version pins from root `package.json` only     |
 
 On Windows, scripts run via Node (`scripts/release.mjs`). Git Bash can also call `bash scripts/release.sh`.
 
@@ -38,12 +38,12 @@ On Windows, scripts run via Node (`scripts/release.mjs`). Git Bash can also call
 
 Changelog entries are grouped from git history since the previous tag:
 
-| Prefix | Section |
-| ------ | ------- |
-| `feat:` | Added |
-| `fix:` | Fixed |
-| `refactor:`, `perf:`, `update:` | Changed |
-| `security:` | Security |
+| Prefix                          | Section  |
+| ------------------------------- | -------- |
+| `feat:`                         | Added    |
+| `fix:`                          | Fixed    |
+| `refactor:`, `perf:`, `update:` | Changed  |
+| `security:`                     | Security |
 
 Commits matching `chore: … version/changelog/bump` are skipped.
 

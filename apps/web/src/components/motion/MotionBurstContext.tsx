@@ -1,18 +1,6 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useMemo,
-  useState,
-  type ReactNode,
-} from 'react';
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 import { ParticleBurst } from '@/components/motion/ParticleBurst';
-import {
-  burstParticleCount,
-  getMotionTier,
-  shouldAnimateMotion,
-  type BurstKind,
-} from '@/lib/motion-effects';
+import { burstParticleCount, getMotionTier, shouldAnimateMotion, type BurstKind } from '@/lib/motion-effects';
 
 type BurstRequest = {
   id: number;
@@ -50,13 +38,7 @@ export function MotionBurstProvider({ children }: { children: ReactNode }) {
       {children}
       <div className="pointer-events-none fixed inset-0 z-[90]" aria-hidden>
         {bursts.map((b) => (
-          <ParticleBurst
-            key={b.id}
-            x={b.x}
-            y={b.y}
-            kind={b.kind}
-            onDone={() => removeBurst(b.id)}
-          />
+          <ParticleBurst key={b.id} x={b.x} y={b.y} kind={b.kind} onDone={() => removeBurst(b.id)} />
         ))}
       </div>
     </MotionBurstContext.Provider>

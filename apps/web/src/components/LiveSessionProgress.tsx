@@ -28,7 +28,9 @@ function StatCard({
       )}
     >
       <p className="text-[10px] font-medium uppercase tracking-wide text-[var(--color-muted)]">{label}</p>
-      <p className={cn('score mt-0.5 text-lg leading-tight', accent && 'text-[var(--color-oche)]')}>{value}</p>
+      <p className={cn('score mt-0.5 text-lg leading-tight', accent && 'text-[var(--color-oche)]')}>
+        {value}
+      </p>
       {hint ? <p className="mt-0.5 text-xs text-[var(--color-muted)]">{hint}</p> : null}
     </div>
   );
@@ -63,9 +65,7 @@ export function LiveSessionProgress({ progress, playerNames, className }: LiveSe
         <span>{formatPlayingTime(progress.playingMs)}</span>
         <span>{progress.totalVisits} visits logged</span>
         {is501 && progress.checkoutZoneCount > 0 ? (
-          <span className="text-[var(--color-oche)]">
-            {progress.checkoutZoneCount} in checkout zone
-          </span>
+          <span className="text-[var(--color-oche)]">{progress.checkoutZoneCount} in checkout zone</span>
         ) : null}
       </div>
 
@@ -96,7 +96,10 @@ export function LiveSessionProgress({ progress, playerNames, className }: LiveSe
           </p>
           <ul className="space-y-1.5">
             {progress.recent.map((item, i) => (
-              <li key={`${item.at}-${i}`} className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
+              <li
+                key={`${item.at}-${i}`}
+                className="flex flex-wrap items-baseline justify-between gap-2 text-sm"
+              >
                 <span>
                   <span className="font-medium">{item.playerName}</span>{' '}
                   <span className="text-[var(--color-muted)]">{item.label}</span>

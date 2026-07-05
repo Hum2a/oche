@@ -73,12 +73,7 @@ export function AppHeader() {
                   {TIER_LABEL[tier]}
                 </Button>
               ) : null}
-              <Button
-                variant="ghost"
-                size="sm"
-                className="hidden h-9 px-2.5 text-xs md:inline-flex"
-                asChild
-              >
+              <Button variant="ghost" size="sm" className="hidden h-9 px-2.5 text-xs md:inline-flex" asChild>
                 <Link to="/settings/keys">{t('nav.apiKeys')}</Link>
               </Button>
               <ThemeToggle />

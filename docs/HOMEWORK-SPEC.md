@@ -18,14 +18,14 @@ Reference for the **Cloud Developer** role and **technical take-home** at 501 En
 
 ## Core skills 501 identifies
 
-| Skill | What they mean |
-| ----- | -------------- |
-| **Mastery of the web** | HTML, CSS, modern JavaScript; React and frameworks at scale |
-| **Know your formats** | Image/video containers, codecs, transcoding and optimisation for web |
-| **Wisdom in perpetuity** | Emerging standards and APIs - proactive learning |
-| **Security-minded** | Operational security in cloud; protecting player/venue data at scale |
-| **Communicative** | Explain ideas at technical and non-technical levels |
-| **Trustworthy** | Reasonable commitments, clear delivery |
+| Skill                    | What they mean                                                       |
+| ------------------------ | -------------------------------------------------------------------- |
+| **Mastery of the web**   | HTML, CSS, modern JavaScript; React and frameworks at scale          |
+| **Know your formats**    | Image/video containers, codecs, transcoding and optimisation for web |
+| **Wisdom in perpetuity** | Emerging standards and APIs - proactive learning                     |
+| **Security-minded**      | Operational security in cloud; protecting player/venue data at scale |
+| **Communicative**        | Explain ideas at technical and non-technical levels                  |
+| **Trustworthy**          | Reasonable commitments, clear delivery                               |
 
 **Minimum experience signals:** 5+ years HTML/CSS/JS · 3+ React · 2+ SQL · Git · cloud admin (Azure/GCP/AWS or equivalent).
 
@@ -80,48 +80,48 @@ Provide a short explanation covering:
 
 ## How Oche maps to the spec
 
-| Requirement | Oche implementation | Verify |
-| ----------- | ------------------- | ------ |
-| React dashboard | `apps/web` - Vite, React 19, TanStack Query | Open `/` |
-| Session ID | `SessionId` on Overview + SessionDetail | Copy button works |
-| Players + scores | `Overview.tsx` | Edit scores |
-| Player photo | `PlayerAvatar` + seed/upload | Photos visible |
-| Status | active/completed badge + end session | PATCH status |
-| Responsive UI | Tailwind, sticky header, mobile nav | Resize browser |
-| Update scores | PATCH + optimistic UI | Reload persists |
-| Real-time | Durable Object WebSocket + polling fallback | Second tab |
-| Match history list | `History.tsx` + `HistoryFiltersPanel` | `/history` - search + refine filters |
-| Session cards | `HistorySessionCard.tsx` | Tags, gradients, live badge |
-| Click → detail | `/history/:id` | Session loads; Back returns to history |
-| Play video | `SessionDetail.tsx` + `<video>` | Seek works; timeline click seeks |
-| Venue switch demo | `OwnerSwitcher` + `VenueSwitchBridge` | A/B isolation; no stale session 404 |
-| GET/POST/PATCH API | `apps/api` Hono routes | curl / OpenAPI |
-| Database | Neon Postgres + Drizzle + RLS | `db:prepare` |
-| README sections | [README.md](../README.md) | Five topics present |
+| Requirement        | Oche implementation                         | Verify                                 |
+| ------------------ | ------------------------------------------- | -------------------------------------- |
+| React dashboard    | `apps/web` - Vite, React 19, TanStack Query | Open `/`                               |
+| Session ID         | `SessionId` on Overview + SessionDetail     | Copy button works                      |
+| Players + scores   | `Overview.tsx`                              | Edit scores                            |
+| Player photo       | `PlayerAvatar` + seed/upload                | Photos visible                         |
+| Status             | active/completed badge + end session        | PATCH status                           |
+| Responsive UI      | Tailwind, sticky header, mobile nav         | Resize browser                         |
+| Update scores      | PATCH + optimistic UI                       | Reload persists                        |
+| Real-time          | Durable Object WebSocket + polling fallback | Second tab                             |
+| Match history list | `History.tsx` + `HistoryFiltersPanel`       | `/history` - search + refine filters   |
+| Session cards      | `HistorySessionCard.tsx`                    | Tags, gradients, live badge            |
+| Click → detail     | `/history/:id`                              | Session loads; Back returns to history |
+| Play video         | `SessionDetail.tsx` + `<video>`             | Seek works; timeline click seeks       |
+| Venue switch demo  | `OwnerSwitcher` + `VenueSwitchBridge`       | A/B isolation; no stale session 404    |
+| GET/POST/PATCH API | `apps/api` Hono routes                      | curl / OpenAPI                         |
+| Database           | Neon Postgres + Drizzle + RLS               | `db:prepare`                           |
+| README sections    | [README.md](../README.md)                   | Five topics present                    |
 
 ### Beyond the spec (defensible extras)
 
-| Extra | Interview signal |
-| ----- | ---------------- |
-| RLS on every table + `test:rls` | Security-minded, multi-tenant venues |
-| WebSocket Durable Object | Real-time at the edge |
-| Staging + production isolation | Cloud ops maturity |
-| R2 media + signed URLs + transcode script | “Know your formats” |
-| OpenAPI, Zod strict, CI | Production API hygiene |
-| Playwright + axe | Customer-facing quality |
-| History filters + tagged cards | Operator discovery at venue scale |
-| Multi-venue switcher + RLS demo | Multi-tenant isolation story |
+| Extra                                     | Interview signal                     |
+| ----------------------------------------- | ------------------------------------ |
+| RLS on every table + `test:rls`           | Security-minded, multi-tenant venues |
+| WebSocket Durable Object                  | Real-time at the edge                |
+| Staging + production isolation            | Cloud ops maturity                   |
+| R2 media + signed URLs + transcode script | “Know your formats”                  |
+| OpenAPI, Zod strict, CI                   | Production API hygiene               |
+| Playwright + axe                          | Customer-facing quality              |
+| History filters + tagged cards            | Operator discovery at venue scale    |
+| Multi-venue switcher + RLS demo           | Multi-tenant isolation story         |
 
 ---
 
 ## Graded README → where to read
 
-| Topic | Primary doc |
-| ----- | ----------- |
-| Frontend performance | [README.md](../README.md) · [PERFORMANCE.md](./PERFORMANCE.md) |
-| Images & video | [README.md](../README.md) · [MEDIA.md](./MEDIA.md) |
-| At scale | [README.md](../README.md) · [PERFORMANCE.md](./PERFORMANCE.md) · [SCALE.md](./SCALE.md) |
-| Security | [README.md](../README.md) · [SECURITY.md](../SECURITY.md) · [RLS.md](./RLS.md) |
+| Topic                  | Primary doc                                                                             |
+| ---------------------- | --------------------------------------------------------------------------------------- |
+| Frontend performance   | [README.md](../README.md) · [PERFORMANCE.md](./PERFORMANCE.md)                          |
+| Images & video         | [README.md](../README.md) · [MEDIA.md](./MEDIA.md)                                      |
+| At scale               | [README.md](../README.md) · [PERFORMANCE.md](./PERFORMANCE.md) · [SCALE.md](./SCALE.md) |
+| Security               | [README.md](../README.md) · [SECURITY.md](../SECURITY.md) · [RLS.md](./RLS.md)          |
 | Production mitigations | [SECURITY.md](../SECURITY.md) · [AUTH.md](./AUTH.md) · [DEPLOYMENT.md](./DEPLOYMENT.md) |
 
 ---

@@ -22,7 +22,11 @@ function ChartCard({ title, subtitle, children }: { title: string; subtitle?: st
   return (
     <div className="rounded-lg border border-[var(--color-line)] bg-[var(--color-canvas)]/35 p-3">
       <p className="text-[10px] font-medium uppercase tracking-wide text-[var(--color-muted)]">{title}</p>
-      {subtitle ? <p className="mb-2 text-[10px] text-[var(--color-muted)]/80">{subtitle}</p> : <div className="mb-2" />}
+      {subtitle ? (
+        <p className="mb-2 text-[10px] text-[var(--color-muted)]/80">{subtitle}</p>
+      ) : (
+        <div className="mb-2" />
+      )}
       {children}
     </div>
   );
@@ -214,7 +218,11 @@ function VisitSharePie({
         {active.map((s) => (
           <li key={s.playerId} className="flex items-center justify-between gap-2">
             <span className="flex min-w-0 items-center gap-1.5">
-              <span className="inline-block h-2 w-2 shrink-0 rounded-sm" style={{ background: s.color }} aria-hidden />
+              <span
+                className="inline-block h-2 w-2 shrink-0 rounded-sm"
+                style={{ background: s.color }}
+                aria-hidden
+              />
               <span className="truncate">{s.name}</span>
             </span>
             <span className="tabular-nums text-[var(--color-muted)]">{s.pct}%</span>
@@ -297,15 +305,29 @@ export function AnalyticsCharts({ charts, animateKey }: AnalyticsChartsProps) {
   return (
     <div className="space-y-3">
       <ChartCard title={t('analytics.scoreRace')} subtitle={charts.scoreRaceLabel}>
-        <ScoreRaceChart series={charts.scoreRace} label={charts.scoreRaceLabel} animateKey={animateKey} emptyMessage={t('analytics.lineEmpty')} />
+        <ScoreRaceChart
+          series={charts.scoreRace}
+          label={charts.scoreRaceLabel}
+          animateKey={animateKey}
+          emptyMessage={t('analytics.lineEmpty')}
+        />
       </ChartCard>
 
       <div className="grid gap-3 sm:grid-cols-2">
         <ChartCard title={t('analytics.visitShare')} subtitle={t('analytics.visitShareSub')}>
-          <VisitSharePie slices={charts.visitShare} animateKey={animateKey} emptyMessage={t('analytics.pieEmpty')} />
+          <VisitSharePie
+            slices={charts.visitShare}
+            animateKey={animateKey}
+            emptyMessage={t('analytics.pieEmpty')}
+          />
         </ChartCard>
         <ChartCard title={t('analytics.visitSizes')} subtitle={t('analytics.visitSizesSub')}>
-          <VisitSizeBars bars={charts.visitBars} animateKey={animateKey} emptyMessage={t('analytics.barsEmpty')} caption={t('analytics.visitSizesCaption')} />
+          <VisitSizeBars
+            bars={charts.visitBars}
+            animateKey={animateKey}
+            emptyMessage={t('analytics.barsEmpty')}
+            caption={t('analytics.visitSizesCaption')}
+          />
         </ChartCard>
       </div>
     </div>

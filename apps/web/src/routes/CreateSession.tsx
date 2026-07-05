@@ -229,11 +229,7 @@ export function CreateSession() {
           ) : null}
 
           <div className="flex flex-wrap gap-2">
-            <Button
-              type="submit"
-              disabled={busy}
-              className={cn(!touched && !busy && 'oche-cta-pulse')}
-            >
+            <Button type="submit" disabled={busy} className={cn(!touched && !busy && 'oche-cta-pulse')}>
               {uploading ? 'Uploading photos…' : create.isPending ? 'Creating…' : 'Create session'}
             </Button>
             <Button type="button" variant="outline" asChild>

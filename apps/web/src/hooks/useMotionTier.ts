@@ -1,10 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import {
-  getMotionTier,
-  prefersReducedMotion,
-  setMotionTier,
-  type MotionTier,
-} from '@/lib/motion-effects';
+import { getMotionTier, prefersReducedMotion, setMotionTier, type MotionTier } from '@/lib/motion-effects';
 
 export function useMotionTier() {
   const [tier, setTierState] = useState<MotionTier>(() => getMotionTier());

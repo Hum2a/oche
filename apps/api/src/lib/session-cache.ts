@@ -16,13 +16,7 @@ function versionKey(ownerId: string): string {
   return `sessions:ver:${ownerId}`;
 }
 
-function listKey(
-  ownerId: string,
-  ver: string,
-  statusKey: string,
-  cursorKey: string,
-  limit: number,
-): string {
+function listKey(ownerId: string, ver: string, statusKey: string, cursorKey: string, limit: number): string {
   return `sessions:list:${ownerId}:${ver}:${statusKey}:${cursorKey}:${limit}`;
 }
 

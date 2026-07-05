@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { linePath, pathLengthFromPoints, pieArcs, polylinePoints, scaleLinear, seriesLinePath } from './analytics-charts';
+import {
+  linePath,
+  pathLengthFromPoints,
+  pieArcs,
+  polylinePoints,
+  scaleLinear,
+  seriesLinePath,
+} from './analytics-charts';
 
 describe('analytics-charts', () => {
   it('maps values linearly', () => {

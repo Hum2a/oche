@@ -8,15 +8,15 @@ Priority: 🔴 fix/explain before demo · 🟡 should fix if time · 🟢 defer 
 
 ## UI vs homework spec
 
-| Pri | Issue                      | Detail                                         | Action                                         |
-| --- | -------------------------- | ---------------------------------------------- | ---------------------------------------------- |
-| ✅  | ~~Session ID not shown~~   | Fixed: `SessionId` on Overview + SessionDetail | -                                              |
-| ✅  | ~~Player photos empty~~    | Fixed: ui-avatars URLs in seed                 | Re-run `npm run db:seed` if DB predates change |
-| ✅  | ~~No “create session” UI~~ | Fixed: `/sessions/new` form                    | -                                              |
-| 🟡  | No session picker          | Fixed: tabs when multiple actives              | -                                              |
-| 🟡  | Can’t mark completed in UI | Fixed: “End session” on Overview               | -                                              |
-| ✅  | History mixed active + completed | Fixed: `?status=completed` default on History | -                                              |
-| ✅  | No score undo | Fixed: append-only inverse delta undo | Explain audit trail in interview               |
+| Pri | Issue                            | Detail                                         | Action                                         |
+| --- | -------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| ✅  | ~~Session ID not shown~~         | Fixed: `SessionId` on Overview + SessionDetail | -                                              |
+| ✅  | ~~Player photos empty~~          | Fixed: ui-avatars URLs in seed                 | Re-run `npm run db:seed` if DB predates change |
+| ✅  | ~~No “create session” UI~~       | Fixed: `/sessions/new` form                    | -                                              |
+| 🟡  | No session picker                | Fixed: tabs when multiple actives              | -                                              |
+| 🟡  | Can’t mark completed in UI       | Fixed: “End session” on Overview               | -                                              |
+| ✅  | History mixed active + completed | Fixed: `?status=completed` default on History  | -                                              |
+| ✅  | No score undo                    | Fixed: append-only inverse delta undo          | Explain audit trail in interview               |
 
 ---
 

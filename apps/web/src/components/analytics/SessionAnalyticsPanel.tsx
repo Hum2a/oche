@@ -23,8 +23,17 @@ type SessionAnalyticsPanelProps = {
 
 function Chevron() {
   return (
-    <svg aria-hidden className="oche-collapse-chevron h-4 w-4 shrink-0 text-[var(--color-muted)]" viewBox="0 0 20 20" fill="currentColor">
-      <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
+    <svg
+      aria-hidden
+      className="oche-collapse-chevron h-4 w-4 shrink-0 text-[var(--color-muted)]"
+      viewBox="0 0 20 20"
+      fill="currentColor"
+    >
+      <path
+        fillRule="evenodd"
+        d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+        clipRule="evenodd"
+      />
     </svg>
   );
 }
@@ -53,7 +62,10 @@ function AnalyticsBody({ analytics, animateKey }: { analytics: SessionAnalytics;
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <StatPill label={t('analytics.statVisits')} value={String(analytics.totalVisits)} />
-        <StatPill label={t('analytics.statAvgVisit')} value={analytics.avgVisitSize != null ? String(analytics.avgVisitSize) : '-'} />
+        <StatPill
+          label={t('analytics.statAvgVisit')}
+          value={analytics.avgVisitSize != null ? String(analytics.avgVisitSize) : '-'}
+        />
         <StatPill label={t('analytics.statPace')} value={formatMomentum(analytics.momentum)} />
         <StatPill label={t('analytics.statDuration')} value={formatPlayingTime(analytics.durationMs)} />
       </div>
@@ -123,7 +135,13 @@ function AnalyticsBody({ analytics, animateKey }: { analytics: SessionAnalytics;
 }
 
 /** Toggleable live / final analytics - sits at the foot of the scoreboard. */
-export function SessionAnalyticsPanel({ session, gameId, mode, debut = false, className }: SessionAnalyticsPanelProps) {
+export function SessionAnalyticsPanel({
+  session,
+  gameId,
+  mode,
+  debut = false,
+  className,
+}: SessionAnalyticsPanelProps) {
   const { t } = useTranslation();
   const contentId = useId();
   const storageKey = `oche-analytics-open-${session.id}-${mode}`;
@@ -138,10 +156,7 @@ export function SessionAnalyticsPanel({ session, gameId, mode, debut = false, cl
   });
   const [animateKey, setAnimateKey] = useState(0);
 
-  const analytics = useMemo(
-    () => computeSessionAnalytics(session, gameId, mode),
-    [session, gameId, mode],
-  );
+  const analytics = useMemo(() => computeSessionAnalytics(session, gameId, mode), [session, gameId, mode]);
 
   useEffect(() => {
     if (!debut) return;

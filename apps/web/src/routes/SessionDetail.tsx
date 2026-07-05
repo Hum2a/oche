@@ -79,7 +79,9 @@ export function SessionDetail() {
 
   const gameId = resolveGameId(session.title);
   const topScore = Math.max(...session.players.map((p) => p.score));
-  const leaderIds = new Set(session.players.filter((p) => p.score === topScore && topScore > 0).map((p) => p.id));
+  const leaderIds = new Set(
+    session.players.filter((p) => p.score === topScore && topScore > 0).map((p) => p.id),
+  );
 
   return (
     <article className="oche-enter-up grid gap-6">

@@ -20,7 +20,10 @@ export function VenueSwitchOverlay({ active, venueLabel }: VenueSwitchOverlayPro
       aria-busy="true"
     >
       <div className="oche-venue-switch__backdrop" aria-hidden />
-      <div className="oche-venue-switch__wipe oche-liquid-wipe__wave oche-liquid-wipe__wave--front" aria-hidden />
+      <div
+        className="oche-venue-switch__wipe oche-liquid-wipe__wave oche-liquid-wipe__wave--front"
+        aria-hidden
+      />
       <div className="oche-venue-switch__panel oche-surface rounded-xl border border-[var(--color-line)] px-8 py-7 text-center shadow-2xl">
         <p className="text-xs font-medium uppercase tracking-[0.2em] text-[var(--color-muted)]">
           {t('venueSwitch.switching')}

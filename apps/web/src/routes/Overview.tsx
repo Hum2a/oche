@@ -73,11 +73,7 @@ export function Overview() {
   if (isLoading) return <SessionOverviewSkeleton />;
   if (error) {
     return (
-      <QueryError
-        message={t('overview.loadError')}
-        onRetry={() => void refetch()}
-        retrying={isRefetching}
-      />
+      <QueryError message={t('overview.loadError')} onRetry={() => void refetch()} retrying={isRefetching} />
     );
   }
   if (!activeSessions.length) {
@@ -130,14 +126,8 @@ function SessionPanel({ id }: { id: string }) {
   const qc = useQueryClient();
   const { setConnected } = useLiveStatus();
   const { spawnBurst } = useMotionBurst();
-  const {
-    milestone,
-    clearMilestone,
-    pulseId,
-    pulseRemote,
-    celebrateBump,
-    celebrateRemote,
-  } = useScoreCelebration();
+  const { milestone, clearMilestone, pulseId, pulseRemote, celebrateBump, celebrateRemote } =
+    useScoreCelebration();
   const [saveError, setSaveError] = useState<string | null>(null);
   const [ending, setEnding] = useState(false);
   const [liquidPhase, setLiquidPhase] = useState<'idle' | 'rise' | 'reveal'>('idle');
@@ -152,8 +142,12 @@ function SessionPanel({ id }: { id: string }) {
     setSaveError(t('overview.saveError'));
   }, [qc, sessionQueryKey, t]);
 
-  const { enqueue: enqueueScore, flushAll: flushScores, setAbsolute, hasPendingSync } =
-    useScoreOutbox({ sessionId: id, onSyncError: onScoreSyncError });
+  const {
+    enqueue: enqueueScore,
+    flushAll: flushScores,
+    setAbsolute,
+    hasPendingSync,
+  } = useScoreOutbox({ sessionId: id, onSyncError: onScoreSyncError });
 
   const { connected } = useLiveSession(id, (m) => {
     if (m.type === 'score') {
@@ -163,12 +157,7 @@ function SessionPanel({ id }: { id: string }) {
         const player = prev.players.find((p) => p.id === m.playerId);
         if (
           !player ||
-          !shouldApplyWsScoreUpdate(
-            player.score,
-            m.newScore,
-            m.delta,
-            hasPendingSync(m.playerId),
-          )
+          !shouldApplyWsScoreUpdate(player.score, m.newScore, m.delta, hasPendingSync(m.playerId))
         ) {
           return prev;
         }
@@ -176,9 +165,7 @@ function SessionPanel({ id }: { id: string }) {
         return appendScoreEvent(
           {
             ...prev,
-            players: prev.players.map((p) =>
-              p.id === m.playerId ? { ...p, score: m.newScore } : p,
-            ),
+            players: prev.players.map((p) => (p.id === m.playerId ? { ...p, score: m.newScore } : p)),
           },
           m.playerId,
           m.delta,
@@ -464,7 +451,9 @@ function SessionPanel({ id }: { id: string }) {
                   <PlayerAvatar
                     name={p.name}
                     photoUrl={p.photoUrl}
-                    className={pulseId === p.id && pulseRemote ? 'ring-2 ring-[var(--color-oche)]/60' : undefined}
+                    className={
+                      pulseId === p.id && pulseRemote ? 'ring-2 ring-[var(--color-oche)]/60' : undefined
+                    }
                   />
                   <span className="flex min-w-0 flex-col gap-0.5">
                     <span className="flex flex-wrap items-center gap-2">
@@ -502,7 +491,9 @@ function SessionPanel({ id }: { id: string }) {
                     ) : null}
                     <span className="text-xs text-[var(--color-muted)]">
                       {stats?.lastVisit != null ? `Last visit ${stats.lastVisit}` : 'No visits yet'}
-                      {stats && stats.visits > 0 ? ` · ${stats.visits} visit${stats.visits === 1 ? '' : 's'}` : ''}
+                      {stats && stats.visits > 0
+                        ? ` · ${stats.visits} visit${stats.visits === 1 ? '' : 's'}`
+                        : ''}
                     </span>
                   </span>
                 </span>

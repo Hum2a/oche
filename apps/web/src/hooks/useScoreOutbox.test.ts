@@ -25,9 +25,7 @@ describe('useScoreOutbox', () => {
 
   it('debounces rapid bumps into one PATCH with net delta', async () => {
     const onSyncError = vi.fn();
-    const { result } = renderHook(() =>
-      useScoreOutbox({ sessionId: SESSION_ID, onSyncError }),
-    );
+    const { result } = renderHook(() => useScoreOutbox({ sessionId: SESSION_ID, onSyncError }));
 
     act(() => {
       result.current.enqueue(PLAYER_ID, 1);
@@ -47,9 +45,7 @@ describe('useScoreOutbox', () => {
   });
 
   it('flushes early when max wait elapses during sustained clicking', async () => {
-    const { result } = renderHook(() =>
-      useScoreOutbox({ sessionId: SESSION_ID, onSyncError: vi.fn() }),
-    );
+    const { result } = renderHook(() => useScoreOutbox({ sessionId: SESSION_ID, onSyncError: vi.fn() }));
 
     act(() => result.current.enqueue(PLAYER_ID, 1));
     await act(async () => {
@@ -67,9 +63,7 @@ describe('useScoreOutbox', () => {
 
   it('overwrites with an absolute set after clearing the outbox', async () => {
     const onSyncError = vi.fn();
-    const { result } = renderHook(() =>
-      useScoreOutbox({ sessionId: SESSION_ID, onSyncError }),
-    );
+    const { result } = renderHook(() => useScoreOutbox({ sessionId: SESSION_ID, onSyncError }));
 
     act(() => result.current.enqueue(PLAYER_ID, 1));
     await act(async () => {

@@ -79,40 +79,40 @@ All sections exist in [README.md](../../README.md). Confirm you can **talk throu
 
 Not explicit homework bullets but interviewers may probe these.
 
-|     | Signal                            | Evidence in Oche                                                              |
-| --- | --------------------------------- | ----------------------------------------------------------------------------- |
-| [x] | React mastery                     | React 19, TanStack Query, Router, lazy routes                                 |
-| [x] | REST APIs                         | Hono, Zod, OpenAPI                                                            |
-| [x] | SQL / relational DB               | Postgres, Drizzle, migrations                                                 |
-| [x] | Git / version control             | Repo structure, CI workflows                                                  |
-| [x] | Cloud infrastructure              | Cloudflare Workers, Pages, R2, Hyperdrive, Neon                               |
+|     | Signal                            | Evidence in Oche                                                                                       |
+| --- | --------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| [x] | React mastery                     | React 19, TanStack Query, Router, lazy routes                                                          |
+| [x] | REST APIs                         | Hono, Zod, OpenAPI                                                                                     |
+| [x] | SQL / relational DB               | Postgres, Drizzle, migrations                                                                          |
+| [x] | Git / version control             | Repo structure, CI workflows                                                                           |
+| [x] | Cloud infrastructure              | Cloudflare Workers, Pages, R2, Hyperdrive, Neon                                                        |
 | [x] | **Media formats / transcoding**   | R2 serve + byte-range MP4; upload UI; offline FFmpeg script; HLS schema - automated queue not deployed |
-| [x] | Security-minded                   | RLS, validation, signed media URLs, CSP, CORS |
-| [x] | Staging + production isolation    | `wrangler.toml` envs, separate Neon branches |
-| [x] | **Deployed & publicly demo-able** | URLs in README + SUBMISSION - verify before interview |
+| [x] | Security-minded                   | RLS, validation, signed media URLs, CSP, CORS                                                          |
+| [x] | Staging + production isolation    | `wrangler.toml` envs, separate Neon branches                                                           |
+| [x] | **Deployed & publicly demo-able** | URLs in README + SUBMISSION - verify before interview                                                  |
 
 ---
 
 ## F. Optional UI not in spec (implemented)
 
-|     | Item                                         | Status |
-| --- | -------------------------------------------- | ------ |
-| [x] | Create session form (POST from UI)           | `/sessions/new` |
+|     | Item                                         | Status                     |
+| --- | -------------------------------------------- | -------------------------- |
+| [x] | Create session form (POST from UI)           | `/sessions/new`            |
 | [x] | Session picker (choose which active session) | Tabs when multiple actives |
-| [x] | Mark session completed from UI               | “End session” on Overview |
+| [x] | Mark session completed from UI               | “End session” on Overview  |
 
 ---
 
 ## Completion summary
 
-| Area            | Status | Notes |
-| --------------- | ------ | ----- |
-| Dashboard core  | ✓      | All spec items including session ID, photos, real-time |
-| Match history   | ✓      | List, detail, video |
-| API             | ✓      | 4 required + WS + media + OpenAPI |
-| Database        | ✓      | Postgres + RLS |
-| README sections | ✓      | Five graded topics in README |
-| Job-spec signals| ✓      | See section E - verify live URLs before submit |
-| Deploy / demo   | verify | [02-pre-submission](./02-pre-submission.md) |
+| Area             | Status | Notes                                                  |
+| ---------------- | ------ | ------------------------------------------------------ |
+| Dashboard core   | ✓      | All spec items including session ID, photos, real-time |
+| Match history    | ✓      | List, detail, video                                    |
+| API              | ✓      | 4 required + WS + media + OpenAPI                      |
+| Database         | ✓      | Postgres + RLS                                         |
+| README sections  | ✓      | Five graded topics in README                           |
+| Job-spec signals | ✓      | See section E - verify live URLs before submit         |
+| Deploy / demo    | verify | [02-pre-submission](./02-pre-submission.md)            |
 
 **Next:** [02-pre-submission.md](./02-pre-submission.md)

@@ -21,12 +21,7 @@ function isEditableTarget(target: EventTarget | null): boolean {
 }
 
 /** Lane-side keyboard scoring when focus is not in a form field. */
-export function useScoreKeyboard({
-  enabled,
-  playerCount,
-  focusedIndex,
-  handlers,
-}: UseScoreKeyboardOptions) {
+export function useScoreKeyboard({ enabled, playerCount, focusedIndex, handlers }: UseScoreKeyboardOptions) {
   useEffect(() => {
     if (!enabled) return;
 

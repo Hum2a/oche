@@ -85,11 +85,13 @@ export function sortHistorySessions(sessions: SessionSummary[], sort: HistorySor
   const sorted = [...sessions];
   if (sort === 'newest') {
     sorted.sort(
-      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime() || a.title.localeCompare(b.title),
+      (a, b) =>
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime() || a.title.localeCompare(b.title),
     );
   } else if (sort === 'oldest') {
     sorted.sort(
-      (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime() || a.title.localeCompare(b.title),
+      (a, b) =>
+        new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime() || a.title.localeCompare(b.title),
     );
   } else {
     sorted.sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' }));

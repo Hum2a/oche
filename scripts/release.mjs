@@ -146,14 +146,7 @@ function readRootVersion() {
 function getLatestTag() {
   let latest = runQuiet('git', ['tag', '-l', 'v*', '--sort=-v:refname']).split('\n')[0] ?? '';
   if (!latest) {
-    const remote = runQuiet('git', [
-      'ls-remote',
-      '--tags',
-      '--refs',
-      '--sort=-v:refname',
-      'origin',
-      'v*',
-    ]);
+    const remote = runQuiet('git', ['ls-remote', '--tags', '--refs', '--sort=-v:refname', 'origin', 'v*']);
     latest = remote.split('\n')[0]?.split('/').pop() ?? '';
   }
   return latest;
@@ -327,7 +320,7 @@ function updateChangelog(newTag, latestTag, commitChanges) {
       continue;
     }
 
-    if (/^## \[/ .test(line)) {
+    if (/^## \[/.test(line)) {
       if (inUnreleased && !inserted) {
         out.push('');
         out.push(section.trimEnd());
@@ -391,9 +384,7 @@ if (opts.showCurrent) {
   console.log(`Current commit:       ${currentCommit}`);
   console.log(`package.json version: ${readRootVersion()}`);
   console.log(
-    tagCommit === currentCommit
-      ? 'Status: Current commit is tagged'
-      : 'Status: Current commit is not tagged',
+    tagCommit === currentCommit ? 'Status: Current commit is tagged' : 'Status: Current commit is not tagged',
   );
   process.exit(0);
 }
@@ -462,8 +453,7 @@ for (const file of filesToStage) {
   run('git', ['add', file], { silent: true });
 }
 
-const hasStagedChanges =
-  run('git', ['diff', '--cached', '--name-only'], { silent: true }).length > 0;
+const hasStagedChanges = run('git', ['diff', '--cached', '--name-only'], { silent: true }).length > 0;
 
 if (hasStagedChanges) {
   const commitMsg = changelogUpdated

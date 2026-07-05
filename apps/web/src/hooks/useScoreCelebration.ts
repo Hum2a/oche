@@ -26,11 +26,14 @@ export function useScoreCelebration() {
     if (pulseTimerRef.current) clearTimeout(pulseTimerRef.current);
     setPulseId(playerId);
     setPulseRemote(remote);
-    pulseTimerRef.current = setTimeout(() => {
-      setPulseId((id) => (id === playerId ? null : id));
-      setPulseRemote(false);
-      pulseTimerRef.current = null;
-    }, remote ? PULSE_REMOTE_MS : PULSE_LOCAL_MS);
+    pulseTimerRef.current = setTimeout(
+      () => {
+        setPulseId((id) => (id === playerId ? null : id));
+        setPulseRemote(false);
+        pulseTimerRef.current = null;
+      },
+      remote ? PULSE_REMOTE_MS : PULSE_LOCAL_MS,
+    );
   }, []);
 
   const celebrateBump = useCallback(

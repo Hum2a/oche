@@ -39,12 +39,7 @@ const EXT = new Set([
   '.toml',
 ]);
 
-const ROOT_NAMES = new Set([
-  '.gitignore',
-  '.cursorignore',
-  '.cursorindexingignore',
-  'CODEOWNERS',
-]);
+const ROOT_NAMES = new Set(['.gitignore', '.cursorignore', '.cursorindexingignore', 'CODEOWNERS']);
 
 function walk(dir, out = []) {
   for (const ent of readdirSync(dir, { withFileTypes: true })) {

@@ -133,18 +133,18 @@ Detailed checkboxes: [checklists/04-enhancements.md](./checklists/04-enhancement
 
 ### Tier 8 - Submission polish (**complete**)
 
-| #   | Enhancement                         | Notes                                              |
-| --- | ----------------------------------- | -------------------------------------------------- |
-| 8.1 | Post-session completion panel       | ✅ `SessionCompletePanel`                          |
-| 8.2 | History status filter + search      | ✅ API `?status=` + client-side refine             |
-| 8.3 | Share board deep link               | ✅ `ShareSessionButton` vs `SessionId` copy        |
-| 8.4 | Keyboard scoring + undo             | ✅ `useScoreKeyboard`, append-only undo            |
-| 8.5 | Live + final analytics              | ✅ SVG charts + rich seed events                   |
-| 8.6 | Timeline → video seek             | ✅ Proportional seek mapping                       |
-| 8.7 | History filter panel + tagged cards | ✅ `HistoryFiltersPanel`, `HistorySessionCard`     |
-| 8.8 | Scorecard preview modal             | ✅ `ScorecardPreviewModal` (body portal)           |
-| 8.9 | Venue switch transition             | ✅ Overlay, cache reset, owner-scoped queries      |
-| 8.10 | Session detail back button          | ✅ History-aware navigation                        |
+| #    | Enhancement                         | Notes                                          |
+| ---- | ----------------------------------- | ---------------------------------------------- |
+| 8.1  | Post-session completion panel       | ✅ `SessionCompletePanel`                      |
+| 8.2  | History status filter + search      | ✅ API `?status=` + client-side refine         |
+| 8.3  | Share board deep link               | ✅ `ShareSessionButton` vs `SessionId` copy    |
+| 8.4  | Keyboard scoring + undo             | ✅ `useScoreKeyboard`, append-only undo        |
+| 8.5  | Live + final analytics              | ✅ SVG charts + rich seed events               |
+| 8.6  | Timeline → video seek               | ✅ Proportional seek mapping                   |
+| 8.7  | History filter panel + tagged cards | ✅ `HistoryFiltersPanel`, `HistorySessionCard` |
+| 8.8  | Scorecard preview modal             | ✅ `ScorecardPreviewModal` (body portal)       |
+| 8.9  | Venue switch transition             | ✅ Overlay, cache reset, owner-scoped queries  |
+| 8.10 | Session detail back button          | ✅ History-aware navigation                    |
 
 ---
 
