@@ -71,6 +71,7 @@ export function History() {
             <Link to="/">View live sessions</Link>
           </Button>
         }
+        emptyGhost
       />
     );
   }
@@ -93,20 +94,21 @@ export function History() {
               style={{ height: `${item.size}px`, transform: `translateY(${item.start}px)` }}
             >
               {isLoader ? (
-                <div className="flex h-full items-center justify-center text-sm text-[var(--color-muted)]">
+                <div className="oche-shimmer flex h-full items-center justify-center rounded-lg text-sm text-[var(--color-muted)]">
                   {isFetchingNextPage ? 'Loading more…' : 'Scroll for more'}
                 </div>
               ) : (
                 <Link
                   to={`/history/${s!.id}`}
-                  className="oche-surface oche-lift flex h-full items-center gap-4 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-2 hover:border-[var(--color-oche)]/60"
+                  className="oche-history-card oche-surface oche-lift flex h-full items-center gap-4 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-2 hover:border-[var(--color-oche)]/60"
+                  style={{ animationDelay: `${Math.min(item.index, 8) * 45}ms` }}
                 >
                   {s!.videoPoster ? (
-                    <PosterThumb src={s!.videoPoster} />
+                    <PosterThumb src={s!.videoPoster} className="oche-history-card__poster" />
                   ) : (
                     <span
                       aria-hidden
-                      className="flex aspect-video h-11 w-20 shrink-0 items-center justify-center rounded bg-[var(--color-line)] text-xs text-[var(--color-muted)]"
+                      className="oche-history-card__poster flex aspect-video h-11 w-20 shrink-0 items-center justify-center rounded bg-[var(--color-line)] text-xs text-[var(--color-muted)]"
                     >
                       No video
                     </span>

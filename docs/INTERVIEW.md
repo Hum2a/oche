@@ -33,6 +33,8 @@ Public talking points for the 501 Cloud Developer follow-up. Rehearse the **90-s
 
 **If they push:** mention PWA Workbox cache for read-only offline history; React Query persist to localStorage.
 
+**Arcade motion:** intro splash sets brand; live scores use the same bubble/liquid language via `ParticleBurst` + milestone banners. Optimistic PATCH is never blocked; `prefers-reduced-motion` and an **FX tier** toggle keep it accessible on venue tablets.
+
 ### Images & video
 
 **One-liner:** “Media goes to R2 behind the CDN; the browser only fetches what the viewport or playback position needs.”
@@ -86,6 +88,7 @@ Public talking points for the 501 Cloud Developer follow-up. Rehearse the **90-s
 
 | Question | Direction |
 | -------- | --------- |
+| **Why arcade motion in an operator dashboard?** | Instant feedback for score changes; same 501 brand language as the intro; particles are non-blocking overlays with reduced-motion + tier controls |
 | **Add auth + RBAC** | Auth provider → JWT in Worker → map to owner UUID → RLS policies use `auth.uid()` instead of GUC |
 | **10k concurrent WebSocket sessions** | DO per session (already); shard hot sessions; hibernation; backpressure on broadcast; consider pub/sub fan-out |
 | **Thousands of sessions in history** | Virtualised list (done); keyset pagination (done); add search index on `created_at` + owner |

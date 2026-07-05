@@ -1,8 +1,9 @@
-import type { CreateSessionInput } from '@oche/shared';
+import type { CreateSessionInput, Session } from '@oche/shared';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
+import { MiniIntroSplash } from '@/components/motion/MiniIntroSplash';
 import { GameGuideCard } from '@/components/GameGuideCard';
 import { Button } from '@/components/ui/button';
 import { FileField, SelectField, TextField } from '@/components/ui/form-fields';
@@ -10,6 +11,7 @@ import { FIELD_TOOLTIPS } from '@/content/field-tooltips';
 import { GAME_GUIDES, GAME_OPTIONS, type GameId, resolveGameId } from '@/content/game-guides';
 import { api } from '@/lib/api';
 import { uploadMedia } from '@/lib/upload-media';
+import { cn } from '@/lib/utils';
 
 const TITLE_HINTS: Record<GameId, string> = {
   '501': 'Friday Night 501 — Lane 3',
@@ -36,18 +38,23 @@ export function CreateSession() {
   const [photos, setPhotos] = useState<(File | null)[]>([null, null]);
   const [error, setError] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [touched, setTouched] = useState(false);
+  const [showMiniIntro, setShowMiniIntro] = useState(false);
+  const [createdSession, setCreatedSession] = useState<Session | null>(null);
 
   const create = useMutation({
     mutationFn: (body: CreateSessionInput) => api.createSession(body),
     onSuccess: (session) => {
       qc.invalidateQueries({ queryKey: ['sessions'] });
-      navigate('/', { replace: true });
-      qc.setQueryData(['session', session.id], session);
+      setCreatedSession(session);
+      setShowMiniIntro(true);
     },
     onError: (e: Error) => setError(e.message),
   });
 
   function setName(i: number, value: string) {
+    setTouched(true);
     setNames((prev) => prev.map((n, idx) => (idx === i ? value : n)));
   }
 
@@ -56,16 +63,22 @@ export function CreateSession() {
   }
 
   function addPlayer() {
-    if (names.length < 12) {
-      setNames((prev) => [...prev, '']);
-      setPhotos((prev) => [...prev, null]);
-    }
+    setNames((prev) => [...prev, '']);
+    setPhotos((prev) => [...prev, null]);
   }
 
   function removePlayer(i: number) {
     if (names.length <= 1) return;
     setNames((prev) => prev.filter((_, idx) => idx !== i));
     setPhotos((prev) => prev.filter((_, idx) => idx !== i));
+  }
+
+  function finishIntro() {
+    if (createdSession) {
+      qc.setQueryData(['session', createdSession.id], createdSession);
+    }
+    setShowMiniIntro(false);
+    navigate('/', { replace: true });
   }
 
   async function submit(e: React.FormEvent) {
@@ -83,14 +96,17 @@ export function CreateSession() {
     }
 
     setUploading(true);
+    setUploadProgress(0);
     try {
       const withPhotos = await Promise.all(
         players.map(async (p, index) => {
           const file = photos[index];
           if (!file) {
+            setUploadProgress(Math.round(((index + 1) / players.length) * 100));
             return { name: p.name, score: 0, position: p.position };
           }
           const uploaded = await uploadMedia(file);
+          setUploadProgress(Math.round(((index + 1) / players.length) * 100));
           return { name: p.name, score: 0, position: p.position, photoUrl: uploaded.key };
         }),
       );
@@ -104,106 +120,128 @@ export function CreateSession() {
       setError(err instanceof Error ? err.message : 'Photo upload didn’t work — try a smaller image.');
     } finally {
       setUploading(false);
+      setUploadProgress(0);
     }
   }
 
   const busy = create.isPending || uploading;
 
   return (
-    <section className="oche-enter-up mx-auto max-w-lg">
-      <h1 className="text-2xl font-semibold">New session</h1>
-      <p className="mt-1 text-sm text-[var(--color-muted)]">{t('createSession.subtitle')}</p>
+    <>
+      {showMiniIntro ? <MiniIntroSplash onComplete={finishIntro} /> : null}
 
-      <form onSubmit={(e) => void submit(e)} className="mt-6 grid gap-4">
-        <SelectField
-          label="Game mode"
-          tooltip={FIELD_TOOLTIPS.gameMode}
-          value={gameId}
-          onChange={(e) => {
-            const next = e.target.value as GameId;
-            setGameId(next);
-            if (!title.trim()) setTitle(TITLE_HINTS[next]);
-          }}
-        >
-          {GAME_OPTIONS.map((g) => (
-            <option key={g.id} value={g.id}>
-              {g.label}
-            </option>
-          ))}
-        </SelectField>
+      <section className="oche-enter-up mx-auto max-w-lg">
+        <h1 className="text-2xl font-semibold">New session</h1>
+        <p className="mt-1 text-sm text-[var(--color-muted)]">{t('createSession.subtitle')}</p>
 
-        <GameGuideCard gameId={gameId} defaultOpen className="mb-1" />
+        <form onSubmit={(e) => void submit(e)} className="mt-6 grid gap-4">
+          <SelectField
+            label="Game mode"
+            tooltip={FIELD_TOOLTIPS.gameMode}
+            value={gameId}
+            onChange={(e) => {
+              const next = e.target.value as GameId;
+              setGameId(next);
+              if (!title.trim()) setTitle(TITLE_HINTS[next]);
+            }}
+          >
+            {GAME_OPTIONS.map((g) => (
+              <option key={g.id} value={g.id}>
+                {g.label}
+              </option>
+            ))}
+          </SelectField>
 
-        <TextField
-          label="Title"
-          tooltip={FIELD_TOOLTIPS.sessionTitle}
-          type="text"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          maxLength={160}
-          required
-          placeholder={TITLE_HINTS[gameId]}
-        />
+          <GameGuideCard gameId={gameId} defaultOpen className="mb-1" />
 
-        <fieldset className="grid gap-2">
-          <legend className="text-sm font-medium">Players</legend>
-          {names.map((name, i) => (
-            <div key={i} className="oche-surface grid gap-2 rounded-md border border-[var(--color-line)] p-3">
-              <div className="flex gap-2">
-                <div className="min-w-0 flex-1">
-                  <TextField
-                    label={`Player ${i + 1}`}
-                    tooltip={FIELD_TOOLTIPS.playerName}
-                    type="text"
-                    value={name}
-                    onChange={(e) => setName(i, e.target.value)}
-                    maxLength={80}
-                    placeholder={`Player ${i + 1}`}
-                    className="text-sm"
-                  />
+          <TextField
+            label="Title"
+            tooltip={FIELD_TOOLTIPS.sessionTitle}
+            type="text"
+            value={title}
+            onChange={(e) => {
+              setTouched(true);
+              setTitle(e.target.value);
+            }}
+            maxLength={160}
+            required
+            placeholder={TITLE_HINTS[gameId]}
+          />
+
+          <fieldset className="grid gap-2">
+            <legend className="text-sm font-medium">Players</legend>
+            {names.map((name, i) => (
+              <div
+                key={i}
+                className="oche-player-pop oche-surface grid gap-2 rounded-md border border-[var(--color-line)] p-3"
+                style={{ animationDelay: `${i * 60}ms` }}
+              >
+                <div className="flex gap-2">
+                  <div className="min-w-0 flex-1">
+                    <TextField
+                      label={`Player ${i + 1}`}
+                      tooltip={FIELD_TOOLTIPS.playerName}
+                      type="text"
+                      value={name}
+                      onChange={(e) => setName(i, e.target.value)}
+                      maxLength={80}
+                      placeholder={`Player ${i + 1}`}
+                      className="text-sm"
+                    />
+                  </div>
+                  {names.length > 1 ? (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      className="self-end"
+                      onClick={() => removePlayer(i)}
+                    >
+                      Remove
+                    </Button>
+                  ) : null}
                 </div>
-                {names.length > 1 ? (
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    className="self-end"
-                    onClick={() => removePlayer(i)}
-                  >
-                    Remove
-                  </Button>
-                ) : null}
+                <FileField
+                  label="Photo (optional)"
+                  tooltip={FIELD_TOOLTIPS.playerPhoto}
+                  accept="image/jpeg,image/png,image/webp,image/avif"
+                  onChange={(e) => setPhoto(i, e.target.files?.[0] ?? null)}
+                />
               </div>
-              <FileField
-                label="Photo (optional)"
-                tooltip={FIELD_TOOLTIPS.playerPhoto}
-                accept="image/jpeg,image/png,image/webp,image/avif"
-                onChange={(e) => setPhoto(i, e.target.files?.[0] ?? null)}
-              />
+            ))}
+            {names.length < 12 ? (
+              <Button type="button" variant="outline" size="sm" onClick={addPlayer}>
+                Add player
+              </Button>
+            ) : null}
+          </fieldset>
+
+          {uploading && uploadProgress > 0 ? (
+            <div className="oche-upload-liquid" aria-hidden>
+              <div className="oche-upload-liquid__fill" style={{ width: `${uploadProgress}%` }} />
             </div>
-          ))}
-          {names.length < 12 ? (
-            <Button type="button" variant="outline" size="sm" onClick={addPlayer}>
-              Add player
-            </Button>
           ) : null}
-        </fieldset>
 
-        {error ? (
-          <p className="text-sm text-[var(--color-amber)]" role="alert">
-            {error}
-          </p>
-        ) : null}
+          {error ? (
+            <p className="oche-shake text-sm text-[var(--color-amber)]" role="alert">
+              {error}
+            </p>
+          ) : null}
 
-        <div className="flex flex-wrap gap-2">
-          <Button type="submit" disabled={busy}>
-            {uploading ? 'Uploading photos…' : create.isPending ? 'Creating…' : 'Create session'}
-          </Button>
-          <Button type="button" variant="outline" asChild>
-            <Link to="/">Cancel</Link>
-          </Button>
-        </div>
-      </form>
-    </section>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              type="submit"
+              disabled={busy}
+              className={cn(!touched && !busy && 'oche-cta-pulse')}
+            >
+              {uploading ? 'Uploading photos…' : create.isPending ? 'Creating…' : 'Create session'}
+            </Button>
+            <Button type="button" variant="outline" asChild>
+              <Link to="/">Cancel</Link>
+            </Button>
+          </div>
+        </form>
+      </section>
+    </>
   );
 }

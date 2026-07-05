@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { cn } from '@/lib/utils';
 
 type VideoSource = { src: string; type: string };
 
@@ -53,6 +54,7 @@ export function SessionVideo({
   hlsUrl?: string | null;
 }) {
   const [sources, setSources] = useState<VideoSource[]>(() => buildCandidates(videoUrl, hlsUrl));
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -66,18 +68,29 @@ export function SessionVideo({
   }, [videoUrl, hlsUrl]);
 
   return (
-    <video
-      className="aspect-video w-full max-w-3xl rounded-lg bg-black"
-      controls
-      preload="metadata"
-      width={1280}
-      height={720}
-      poster={videoPoster ?? undefined}
-    >
-      {sources.map((s) => (
-        <source key={`${s.type}:${s.src}`} src={s.src} type={s.type} />
-      ))}
-      <track kind="captions" />
-    </video>
+    <div className={cn('oche-video-wrap relative max-w-3xl', playing && 'oche-video-wrap--playing')}>
+      {videoPoster && !playing ? (
+        <div
+          className="oche-video-poster-fade pointer-events-none absolute inset-0 z-10 rounded-lg bg-cover bg-center opacity-100 transition-opacity duration-500"
+          style={{ backgroundImage: `url(${videoPoster})` }}
+          aria-hidden
+        />
+      ) : null}
+      <video
+        className="aspect-video w-full rounded-lg bg-black"
+        controls
+        preload="metadata"
+        width={1280}
+        height={720}
+        poster={videoPoster ?? undefined}
+        onPlaying={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+      >
+        {sources.map((s) => (
+          <source key={`${s.type}:${s.src}`} src={s.src} type={s.type} />
+        ))}
+        <track kind="captions" />
+      </video>
+    </div>
   );
 }

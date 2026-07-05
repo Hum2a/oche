@@ -69,6 +69,26 @@ Build runs `export-openapi.mjs` before Vite so Pages ships a self-contained spec
 
 ---
 
+## 7.6 Arcade motion system
+
+Shared **501 / Oche** motion vocabulary (bubbles, liquid, oche-green accents) across the SPA — not just the intro splash.
+
+| Piece | Location |
+| ----- | -------- |
+| Motion tokens + tier | `apps/web/src/lib/motion-effects.ts`, `hooks/useMotionTier.ts` |
+| Particle bursts | `components/motion/ParticleBurst.tsx`, `MotionBurstContext.tsx` |
+| Score celebrations | `hooks/useScoreCelebration.ts`, `Overview.tsx` |
+| Milestone banner (180 / 501 / bullseye) | `components/motion/MilestoneBanner.tsx` |
+| Session lifecycle | `LiquidWipe.tsx`, `MiniIntroSplash.tsx` (end session + create success) |
+| Ambient header bubbles | `AmbientBubbles.tsx` (live route, arcade tier) |
+| FX intensity toggle | Header button **FX: Low / Med / Max** → `localStorage` key `oche-motion-tier` |
+
+**Behaviour:** Score PATCH stays optimistic and instant; canvas bursts are decorative overlays capped at ~600ms. `prefers-reduced-motion` disables particles; tier **Low** skips bursts entirely.
+
+**Try it:** Bump scores on `/` → bubble pop; hit 180 or 501 → milestone banner; end session → liquid wipe; create session → mini 501 flash; header **FX: Max** for ambient bubbles.
+
+---
+
 ## Commands
 
 ```bash

@@ -1,7 +1,9 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen, waitFor } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { MotionBurstProvider } from '@/components/motion/MotionBurstContext';
+import { LiveStatusProvider } from '@/lib/live-status';
 import { Overview } from './Overview';
 
 const SESSION_ID = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
@@ -44,11 +46,16 @@ import { api } from '@/lib/api';
 
 function renderOverview() {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  return render(
+  render(
     <QueryClientProvider client={qc}>
-      <Overview />
+      <LiveStatusProvider>
+        <MotionBurstProvider>
+          <Overview />
+        </MotionBurstProvider>
+      </LiveStatusProvider>
     </QueryClientProvider>,
   );
+  return { qc };
 }
 
 describe('Overview', () => {
@@ -58,8 +65,13 @@ describe('Overview', () => {
     patchScores.mockClear();
   });
 
+  afterEach(() => {
+    cleanup();
+  });
+
   it('bumps a player score optimistically and calls the API', async () => {
-    const user = userEvent.setup();
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     renderOverview();
 
     await screen.findByRole('heading', { name: summary.title });
@@ -68,7 +80,35 @@ describe('Overview', () => {
 
     await user.click(screen.getByRole('button', { name: 'Increase Alice' }));
 
-    await waitFor(() => expect(score).toHaveTextContent('41'));
+    expect(score).toHaveTextContent('41');
+    expect(patchScores).not.toHaveBeenCalled();
+
+    await vi.advanceTimersByTimeAsync(400);
+
     expect(patchScores).toHaveBeenCalledWith(SESSION_ID, [{ playerId: PLAYER_ID, delta: 1 }]);
+    vi.useRealTimers();
+  });
+
+  it('accumulates rapid score bumps from the query cache', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const { qc } = renderOverview();
+
+    await screen.findByRole('heading', { name: summary.title });
+    const increase = screen.getByRole('button', { name: 'Increase Alice' });
+
+    await user.click(increase);
+    await user.click(increase);
+    await user.click(increase);
+
+    const cached = qc.getQueryData<typeof session>(['session', SESSION_ID]);
+    expect(cached?.players[0]?.score).toBe(43);
+    expect(patchScores).not.toHaveBeenCalled();
+
+    await vi.advanceTimersByTimeAsync(400);
+
+    expect(patchScores).toHaveBeenCalledTimes(1);
+    expect(patchScores).toHaveBeenCalledWith(SESSION_ID, [{ playerId: PLAYER_ID, delta: 3 }]);
+    vi.useRealTimers();
   });
 });

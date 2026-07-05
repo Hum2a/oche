@@ -8,8 +8,11 @@ export function navRouteIndex(pathname: string): number {
   return 0;
 }
 
-export function slideEnterClass(fromIndex: number, toIndex: number): string {
+export function slideEnterClass(fromIndex: number, toIndex: number, spring = false): string {
   if (fromIndex === toIndex) return 'oche-enter-fade';
+  if (spring) {
+    return toIndex > fromIndex ? 'oche-enter-spring-forward' : 'oche-enter-spring-back';
+  }
   return toIndex > fromIndex ? 'oche-enter-forward' : 'oche-enter-back';
 }
 

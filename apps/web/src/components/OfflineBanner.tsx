@@ -10,7 +10,7 @@ export function OfflineBanner() {
   return (
     <div
       role="status"
-      className="border-b border-[var(--color-amber)]/40 bg-[var(--color-amber)]/10 px-5 py-2 text-center text-sm text-[var(--color-amber)]"
+      className="oche-offline-banner border-b border-[var(--color-amber)]/40 bg-[var(--color-amber)]/10 px-5 py-2 text-center text-sm text-[var(--color-amber)]"
     >
       {t('offline.banner')}
     </div>

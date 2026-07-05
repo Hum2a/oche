@@ -63,6 +63,14 @@ export function SessionDetail() {
     );
   }
 
+  const topScore = Math.max(...session.players.map((p) => p.score));
+  const leaderIds = new Set(session.players.filter((p) => p.score === topScore && topScore > 0).map((p) => p.id));
+  const sessionSnapshot = session;
+
+  function handleExport() {
+    exportSessionScorecard(sessionSnapshot, scorecardLabels);
+  }
+
   return (
     <article className="oche-enter-up grid gap-6">
       <header className="oche-enter-up flex flex-wrap items-start justify-between gap-3">
@@ -71,11 +79,7 @@ export function SessionDetail() {
           <SessionId id={session.id} />
           <p className="text-sm text-[var(--color-muted)] capitalize">{session.status}</p>
         </div>
-        <Button
-          type="button"
-          variant="outline"
-          onClick={() => exportSessionScorecard(session, scorecardLabels)}
-        >
+        <Button type="button" variant="outline" className="oche-export-slide" onClick={handleExport}>
           {t('sessionDetail.exportScorecard')}
         </Button>
       </header>
@@ -94,7 +98,7 @@ export function SessionDetail() {
         {session.players.map((p) => (
           <li
             key={p.id}
-            className="oche-surface oche-lift flex items-center justify-between rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-3"
+            className={`oche-surface oche-lift flex items-center justify-between rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-3 ${leaderIds.has(p.id) ? 'oche-winner-row pl-6' : ''}`}
           >
             <span className="flex items-center gap-3">
               <PlayerAvatar name={p.name} photoUrl={p.photoUrl} />

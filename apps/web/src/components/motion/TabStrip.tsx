@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { NavLink } from 'react-router-dom';
+import { getMotionTier, shouldAnimateMotion } from '@/lib/motion-effects';
 import { cn } from '@/lib/utils';
 
 export type TabStripItem = {
@@ -68,7 +69,10 @@ export function TabStrip({ items, activeId, ariaLabel, className, onSelect }: Ta
       {indicator.visible ? (
         <span
           aria-hidden
-          className="oche-indicator pointer-events-none absolute rounded-md border border-[var(--color-oche)]/35 bg-[var(--color-surface)] shadow-[inset_0_1px_0_0_rgb(255_255_255/0.04)]"
+          className={cn(
+            'oche-indicator pointer-events-none absolute rounded-md border border-[var(--color-oche)]/35 bg-[var(--color-surface)] shadow-[inset_0_1px_0_0_rgb(255_255_255/0.04)]',
+            shouldAnimateMotion(getMotionTier()) && getMotionTier() === 'arcade' && 'oche-tab-comet',
+          )}
           style={{
             left: indicator.left,
             width: indicator.width,
