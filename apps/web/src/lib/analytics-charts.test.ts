@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { linePath, pieArcs, polylinePoints, scaleLinear } from './analytics-charts';
+import { linePath, pathLengthFromPoints, pieArcs, polylinePoints, scaleLinear, seriesLinePath } from './analytics-charts';
 
 describe('analytics-charts', () => {
   it('maps values linearly', () => {
@@ -17,6 +17,19 @@ describe('analytics-charts', () => {
     expect(path.startsWith('M')).toBe(true);
     expect(path.includes('L')).toBe(true);
     expect(polylinePoints(pts, 320, 140).split(' ').length).toBe(3);
+  });
+
+  it('builds a shared-scale line path and length', () => {
+    const pts = [
+      { visit: 0, value: 0 },
+      { visit: 2, value: 10 },
+      { visit: 5, value: 17 },
+    ];
+    const xScale = scaleLinear([0, 5], [36, 284]);
+    const yScale = scaleLinear([0, 17], [112, 12]);
+    const path = seriesLinePath(pts, xScale, yScale);
+    expect(path.startsWith('M36.00')).toBe(true);
+    expect(pathLengthFromPoints(pts, xScale, yScale)).toBeGreaterThan(100);
   });
 
   it('builds pie arcs from slices', () => {

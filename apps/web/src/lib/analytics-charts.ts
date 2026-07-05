@@ -69,6 +69,35 @@ export function linePath(
     .join(' ');
 }
 
+export function pathLengthFromPoints(
+  points: LineSeriesPoint[],
+  xScale: (value: number) => number,
+  yScale: (value: number) => number,
+): number {
+  if (points.length < 2) return 0;
+  let len = 0;
+  for (let i = 1; i < points.length; i++) {
+    const dx = xScale(points[i]!.visit) - xScale(points[i - 1]!.visit);
+    const dy = yScale(points[i]!.value) - yScale(points[i - 1]!.value);
+    len += Math.hypot(dx, dy);
+  }
+  return Math.max(1, len);
+}
+
+export function seriesLinePath(
+  points: LineSeriesPoint[],
+  xScale: (value: number) => number,
+  yScale: (value: number) => number,
+): string {
+  if (points.length < 2) return '';
+  return points
+    .map((p, idx) => {
+      const cmd = idx === 0 ? 'M' : 'L';
+      return `${cmd}${xScale(p.visit).toFixed(2)},${yScale(p.value).toFixed(2)}`;
+    })
+    .join(' ');
+}
+
 export function polylinePoints(
   points: LineSeriesPoint[],
   width: number,

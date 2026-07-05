@@ -299,7 +299,20 @@
   .oche-analytics-dot {
     opacity: 0;
     animation: oche-analytics-dot-in 0.35s var(--ease-spring) forwards;
-    animation-delay: calc(var(--line-i, 0) * 120ms + 900ms);
+    animation-delay: calc(var(--line-i, 0) * 120ms + 1320ms);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .oche-analytics-line {
+      animation: none;
+      stroke-dashoffset: 0 !important;
+    }
+
+    .oche-analytics-dot {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
   }
 
   .oche-analytics-pie-slice {

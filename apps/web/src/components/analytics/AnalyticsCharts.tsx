@@ -2,9 +2,9 @@ import { useMemo, type CSSProperties, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   DEFAULT_CHART_PAD,
-  estimatePathLength,
+  pathLengthFromPoints,
   pieArcs,
-  polylinePoints,
+  seriesLinePath,
   scaleLinear,
   type LineSeries,
   type PieSlice,
@@ -106,29 +106,11 @@ function ScoreRaceChart({
         ))}
 
         {active.map((s, i) => {
-          const d = polylinePoints(s.points, LINE_W, LINE_H, pad);
-          const pathD = s.points.length >= 2
-            ? s.points
-                .map((p, idx) => {
-                  const cmd = idx === 0 ? 'M' : 'L';
-                  return `${cmd}${xScale(p.visit).toFixed(2)},${yScale(p.value).toFixed(2)}`;
-                })
-                .join(' ')
-            : '';
-          const len = estimatePathLength(pathD);
+          const pathD = seriesLinePath(s.points, xScale, yScale);
+          const len = pathLengthFromPoints(s.points, xScale, yScale);
 
           return (
             <g key={s.playerId}>
-              <polyline
-                points={d}
-                fill="none"
-                stroke={s.color}
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="oche-analytics-line opacity-25"
-                style={{ ['--line-i' as string]: i }}
-              />
               <path
                 d={pathD}
                 fill="none"
