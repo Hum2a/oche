@@ -1,8 +1,8 @@
 import { players, scoreEvents, sessions, withPrincipal, type Db } from '@oche/db';
 import type { CreateSessionInput, PatchSessionInput, WsServerMessage } from '@oche/shared';
-import { and, desc, eq, inArray, lt, or } from 'drizzle-orm';
+import { and, desc, eq, inArray, lt, or, sql } from 'drizzle-orm';
 import { encodeCursor, type ListCursor } from '../lib/pagination.js';
-import { applyScoreChange } from '../lib/scores.js';
+import { applyScoreChange, SCORE_MAX, SCORE_MIN } from '../lib/scores.js';
 import { serializeSession, serializeSessionSummary } from '../lib/serialize.js';
 
 export async function listSessions(
@@ -118,28 +118,70 @@ export async function patchSession(
     }
 
     for (const change of input.scores ?? []) {
-      const [p] = await tx
-        .select()
-        .from(players)
-        .where(and(eq(players.id, change.playerId), eq(players.sessionId, sessionId)));
-      if (!p) continue;
+      if (change.set !== undefined) {
+        const [p] = await tx
+          .select()
+          .from(players)
+          .where(and(eq(players.id, change.playerId), eq(players.sessionId, sessionId)));
+        if (!p) continue;
 
-      const result = applyScoreChange(p.score, change);
-      if (!result.ok) return { error: result.error, status: 422 as const };
+        const result = applyScoreChange(p.score, change);
+        if (!result.ok) return { error: result.error, status: 422 as const };
+        if (result.delta === 0) continue;
 
-      if (result.delta === 0) continue;
+        await tx.update(players).set({ score: result.next }).where(eq(players.id, p.id));
+        await tx.insert(scoreEvents).values({
+          playerId: p.id,
+          delta: result.delta,
+          newScore: result.next,
+        });
+        broadcasts.push({
+          type: 'score',
+          playerId: p.id,
+          newScore: result.next,
+          delta: result.delta,
+        });
+        continue;
+      }
 
-      await tx.update(players).set({ score: result.next }).where(eq(players.id, p.id));
+      const delta = change.delta ?? 0;
+      if (delta === 0) continue;
+
+      const [updated] = await tx
+        .update(players)
+        .set({ score: sql`${players.score} + ${delta}` })
+        .where(
+          and(
+            eq(players.id, change.playerId),
+            eq(players.sessionId, sessionId),
+            sql`${players.score} + ${delta} >= ${SCORE_MIN}`,
+            sql`${players.score} + ${delta} <= ${SCORE_MAX}`,
+          ),
+        )
+        .returning({ id: players.id, score: players.score });
+
+      if (!updated) {
+        const [p] = await tx
+          .select()
+          .from(players)
+          .where(and(eq(players.id, change.playerId), eq(players.sessionId, sessionId)));
+        if (!p) continue;
+
+        const result = applyScoreChange(p.score, change);
+        if (!result.ok) return { error: result.error, status: 422 as const };
+        continue;
+      }
+
       await tx.insert(scoreEvents).values({
-        playerId: p.id,
-        delta: result.delta,
-        newScore: result.next,
+        playerId: updated.id,
+        delta,
+        newScore: updated.score,
       });
       broadcasts.push({
         type: 'score',
-        playerId: p.id,
-        newScore: result.next,
-        delta: result.delta,
+        playerId: updated.id,
+        newScore: updated.score,
+        delta,
       });
     }
 
