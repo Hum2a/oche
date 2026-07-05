@@ -12,8 +12,8 @@ export default defineConfig({
     include: [
       'packages/*/src/**/*.test.ts',
       'packages/*/tests/**/*.test.ts',
-      'apps/*/src/**/*.test.ts',
-      'apps/web/src/**/*.test.tsx',
+      'apps/api/src/**/*.test.ts',
+      'apps/web/src/**/*.test.{ts,tsx}',
       'tests/contracts/**/*.test.ts',
     ],
     environmentMatchGlobs: [['apps/web/**', 'jsdom']],
