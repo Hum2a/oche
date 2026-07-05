@@ -18,11 +18,11 @@ Hono API (Cloudflare Worker)
 
 ## Key decisions (see docs/adr)
 
-- **SPA over SSR** — the dashboard is an authenticated, highly interactive tool; a Vite SPA keeps the model simple and the bundle small. The README's perf section explains the SSR trade-offs.
-- **Neon + Hyperdrive over D1** — relational SQL is the role's signal; Hyperdrive gives pooling + caching from the edge for free; Neon branching gives clean staging/prod isolation.
-- **RLS everywhere** — defence-in-depth: even an application bug can't cross owner boundaries. The GUC model is the take-home stand-in; JWT (`auth.user_id()`) is the production form.
-- **SQLite Durable Object** — the idiomatic Cloudflare real-time primitive, free-tier eligible, with WebSocket hibernation so idle rooms cost nothing.
-- **Tailwind v4 + shadcn** — fast, accessible (Radix), brandable via one token layer.
+- **SPA over SSR** - the dashboard is an authenticated, highly interactive tool; a Vite SPA keeps the model simple and the bundle small. The README's perf section explains the SSR trade-offs.
+- **Neon + Hyperdrive over D1** - relational SQL is the role's signal; Hyperdrive gives pooling + caching from the edge for free; Neon branching gives clean staging/prod isolation.
+- **RLS everywhere** - defence-in-depth: even an application bug can't cross owner boundaries. The GUC model is the take-home stand-in; JWT (`auth.user_id()`) is the production form.
+- **SQLite Durable Object** - the idiomatic Cloudflare real-time primitive, free-tier eligible, with WebSocket hibernation so idle rooms cost nothing.
+- **Tailwind v4 + shadcn** - fast, accessible (Radix), brandable via one token layer.
 
 ## Data flow: a score edit
 

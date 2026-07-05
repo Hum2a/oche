@@ -1,4 +1,4 @@
-# 0003 — SQLite Durable Object for realtime
+# 0003 - SQLite Durable Object for realtime
 
 - **Status:** Accepted
 - **Date:** 2026-06

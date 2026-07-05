@@ -32,6 +32,10 @@ function formatDate(iso: string): string {
   });
 }
 
+export function formatScorecardDate(iso: string): string {
+  return formatDate(iso);
+}
+
 function scorecardHtml(session: Session, labels: ScorecardLabels): string {
   const playerNames = new Map(session.players.map((p) => [p.id, p.name]));
 
@@ -59,7 +63,7 @@ function scorecardHtml(session: Session, labels: ScorecardLabels): string {
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>${escapeHtml(session.title)} — ${escapeHtml(labels.title)}</title>
+  <title>${escapeHtml(session.title)} - ${escapeHtml(labels.title)}</title>
   <style>
     body { font-family: system-ui, sans-serif; margin: 2rem; color: #111; }
     h1 { margin: 0 0 0.25rem; font-size: 1.5rem; }

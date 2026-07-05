@@ -1,6 +1,6 @@
 # GitHub Release notes
 
-Creates a GitHub Release when a semver tag is pushed. Production deploy is handled separately by deploy-production.yml.
+# Creates a GitHub Release when a semver tag is pushed. Production deploy is handled separately by deploy-production.yml.
 
 name: GitHub Release
 

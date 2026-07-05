@@ -1,5 +1,5 @@
 /**
- * Oche — DB client + principal-scoped transaction helper.
+ * Oche - DB client + principal-scoped transaction helper.
  *
  * At runtime in the Worker, pass the Hyperdrive connection string.
  * For migrations/seed, pass a direct Neon URL.

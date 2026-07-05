@@ -1,4 +1,4 @@
-# 0007 — Media handling & transcoding
+# 0007 - Media handling & transcoding
 
 - **Status:** Accepted
 - **Date:** 2026-06

@@ -1,4 +1,4 @@
-# 0002 — Neon Postgres + Hyperdrive over D1
+# 0002 - Neon Postgres + Hyperdrive over D1
 
 - **Status:** Accepted
 - **Date:** 2026-06

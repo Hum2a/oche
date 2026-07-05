@@ -21,18 +21,18 @@ describe('session-cache', () => {
 
   it('stores and retrieves list payloads', async () => {
     const kv = mockKv();
-    await putCachedSessionList(kv as never, ownerId, 'start', 20, payload);
-    const hit = await getCachedSessionList(kv as never, ownerId, 'start', 20);
+    await putCachedSessionList(kv as never, ownerId, 'all', 'start', 20, payload);
+    const hit = await getCachedSessionList(kv as never, ownerId, 'all', 'start', 20);
     expect(hit).toEqual(payload);
   });
 
   it('invalidates cached lists after bump', async () => {
     const kv = mockKv();
-    await putCachedSessionList(kv as never, ownerId, 'start', 20, payload);
+    await putCachedSessionList(kv as never, ownerId, 'all', 'start', 20, payload);
     const before = await getListCacheVersion(kv as never, ownerId);
     await bumpSessionListCache(kv as never, ownerId);
     const after = await getListCacheVersion(kv as never, ownerId);
     expect(after).not.toBe(before);
-    expect(await getCachedSessionList(kv as never, ownerId, 'start', 20)).toBeNull();
+    expect(await getCachedSessionList(kv as never, ownerId, 'all', 'start', 20)).toBeNull();
   });
 });

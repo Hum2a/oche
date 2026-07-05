@@ -1,4 +1,4 @@
-# Staging deploy — main only (+ manual) to limit Cloudflare/Neon churn.
+# Staging deploy - main only (+ manual) to limit Cloudflare/Neon churn.
 name: Deploy staging
 
 on:

@@ -9,4 +9,4 @@ const art = `
  | (_) | (__| __ | _|
   \\___/ \\___|_||_|___|   game session dashboard`;
 console.log(green(art));
-if (ship) console.log(green('\n        ◎  bullseye — all checks green  ◎\n'));
+if (ship) console.log(green('\n        ◎  bullseye - all checks green  ◎\n'));

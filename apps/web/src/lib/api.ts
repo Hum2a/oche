@@ -23,13 +23,18 @@ async function req<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
-export type ListSessionsOptions = { cursor?: string; limit?: number };
+export type ListSessionsOptions = {
+  cursor?: string;
+  limit?: number;
+  status?: 'active' | 'completed';
+};
 
 export const api = {
   listSessions: (opts?: ListSessionsOptions) => {
     const params = new URLSearchParams();
     if (opts?.cursor) params.set('cursor', opts.cursor);
     if (opts?.limit) params.set('limit', String(opts.limit));
+    if (opts?.status) params.set('status', opts.status);
     const qs = params.toString();
     return req<{ data: SessionSummary[]; nextCursor: string | null }>(`/sessions${qs ? `?${qs}` : ''}`);
   },

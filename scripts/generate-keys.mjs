@@ -48,7 +48,7 @@ function readKeysFile() {
     const parsed = JSON.parse(readFileSync(keysPath, 'utf8'));
     if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed;
   } catch {
-    console.warn('  Warning: .oche-keys.json invalid — starting fresh.');
+    console.warn('  Warning: .oche-keys.json invalid - starting fresh.');
   }
   return {};
 }
@@ -112,7 +112,7 @@ function showKeys() {
   const entries = Object.entries(map);
   console.log('\n  Oche API keys (.oche-keys.json)\n');
   if (entries.length === 0) {
-    console.log('  (none — run npm run keys:generate)\n');
+    console.log('  (none - run npm run keys:generate)\n');
     console.log('  Built-in demo keys still work: demo-key-a, demo-key-b\n');
     return;
   }

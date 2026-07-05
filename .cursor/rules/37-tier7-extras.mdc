@@ -6,14 +6,14 @@ globs: "{apps/web,scripts}/**/*.{ts,tsx,mjs,html,json,svg}"
 
 ## PWA / offline read-only
 
-- **vite-plugin-pwa** in `apps/web/vite.config.ts` — Workbox `NetworkFirst` for GET `/sessions*`.
-- **React Query persistence** — `PersistQueryClientProvider` in `main.tsx`; keys `sessions` + `session` only.
-- **Offline banner** — `OfflineBanner` in `App.tsx`; hide upload/mutations when offline.
-- Mutations stay `networkMode: 'online'` — no offline score edits.
+- **vite-plugin-pwa** in `apps/web/vite.config.ts` - Workbox `NetworkFirst` for GET `/sessions*`.
+- **React Query persistence** - `PersistQueryClientProvider` in `main.tsx`; keys `sessions` + `session` only.
+- **Offline banner** - `OfflineBanner` in `App.tsx`; hide upload/mutations when offline.
+- Mutations stay `networkMode: 'online'` - no offline score edits.
 
 ## Scorecard export
 
-- `apps/web/src/lib/export-scorecard.ts` — print-ready HTML → browser Save as PDF.
+- `apps/web/src/lib/export-scorecard.ts` - print-ready HTML → browser Save as PDF.
 - Button on `SessionDetail` header only (history detail).
 
 ## i18n
@@ -24,7 +24,7 @@ globs: "{apps/web,scripts}/**/*.{ts,tsx,mjs,html,json,svg}"
 
 ## Analytics
 
-- Optional `VITE_PLAUSIBLE_DOMAIN` or `VITE_CF_WEB_ANALYTICS_TOKEN` — `initAnalytics()` in `main.tsx`.
+- Optional `VITE_PLAUSIBLE_DOMAIN` or `VITE_CF_WEB_ANALYTICS_TOKEN` - `initAnalytics()` in `main.tsx`.
 - No custom events with session IDs or PII.
 
 ## OpenAPI docs

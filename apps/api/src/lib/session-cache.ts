@@ -16,8 +16,8 @@ function versionKey(ownerId: string): string {
   return `sessions:ver:${ownerId}`;
 }
 
-function listKey(ownerId: string, ver: string, cursorKey: string, limit: number): string {
-  return `sessions:list:${ownerId}:${ver}:${cursorKey}:${limit}`;
+function listKey(ownerId: string, ver: string, statusKey: string, cursorKey: string, limit: number): string {
+  return `sessions:list:${ownerId}:${ver}:${statusKey}:${cursorKey}:${limit}`;
 }
 
 export async function getListCacheVersion(kv: KVNamespace, ownerId: string): Promise<string> {
@@ -36,12 +36,13 @@ export async function bumpSessionListCache(kv: KVNamespace, ownerId: string): Pr
 export async function getCachedSessionList(
   kv: KVNamespace,
   ownerId: string,
+  statusKey: string,
   cursorKey: string,
   limit: number,
 ): Promise<SessionListPayload | null> {
   try {
     const ver = await getListCacheVersion(kv, ownerId);
-    const raw = await kv.get(listKey(ownerId, ver, cursorKey, limit));
+    const raw = await kv.get(listKey(ownerId, ver, statusKey, cursorKey, limit));
     if (!raw) return null;
     return JSON.parse(raw) as SessionListPayload;
   } catch {
@@ -52,16 +53,17 @@ export async function getCachedSessionList(
 export async function putCachedSessionList(
   kv: KVNamespace,
   ownerId: string,
+  statusKey: string,
   cursorKey: string,
   limit: number,
   payload: SessionListPayload,
 ): Promise<void> {
   try {
     const ver = await getListCacheVersion(kv, ownerId);
-    await kv.put(listKey(ownerId, ver, cursorKey, limit), JSON.stringify(payload), {
+    await kv.put(listKey(ownerId, ver, statusKey, cursorKey, limit), JSON.stringify(payload), {
       expirationTtl: KV_LIST_TTL_SEC,
     });
   } catch {
-    /* KV cache is best-effort — never fail the API response */
+    /* KV cache is best-effort - never fail the API response */
   }
 }

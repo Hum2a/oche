@@ -1,4 +1,4 @@
-/** OpenAPI 3.1 document — kept in sync with @oche/shared Zod schemas. */
+/** OpenAPI 3.1 document - kept in sync with @oche/shared Zod schemas. */
 export const openApiDocument = {
   openapi: '3.1.0',
   info: {

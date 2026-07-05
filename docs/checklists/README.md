@@ -1,4 +1,4 @@
-# Oche — submission checklists
+# Oche - submission checklists
 
 Systematic checklists for the **501 Cloud Developer** homework and interview prep.
 
@@ -12,15 +12,15 @@ Work through in order before submitting or walking through the solution in an in
 | --- | ------------------------------------------------ | ---------------------------------------------------------------- |
 | 1   | [01-homework-rubric.md](./01-homework-rubric.md) | Every requirement from the technical task + job-spec signals     |
 | 2   | [02-pre-submission.md](./02-pre-submission.md)   | Manual verification: local, staging, production, CI, demo script |
-| 3   | [03-known-gaps.md](./03-known-gaps.md)           | Issues, oversights, README vs reality — fix or explain           |
-| 4   | [04-enhancements.md](./04-enhancements.md)       | Post-submission polish — checkbox backlog (Tiers 1–7)            |
+| 3   | [03-known-gaps.md](./03-known-gaps.md)           | Issues, oversights, README vs reality - fix or explain           |
+| 4   | [04-enhancements.md](./04-enhancements.md)       | Post-submission polish - checkbox backlog (Tiers 1–7)            |
 
 ## How to use
 
 1. Read [ROADMAP.md](../ROADMAP.md) for the big picture and sprint plan.
-2. Open **01-homework-rubric** — tick when verified (not just “implemented in code”).
+2. Open **01-homework-rubric** - tick when verified (not just “implemented in code”).
 3. Run **02-pre-submission** on your machine and staging URLs.
-4. Triage **03-known-gaps** — fix 🔴 or note for [INTERVIEW.md](../INTERVIEW.md).
+4. Triage **03-known-gaps** - fix 🔴 or note for [INTERVIEW.md](../INTERVIEW.md).
 5. Implement from **04-enhancements** / ROADMAP Tier 1 when ready to code.
 
 ## Quick commands
@@ -38,6 +38,6 @@ npm run deploy:staging     # migrate staging + API + Pages
 
 ## Related docs
 
-- [SUBMISSION.md](../../SUBMISSION.md) — one-page submission summary
-- [INTERVIEW.md](../INTERVIEW.md) — 90-second tour + likely extension questions
-- [README.md](../../README.md) — graded README sections (performance, media, scale, security)
+- [SUBMISSION.md](../../SUBMISSION.md) - one-page submission summary
+- [INTERVIEW.md](../INTERVIEW.md) - 90-second tour + likely extension questions
+- [README.md](../../README.md) - graded README sections (performance, media, scale, security)

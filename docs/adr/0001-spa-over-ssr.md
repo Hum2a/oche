@@ -1,4 +1,4 @@
-# 0001 — Vite SPA over SSR/Next
+# 0001 - Vite SPA over SSR/Next
 
 - **Status:** Accepted
 - **Date:** 2026-06

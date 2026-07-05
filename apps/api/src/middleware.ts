@@ -68,7 +68,7 @@ export const bodySizeLimit =
     await next();
   };
 
-/** Token bucket per IP — Durable Object when bound, in-memory fallback for tests. */
+/** Token bucket per IP - Durable Object when bound, in-memory fallback for tests. */
 export const rateLimit =
   (limit = 60, windowMs = 60_000): MiddlewareHandler<{ Bindings: Env }> =>
   async (c, next) => {

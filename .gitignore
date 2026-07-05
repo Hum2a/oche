@@ -1,5 +1,5 @@
 # =============================================================================
-# Oche — .gitignore
+# Oche - .gitignore
 # npm workspaces · Vite · Wrangler · Neon · Drizzle · Playwright · Vitest
 # =============================================================================
 
@@ -67,7 +67,7 @@ playwright/.cache/
 # --- Generated documentation ---
 docs/api/
 
-# --- Agent rule mirrors (source of truth: .cursor/rules — sync via npm run rules:sync) ---
+# --- Agent rule mirrors (source of truth: .cursor/rules - sync via npm run rules:sync) ---
 .claude/rules/
 .agents/rules/
 
@@ -97,7 +97,7 @@ temp/
 INTERVIEW-PREP.local.md
 *.local.md
 
-# --- Media pipeline (local FFmpeg / upload scratch — artifacts go to R2, not git) ---
+# --- Media pipeline (local FFmpeg / upload scratch - artifacts go to R2, not git) ---
 uploads/
 scratch/
 .transcode/
@@ -106,7 +106,7 @@ scratch/
 *.mov
 *.mkv
 *.m3u8
-# HLS transport-stream segments (not TypeScript — scoped to scratch dirs only)
+# HLS transport-stream segments (not TypeScript - scoped to scratch dirs only)
 .transcode/**/*.ts
 uploads/**/*.ts
 scratch/**/*.ts
@@ -124,7 +124,7 @@ $RECYCLE.BIN/
 *.msm
 *.msp
 
-# IDE — ignore personal settings; commit shared .vscode/extensions.json if added later
+# IDE - ignore personal settings; commit shared .vscode/extensions.json if added later
 .idea/
 *.iml
 .vscode/*

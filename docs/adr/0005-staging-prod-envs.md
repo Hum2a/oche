@@ -1,4 +1,4 @@
-# 0005 — Staging + production isolation
+# 0005 - Staging + production isolation
 
 - **Status:** Accepted
 - **Date:** 2026-06

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Oche release manager — semver git tags, monorepo version sync, CHANGELOG updates.
+ * Oche release manager - semver git tags, monorepo version sync, CHANGELOG updates.
  * Pushing a v* tag triggers deploy-production.yml on GitHub Actions.
  */
 import { spawnSync } from 'node:child_process';
@@ -146,14 +146,7 @@ function readRootVersion() {
 function getLatestTag() {
   let latest = runQuiet('git', ['tag', '-l', 'v*', '--sort=-v:refname']).split('\n')[0] ?? '';
   if (!latest) {
-    const remote = runQuiet('git', [
-      'ls-remote',
-      '--tags',
-      '--refs',
-      '--sort=-v:refname',
-      'origin',
-      'v*',
-    ]);
+    const remote = runQuiet('git', ['ls-remote', '--tags', '--refs', '--sort=-v:refname', 'origin', 'v*']);
     latest = remote.split('\n')[0]?.split('/').pop() ?? '';
   }
   return latest;
@@ -310,7 +303,7 @@ function updateChangelog(newTag, latestTag, commitChanges) {
   const text = readFileSync(CHANGELOG_FILE, 'utf8');
   const versionNumber = semverFromTag(newTag).replace(/-.*$/, '');
   const releaseDate = new Date().toISOString().slice(0, 10);
-  const header = `## [${versionNumber}] — ${releaseDate}`;
+  const header = `## [${versionNumber}] - ${releaseDate}`;
   const section = `${header}\n\n${commitChanges}\n`;
 
   const lines = text.split('\n');
@@ -327,7 +320,7 @@ function updateChangelog(newTag, latestTag, commitChanges) {
       continue;
     }
 
-    if (/^## \[/ .test(line)) {
+    if (/^## \[/.test(line)) {
       if (inUnreleased && !inserted) {
         out.push('');
         out.push(section.trimEnd());
@@ -366,7 +359,7 @@ function deleteExistingTag(tag) {
   const local = runQuiet('git', ['tag', '-l', tag]);
   if (!remote && !local) return;
 
-  console.log(`Tag ${tag} already exists — removing old tag`);
+  console.log(`Tag ${tag} already exists - removing old tag`);
   if (remote) run('git', ['push', '--delete', 'origin', tag], { allowFail: true, silent: true });
   if (local) run('git', ['tag', '-d', tag], { allowFail: true, silent: true });
 }
@@ -391,9 +384,7 @@ if (opts.showCurrent) {
   console.log(`Current commit:       ${currentCommit}`);
   console.log(`package.json version: ${readRootVersion()}`);
   console.log(
-    tagCommit === currentCommit
-      ? 'Status: Current commit is tagged'
-      : 'Status: Current commit is not tagged',
+    tagCommit === currentCommit ? 'Status: Current commit is tagged' : 'Status: Current commit is not tagged',
   );
   process.exit(0);
 }
@@ -422,7 +413,7 @@ const versionSemver = semverFromTag(newTag);
 const updateChangelogFile = !opts.name && existsSync(CHANGELOG_FILE);
 
 if (opts.dryRun) {
-  console.log('\nDry run — would release:');
+  console.log('\nDry run - would release:');
   console.log(`  Tag:              ${newTag}`);
   console.log(`  Version pins:     ${versionSemver}`);
   console.log(`  Update CHANGELOG: ${updateChangelogFile ? 'yes' : 'no'}`);
@@ -462,8 +453,7 @@ for (const file of filesToStage) {
   run('git', ['add', file], { silent: true });
 }
 
-const hasStagedChanges =
-  run('git', ['diff', '--cached', '--name-only'], { silent: true }).length > 0;
+const hasStagedChanges = run('git', ['diff', '--cached', '--name-only'], { silent: true }).length > 0;
 
 if (hasStagedChanges) {
   const commitMsg = changelogUpdated

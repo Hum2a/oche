@@ -1,5 +1,5 @@
 /**
- * RateLimiter — per-key token bucket in a Durable Object (one instance per client IP).
+ * RateLimiter - per-key token bucket in a Durable Object (one instance per client IP).
  * Replaces the in-memory Map so limits survive Worker isolates and colo restarts.
  */
 import type { DurableObjectState } from '@cloudflare/workers-types';

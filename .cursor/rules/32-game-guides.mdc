@@ -1,5 +1,5 @@
 ---
-description: Playful game-mode instructions — keep copy and UI in sync
+description: Playful game-mode instructions - keep copy and UI in sync
 globs: "apps/web/src/{content,components}/**/*,apps/web/src/routes/*.tsx,docs/GAME-GUIDES.md,packages/db/src/seed.ts"
 ---
 # Game guides (how to play)
@@ -12,7 +12,7 @@ All rules copy: **`apps/web/src/content/game-guides.ts`**
 
 Human index: **[docs/GAME-GUIDES.md](../../docs/GAME-GUIDES.md)**
 
-Do **not** duplicate long rules in components, README, or routes — import from `content/game-guides.ts`.
+Do **not** duplicate long rules in components, README, or routes - import from `content/game-guides.ts`.
 
 ## When to update
 
@@ -35,10 +35,10 @@ Resolve mode: `resolveGameId(session.title)` unless an explicit `gameType` field
 
 ## Copy style (501-facing)
 
-- **Playful, not silly** — one light venue joke per guide (`venueTip`); rules stay accurate.
+- **Playful, not silly** - one light venue joke per guide (`venueTip`); rules stay accurate.
 - Structure every guide: `objective` → numbered `steps` → `scoringHint` (Oche board) → `venueTip`.
 - Use plain English; explain busts, doubles, marks, lives where relevant.
-- No walls of text — 4–6 steps max.
+- No walls of text - 4–6 steps max.
 
 ## Adding a new `GameId`
 
@@ -52,4 +52,4 @@ Resolve mode: `resolveGameId(session.title)` unless an explicit `gameType` field
 
 - Hard-code rules strings in `Overview.tsx`, `SessionDetail.tsx`, or `CreateSession.tsx`.
 - Ship a new seed game title without checking `resolveGameId()` still maps correctly.
-- Remove `scoringHint` — interviewers should see how software maps to venue workflow.
+- Remove `scoringHint` - interviewers should see how software maps to venue workflow.

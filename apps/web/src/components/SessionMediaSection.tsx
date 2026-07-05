@@ -25,9 +25,7 @@ export function SessionMediaSection({ sessionId, hasVideo }: { sessionId: string
       <h2 id="session-media-heading" className="text-lg font-semibold">
         {t('media.sectionTitle')}
       </h2>
-      {!hasVideo ? (
-        <p className="text-sm text-[var(--color-muted)]">{t('media.noVideoYet')}</p>
-      ) : null}
+      {!hasVideo ? <p className="text-sm text-[var(--color-muted)]">{t('media.noVideoYet')}</p> : null}
 
       <MediaUpload
         accept="video/mp4,video/webm"

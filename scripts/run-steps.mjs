@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Run npm scripts in sequence (cross-platform — no shell && needed).
+ * Run npm scripts in sequence (cross-platform - no shell && needed).
  * Usage: node scripts/run-steps.mjs db:migrate db:force-rls db:seed
  */
 import { spawnSync } from 'node:child_process';

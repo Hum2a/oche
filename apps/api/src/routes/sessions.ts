@@ -35,11 +35,12 @@ sessions.use('*', async (c, next) => {
 
 sessions.get('/', async (c) => {
   const ownerId = c.get('ownerId');
-  const { limit, cursor } = parseListQuery(c.req.url);
+  const { limit, cursor, status } = parseListQuery(c.req.url);
   const cursorKey = cursor ? `${cursor.createdAt}:${cursor.id}` : 'start';
+  const statusKey = status ?? 'all';
 
   if (c.env.CACHE) {
-    const cached = await getCachedSessionList(c.env.CACHE, ownerId, cursorKey, limit);
+    const cached = await getCachedSessionList(c.env.CACHE, ownerId, statusKey, cursorKey, limit);
     if (cached) {
       c.header('Cache-Control', `private, max-age=${LIST_HTTP_MAX_AGE_SEC}`);
       c.header('X-Cache', 'HIT');
@@ -48,12 +49,12 @@ sessions.get('/', async (c) => {
   }
 
   const db = getDb(c.env);
-  const result = await listSessions(db, ownerId, { limit, cursor });
+  const result = await listSessions(db, ownerId, { limit, cursor, status });
   const origin = new URL(c.req.url).origin;
   const data = await Promise.all(result.data.map((s) => enrichSummary(origin, c.env, s)));
   const payload = { data, nextCursor: result.nextCursor };
 
-  if (c.env.CACHE) await putCachedSessionList(c.env.CACHE, ownerId, cursorKey, limit, payload);
+  if (c.env.CACHE) await putCachedSessionList(c.env.CACHE, ownerId, statusKey, cursorKey, limit, payload);
 
   c.header('Cache-Control', `private, max-age=${LIST_HTTP_MAX_AGE_SEC}`);
   c.header('X-Cache', 'MISS');

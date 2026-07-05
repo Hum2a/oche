@@ -1,4 +1,4 @@
-# 02 — Pre-submission verification
+# 02 - Pre-submission verification
 
 Run this checklist before sharing the repo or doing the live walkthrough. Tick when **you** have verified on a real environment, not just “tests pass locally once”.
 
@@ -12,7 +12,7 @@ Run this checklist before sharing the repo or doing the live walkthrough. Tick w
 | [ ] | `.env` filled      | `DATABASE_URL` (+ staging/prod URLs if deploying)                      |
 | [ ] | `.dev.vars` synced | `npm run setup:dev-vars:sync`                                          |
 | [ ] | DB ready           | `npm run db:prepare`                                                   |
-| [ ] | Doctor clean       | `npm run doctor` — no missing hyperdrive **placeholders** if deploying |
+| [ ] | Doctor clean       | `npm run doctor` - no missing hyperdrive **placeholders** if deploying |
 | [ ] | App runs           | `npm run dev` → web `:5173`, API `:8787`                               |
 | [ ] | Health             | `curl http://localhost:8787/health` → `{ "ok": true }`                 |
 
@@ -26,7 +26,10 @@ Run this checklist before sharing the repo or doing the live walkthrough. Tick w
 | [ ] | Increase a score          | UI updates; survives page reload                    |
 | [ ] | Second browser tab        | Score change appears in both tabs (WebSocket)       |
 | [ ] | Open `/history`           | Session list with dates / player counts             |
+| [ ] | History filters + search  | Refine by status/format; tagged cards visible       |
 | [ ] | Click a completed session | Detail page + video element plays (or loads poster) |
+| [ ] | Export scorecard          | Preview modal opens; print dialog works             |
+| [ ] | Venue A ↔ B switch        | Overlay transition; no error on stale session ID    |
 | [ ] | API auth                  | Request without `x-oche-owner` → 401                |
 
 ---
@@ -72,7 +75,7 @@ Run this checklist before sharing the repo or doing the live walkthrough. Tick w
 | [ ] | SPA talks to API        | No CORS errors in DevTools; sessions load                                              |
 | [ ] | Score edit on staging   | Same as local demo                                                                     |
 
-**Note:** Root `deploy:web:staging` does **not** run `build:web` — CI does; local deploy must build first.
+**Note:** Root `deploy:web:staging` does **not** run `build:web` - CI does; local deploy must build first.
 
 ---
 
@@ -96,18 +99,18 @@ Run this checklist before sharing the repo or doing the live walkthrough. Tick w
 | [ ] | `deploy-staging.yml`    | push `main` | Successful deploy      |
 | [ ] | `deploy-production.yml` | tag `v*`    | Optional until release |
 
-**CI gaps to check:** `ci.yml` runs `test:e2e` — ensure `DATABASE_URL` (or skip e2e in CI until secrets configured).
+**CI gaps to check:** `ci.yml` runs `test:e2e` - ensure `DATABASE_URL` (or skip e2e in CI until secrets configured).
 
 ---
 
 ## 8. Submission artefacts
 
-|     | Item                      | Location                                   |
-| --- | ------------------------- | ------------------------------------------ |
-| [ ] | Repo URL in SUBMISSION.md | [SUBMISSION.md](../../SUBMISSION.md) — primary hand-in doc |
-| [ ] | Live + staging URLs work  | README + SUBMISSION — smoke-test before sharing |
-| [ ] | Interview tour rehearsed  | [INTERVIEW.md](../INTERVIEW.md) — 90 s demo + README talk track |
-| [ ] | Decision trade-offs ready | Private notes in `INTERVIEW-PREP.local.md` (gitignored) |
+|     | Item                      | Location                                                        |
+| --- | ------------------------- | --------------------------------------------------------------- |
+| [ ] | Repo URL in SUBMISSION.md | [SUBMISSION.md](../../SUBMISSION.md) - primary hand-in doc      |
+| [ ] | Live + staging URLs work  | README + SUBMISSION - smoke-test before sharing                 |
+| [ ] | Interview tour rehearsed  | [INTERVIEW.md](../INTERVIEW.md) - 90 s demo + README talk track |
+| [ ] | Decision trade-offs ready | Private notes in `INTERVIEW-PREP.local.md` (gitignored)         |
 
 ---
 
@@ -116,7 +119,8 @@ Run this checklist before sharing the repo or doing the live walkthrough. Tick w
 |     | Beat                                     | Done |
 | --- | ---------------------------------------- | ---- |
 | [ ] | Live dashboard + score edit + second tab |      |
-| [ ] | History → session → video                |      |
+| [ ] | History filters → session → video + seek |      |
+| [ ] | Venue switch (A/B) + analytics charts    |      |
 | [ ] | Show RLS schema + `withPrincipal()`      |      |
 | [ ] | Run `npm run db:rls:check` or `test:rls` |      |
 | [ ] | Mention staging vs prod isolation        |      |

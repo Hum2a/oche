@@ -1,5 +1,5 @@
 /**
- * SessionRoom — SQLite-backed Durable Object (free-tier) with hibernatable WebSockets.
+ * SessionRoom - SQLite-backed Durable Object (free-tier) with hibernatable WebSockets.
  * One instance per session id. Broadcasts typed score/status messages; supports simulate mode.
  */
 import type { DurableObjectState } from '@cloudflare/workers-types';

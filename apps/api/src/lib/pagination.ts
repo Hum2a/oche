@@ -1,7 +1,15 @@
+import type { SessionStatus } from '@oche/shared';
+
 const DEFAULT_LIMIT = 20;
 const MAX_LIMIT = 50;
 
-export function parseListQuery(url: string): { limit: number; cursor: ListCursor | null } {
+export type ListStatusFilter = SessionStatus | null;
+
+export function parseListQuery(url: string): {
+  limit: number;
+  cursor: ListCursor | null;
+  status: ListStatusFilter;
+} {
   const params = new URL(url).searchParams;
   const limitRaw = Number(params.get('limit') ?? DEFAULT_LIMIT);
   const limit = Number.isFinite(limitRaw)
@@ -10,7 +18,11 @@ export function parseListQuery(url: string): { limit: number; cursor: ListCursor
 
   const cursorRaw = params.get('cursor');
   const cursor = cursorRaw ? decodeCursor(cursorRaw) : null;
-  return { limit, cursor };
+
+  const statusRaw = params.get('status');
+  const status: ListStatusFilter = statusRaw === 'active' || statusRaw === 'completed' ? statusRaw : null;
+
+  return { limit, cursor, status };
 }
 
 export type ListCursor = { createdAt: string; id: string };

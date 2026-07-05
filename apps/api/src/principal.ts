@@ -46,7 +46,7 @@ async function ownerFromApiKey(c: Context, db: Db | undefined, key: string): Pro
  * Order: Bearer JWT (or `?token=` for WebSockets) → `x-oche-owner` / `?key=` API key.
  * API keys may be built-in demo keys, env JSON map, or hashed rows in `api_keys`.
  *
- * PRODUCTION upgrade: Neon JWT + `auth.user_id()` RLS — see docs/AUTH.md.
+ * PRODUCTION upgrade: Neon JWT + `auth.user_id()` RLS - see docs/AUTH.md.
  */
 export async function resolvePrincipal<E extends { Bindings: Env }>(
   c: Context<E>,

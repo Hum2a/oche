@@ -2,7 +2,7 @@
   "name": "oche",
   "private": true,
   "version": "1.0.0",
-  "description": "Oche — Game Session Dashboard (501 Cloud Developer take-home). React SPA + Hono API + Neon Postgres (RLS) on Cloudflare.",
+  "description": "Oche - Game Session Dashboard (501 Cloud Developer take-home). React SPA + Hono API + Neon Postgres (RLS) on Cloudflare.",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -29,7 +29,8 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm run test:unit && npm run size",
+    "prose:check": "node scripts/prose-check.mjs",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run prose:check && npm run test:unit && npm run size",
     "test": "npm run test:unit",
     "test:unit": "vitest run",
     "test:unit:watch": "vitest",

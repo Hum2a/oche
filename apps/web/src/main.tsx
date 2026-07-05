@@ -4,7 +4,10 @@ import { lazy, Suspense } from 'react';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
+import { IntroGate } from '@/components/intro/IntroSplash';
+import { MotionBurstProvider } from '@/components/motion/MotionBurstContext';
 import { RouteSkeleton } from '@/components/motion/RouteSkeleton';
+import { LiveStatusProvider } from '@/lib/live-status';
 import App from './App';
 import './i18n';
 import './index.css';
@@ -95,7 +98,13 @@ createRoot(document.getElementById('root')!).render(
       }}
     >
       <AuthProvider>
-        <RouterProvider router={router} />
+        <LiveStatusProvider>
+          <MotionBurstProvider>
+            <IntroGate>
+              <RouterProvider router={router} />
+            </IntroGate>
+          </MotionBurstProvider>
+        </LiveStatusProvider>
       </AuthProvider>
     </PersistQueryClientProvider>
   </StrictMode>,

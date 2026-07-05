@@ -1,6 +1,6 @@
 /**
  * Load repo-root `.env` for drizzle-kit, seed, reset, and other CLI scripts.
- * npm does not inject `.env` automatically — this must run before reading process.env.
+ * npm does not inject `.env` automatically - this must run before reading process.env.
  */
 import { config } from 'dotenv';
 import { dirname, resolve } from 'node:path';

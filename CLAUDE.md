@@ -1,4 +1,4 @@
-# AGENTS.md — operating manual
+# AGENTS.md - operating manual
 
 **Project:** Oche, a Game Session Dashboard (501 Cloud Developer take-home).
 **Stack:** Vite+React SPA · Hono Worker API · Neon Postgres (RLS) via Hyperdrive · SQLite Durable Object websockets · R2 media · staging + production on Cloudflare.

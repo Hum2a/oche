@@ -24,4 +24,4 @@
 
 ## Screenshots / recordings
 
-<!-- Optional — UI changes welcome. -->
+<!-- Optional - UI changes welcome. -->

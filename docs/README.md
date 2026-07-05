@@ -13,8 +13,8 @@ Central index for the **501 Cloud Developer** take-home. Start here before imple
 | 5    | [checklists/03-known-gaps.md](./checklists/03-known-gaps.md)           | Fix or explain before interview                                  |
 | 6    | [checklists/04-enhancements.md](./checklists/04-enhancements.md)       | Full enhancement backlog (checkboxes)                            |
 
-**Submission one-pager:** [SUBMISSION.md](../SUBMISSION.md) — **start here for reviewers**  
-**Interview walkthrough:** [INTERVIEW.md](./INTERVIEW.md) — 90 s demo + graded README talk track
+**Submission one-pager:** [SUBMISSION.md](../SUBMISSION.md) - **start here for reviewers**  
+**Interview walkthrough:** [INTERVIEW.md](./INTERVIEW.md) - 90 s demo + graded README talk track
 
 ---
 
@@ -39,7 +39,7 @@ Central index for the **501 Cloud Developer** take-home. Start here before imple
 
 ## ADRs (`docs/adr/`)
 
-Architecture decision records — SPA vs SSR, Neon/Hyperdrive, Durable Objects, RLS, envs, styling, media, testing.
+Architecture decision records - SPA vs SSR, Neon/Hyperdrive, Durable Objects, RLS, envs, styling, media, testing.
 
 ## Diagrams (`docs/diagrams/`)
 
@@ -47,8 +47,8 @@ Architecture, data model, request/RLS flow, WebSocket flow, CI/CD.
 
 ## Build kit
 
-[docs/PROMPTS.md](./PROMPTS.md) — phased Cursor build prompts (reference only).
+[docs/PROMPTS.md](./PROMPTS.md) - phased Cursor build prompts (reference only).
 
 ## Agent rules
 
-`.cursor/rules/` — project conventions (mirrored via `npm run rules:sync`).
+`.cursor/rules/` - project conventions (mirrored via `npm run rules:sync`).

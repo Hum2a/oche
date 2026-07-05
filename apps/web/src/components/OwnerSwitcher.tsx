@@ -10,7 +10,7 @@ type OwnerSwitcherProps = {
 };
 
 export function OwnerSwitcher({ compact = false }: OwnerSwitcherProps) {
-  const { apiKey, switchVenue, ready } = useAuth();
+  const { apiKey, switchVenue, ready, switchingVenue } = useAuth();
   const uid = useId();
   const selectId = `venue-${uid}`;
   const tipId = `${selectId}-tip`;
@@ -22,11 +22,11 @@ export function OwnerSwitcher({ compact = false }: OwnerSwitcherProps) {
           Venue
         </label>
         <span className="hidden text-xs font-medium text-[var(--color-muted)] sm:inline">Venue</span>
-        <FieldTooltipIcon tipId={tipId} text={FIELD_TOOLTIPS.venueOwner} />
+        <FieldTooltipIcon tipId={tipId} text={FIELD_TOOLTIPS.venueOwner} align="end" />
         <select
           id={selectId}
           value={apiKey}
-          disabled={!ready}
+          disabled={!ready || switchingVenue}
           title={FIELD_TOOLTIPS.venueOwner}
           aria-describedby={tipId}
           onChange={(e) => void switchVenue(e.target.value)}
@@ -47,7 +47,7 @@ export function OwnerSwitcher({ compact = false }: OwnerSwitcherProps) {
       label="Venue"
       tooltip={FIELD_TOOLTIPS.venueOwner}
       value={apiKey}
-      disabled={!ready}
+      disabled={!ready || switchingVenue}
       onChange={(e) => void switchVenue(e.target.value)}
       className="w-[9.5rem] text-sm"
     >

@@ -1,5 +1,5 @@
 /**
- * Oche — Drizzle schema with Row-Level Security on EVERY table.
+ * Oche - Drizzle schema with Row-Level Security on EVERY table.
  *
  * Security model (take-home):
  *   - A least-privileged app role `oche_app` is used by the Worker. It is NOT a

@@ -20,7 +20,7 @@ if (!sourceVar || cmd.length === 0) {
 
 const databaseUrl = process.env[sourceVar];
 if (!databaseUrl) {
-  console.error(`${sourceVar} is not set — add it to .env (see .env.example).`);
+  console.error(`${sourceVar} is not set - add it to .env (see .env.example).`);
   process.exit(1);
 }
 

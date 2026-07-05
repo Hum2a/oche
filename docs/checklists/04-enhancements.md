@@ -1,4 +1,4 @@
-# 04 — Enhancements backlog
+# 04 - Enhancements backlog
 
 Prioritised ideas to refine the site **after** core homework criteria and staging deploy are green. Grouped for interview “extend it” questions.
 
@@ -6,7 +6,7 @@ Legend: **Impact** (interviewer signal) · **Effort** (S/M/L)
 
 ---
 
-## Tier 1 — High impact, homework-aligned (do first)
+## Tier 1 - High impact, homework-aligned (do first)
 
 |     | Enhancement                                     | Impact                     | Effort | Notes                   |
 | --- | ----------------------------------------------- | -------------------------- | ------ | ----------------------- |
@@ -19,7 +19,7 @@ Legend: **Impact** (interviewer signal) · **Effort** (S/M/L)
 
 ---
 
-## Tier 2 — UX & dashboard polish
+## Tier 2 - UX & dashboard polish
 
 |     | Enhancement                          | Impact                | Effort | Notes                            |
 | --- | ------------------------------------ | --------------------- | ------ | -------------------------------- |
@@ -34,7 +34,7 @@ Legend: **Impact** (interviewer signal) · **Effort** (S/M/L)
 
 ---
 
-## Tier 3 — Media (role-specific signal)
+## Tier 3 - Media (role-specific signal)
 
 |     | Enhancement                             | Impact                | Effort | Notes                                 |
 | --- | --------------------------------------- | --------------------- | ------ | ------------------------------------- |
@@ -47,7 +47,7 @@ Legend: **Impact** (interviewer signal) · **Effort** (S/M/L)
 
 ---
 
-## Tier 4 — Auth & multi-tenant (interview “extend it”)
+## Tier 4 - Auth & multi-tenant (interview “extend it”)
 
 |     | Enhancement                              | Impact          | Effort | Notes                                              |
 | --- | ---------------------------------------- | --------------- | ------ | -------------------------------------------------- |
@@ -58,7 +58,7 @@ Legend: **Impact** (interviewer signal) · **Effort** (S/M/L)
 
 ---
 
-## Tier 5 — Scale & reliability
+## Tier 5 - Scale & reliability
 
 |     | Enhancement                    | Impact                    | Effort | Notes                                |
 | --- | ------------------------------ | ------------------------- | ------ | ------------------------------------ |
@@ -71,7 +71,7 @@ Legend: **Impact** (interviewer signal) · **Effort** (S/M/L)
 
 ---
 
-## Tier 6 — Quality & DX
+## Tier 6 - Quality & DX
 
 |     | Enhancement                   | Impact          | Effort | Notes                                            |
 | --- | ----------------------------- | --------------- | ------ | ------------------------------------------------ |
@@ -84,7 +84,7 @@ Legend: **Impact** (interviewer signal) · **Effort** (S/M/L)
 
 ---
 
-## Tier 7 — Nice extras (time permitting)
+## Tier 7 - Nice extras (time permitting)
 
 |     | Enhancement                    | Notes                                          |
 | --- | ------------------------------ | ---------------------------------------------- |
@@ -93,6 +93,30 @@ Legend: **Impact** (interviewer signal) · **Effort** (S/M/L)
 | [x] | i18n (EN first)                | i18next + en.json; guides/tooltips deferred    |
 | [x] | Analytics (privacy-preserving) | Plausible / CF Web Analytics via VITE_*        |
 | [x] | OpenAPI Swagger UI at `/docs`  | Redoc + export:openapi → public/openapi.json   |
+
+---
+
+## Tier 8 - Submission polish (operator UX)
+
+|     | Enhancement                            | Notes                                                 |
+| --- | -------------------------------------- | ----------------------------------------------------- |
+| [x] | Post-session completion panel          | `SessionCompletePanel` - history + export             |
+| [x] | History `?status=completed` filter     | API + UI toggle include active                        |
+| [x] | Share board deep link                  | `/?session=` + `ShareSessionButton`                   |
+| [x] | Keyboard scoring shortcuts             | `useScoreKeyboard` + help overlay                     |
+| [x] | Undo last visit (append-only)          | `score-undo.ts` - inverse delta PATCH                 |
+| [x] | History title search                   | Client-side filter on virtualised list                |
+| [x] | Live + final analytics charts          | SVG line/pie/bar in `AnalyticsCharts`                 |
+| [x] | Timeline → video proportional seek     | `SessionVideo` ref + clickable `ScoreTimeline`        |
+| [x] | i18n sweep (overview/history/UI)       | `en.json` keys for operator-facing copy               |
+| [x] | History filter panel                   | Status, format, video, players, dates, sort + search  |
+| [x] | History session cards (tags/gradients) | `HistorySessionCard.tsx` - game-format accents        |
+| [x] | Scorecard preview modal                | `ScorecardPreviewModal` - portal, no clipped overlay  |
+| [x] | Session detail back navigation         | `navigate(-1)` with `/history` fallback               |
+| [x] | Venue switch transition                | Overlay + cache reset + owner-scoped query keys       |
+| [x] | Analytics race chart fix               | `seriesLinePath` - aligned ghost/animated paths       |
+| [x] | Rich analytics seed                    | 85 scripted interleaved score events in `seed.ts`     |
+| [x] | Local JWT / venue switch dev vars      | `setup:dev-vars:sync`, API-key fallback in `auth.tsx` |
 
 ---
 
@@ -105,7 +129,7 @@ Tier 1 all · Tier 2 “End session” + session ID · Complete [02-pre-submissi
 Tier 2 picker + score timeline · Tier 3 seed photos + srcset · Rehearse [INTERVIEW.md](../INTERVIEW.md)
 
 **Sprint C (if they ask to extend live)**  
-Pick one from Tier 4 + one from Tier 5 — JWT auth and DO rate limit are strong answers.
+Pick one from Tier 4 + one from Tier 5 - JWT auth and DO rate limit are strong answers.
 
 ---
 

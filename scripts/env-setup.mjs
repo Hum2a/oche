@@ -132,7 +132,7 @@ function run(target, action) {
 
   if (action === 'init') {
     if (existsSync(spec.dest)) {
-      console.log(`  ${spec.label} already exists — skipped init (use merge to add new keys).`);
+      console.log(`  ${spec.label} already exists - skipped init (use merge to add new keys).`);
       return;
     }
     copyFileSync(spec.example, spec.dest);
@@ -149,7 +149,7 @@ function run(target, action) {
     const destContent = readFileSync(spec.dest, 'utf8');
     const { content, added } = mergeEnvContent(exampleContent, destContent);
     if (added === 0) {
-      console.log(`  ${spec.label} is up to date — no new keys from example.`);
+      console.log(`  ${spec.label} is up to date - no new keys from example.`);
       return;
     }
     writeFileSync(spec.dest, content, 'utf8');
@@ -178,7 +178,7 @@ function run(target, action) {
     console.log(
       synced.length
         ? `  Synced ${synced.join(', ')} from .env → ${spec.label}.`
-        : `  ${spec.label} unchanged — set values in .env first.`,
+        : `  ${spec.label} unchanged - set values in .env first.`,
     );
   }
 }

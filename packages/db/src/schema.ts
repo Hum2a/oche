@@ -1,5 +1,5 @@
 /**
- * Oche — Drizzle schema with Row-Level Security on EVERY table.
+ * Oche - Drizzle schema with Row-Level Security on EVERY table.
  *
  * Security model (take-home):
  *   - A least-privileged app role `oche_app` is used by the Worker. It is NOT a
@@ -105,7 +105,7 @@ export const scoreEvents = pgTable(
   },
 ).enableRLS();
 
-/** Hashed venue API keys — lookup via `app.api_key_hash` GUC (see resolveApiKeyOwner). */
+/** Hashed venue API keys - lookup via `app.api_key_hash` GUC (see resolveApiKeyOwner). */
 export const apiKeys = pgTable(
   'api_keys',
   {

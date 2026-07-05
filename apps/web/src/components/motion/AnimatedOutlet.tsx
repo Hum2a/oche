@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { getMotionTier, shouldAnimateMotion } from '@/lib/motion-effects';
 import { navRouteIndex, slideEnterClass } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 
@@ -10,11 +11,14 @@ export function AnimatedOutlet() {
   const prevIndex = useRef(navRouteIndex(location.pathname));
 
   const currentIndex = navRouteIndex(location.pathname);
-  let enterClass = slideEnterClass(prevIndex.current, currentIndex);
+  const spring = shouldAnimateMotion(getMotionTier()) && getMotionTier() === 'arcade';
+  let enterClass = slideEnterClass(prevIndex.current, currentIndex, spring);
 
   if (currentIndex === prevIndex.current && location.pathname !== prevPath.current) {
     enterClass =
-      location.pathname.length >= prevPath.current.length ? 'oche-enter-forward' : 'oche-enter-back';
+      location.pathname.length >= prevPath.current.length
+        ? slideEnterClass(prevIndex.current, currentIndex + 1, spring)
+        : slideEnterClass(currentIndex + 1, prevIndex.current, spring);
   }
 
   prevIndex.current = currentIndex;

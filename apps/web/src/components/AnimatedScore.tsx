@@ -9,7 +9,7 @@ type AnimatedScoreProps = {
   'aria-label'?: string;
 };
 
-/** Odometer-style score with digit scroll — uses @number-flow/react (respects reduced motion). */
+/** Odometer-style score with digit scroll - uses @number-flow/react (respects reduced motion). */
 export function AnimatedScore({ value, className, 'aria-label': ariaLabel }: AnimatedScoreProps) {
   return (
     <span

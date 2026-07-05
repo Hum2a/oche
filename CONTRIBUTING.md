@@ -1,11 +1,11 @@
 # Contributing to Oche
 
-Thank you for your interest in this project. Oche is a **501 Cloud Developer take-home** — contributions are welcome for learning and portfolio polish, but there is no formal release cadence.
+Thank you for your interest in this project. Oche is a **501 Cloud Developer take-home** - contributions are welcome for learning and portfolio polish, but there is no formal release cadence.
 
 ## Before you start
 
 1. Read [README.md](README.md) and run the [quick start](README.md#quick-start).
-2. Skim [ARCHITECTURE.md](ARCHITECTURE.md) and [docs/RLS.md](docs/RLS.md) — every DB call must go through `withPrincipal()`.
+2. Skim [ARCHITECTURE.md](ARCHITECTURE.md) and [docs/RLS.md](docs/RLS.md) - every DB call must go through `withPrincipal()`.
 3. Check [docs/ROADMAP.md](docs/ROADMAP.md) so you know what is in scope.
 
 ## Development workflow
@@ -33,7 +33,7 @@ npm run check          # required before PR
 
 | Branch    | Purpose                                                    |
 | --------- | ---------------------------------------------------------- |
-| `main`    | Default branch — **full CI**, staging deploy, release prep |
+| `main`    | Default branch - **full CI**, staging deploy, release prep |
 | Tags `v*` | Production deploy (manual approval via GitHub Environment) |
 
 **Cost note:** Heavy workflows (CI, CodeQL, staging deploy) run on **`main` only**, not on every feature branch. Open PRs to `main` get a lightweight **dependency review** only.
@@ -58,11 +58,11 @@ chore(deps): bump wrangler
 
 ## Code standards
 
-- **TypeScript** strict — no `any` without justification.
+- **TypeScript** strict - no `any` without justification.
 - **Zod `.strict()`** on all API inputs.
-- **No secrets** in git — use `.env` / Wrangler secrets (see [.env.example](.env.example)).
-- **Tests** — add or update unit tests for behaviour you change; see [.cursor/rules/80-testing.mdc](.cursor/rules/80-testing.mdc).
-- **Accessibility** — form fields use `TextField` / `FileField` with tooltips; see [docs/FIELD-TOOLTIPS.md](docs/FIELD-TOOLTIPS.md).
+- **No secrets** in git - use `.env` / Wrangler secrets (see [.env.example](.env.example)).
+- **Tests** - add or update unit tests for behaviour you change; see [.cursor/rules/80-testing.mdc](.cursor/rules/80-testing.mdc).
+- **Accessibility** - form fields use `TextField` / `FileField` with tooltips; see [docs/FIELD-TOOLTIPS.md](docs/FIELD-TOOLTIPS.md).
 
 Agent-facing rules live in [`.cursor/rules/`](.cursor/rules/) (synced to `.claude/rules` via `npm run rules:sync`).
 
@@ -70,7 +70,7 @@ Agent-facing rules live in [`.cursor/rules/`](.cursor/rules/) (synced to `.claud
 
 - **Bugs:** [bug report template](.github/ISSUE_TEMPLATE/bug_report.yml)
 - **Features:** [feature request template](.github/ISSUE_TEMPLATE/feature_request.yml)
-- **Security:** [SECURITY.md](SECURITY.md) — private advisory, not a public issue
+- **Security:** [SECURITY.md](SECURITY.md) - private advisory, not a public issue
 
 ## License
 

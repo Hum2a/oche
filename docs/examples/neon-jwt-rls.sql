@@ -1,4 +1,4 @@
--- Example: Neon JWT RLS policies (NOT applied in take-home — reference for interview).
+-- Example: Neon JWT RLS policies (NOT applied in take-home - reference for interview).
 -- Requires Neon RLS enabled and JWT forwarded on the connection.
 -- See docs/AUTH.md and docs/RLS.md.
 

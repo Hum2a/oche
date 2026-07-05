@@ -8,13 +8,13 @@ Every **text input**, **select**, **textarea**, and **file picker** in the SPA m
 
 ## Non-negotiables
 
-1. **Never raw `<input>` / `<select>` / `<textarea>`** in routes or feature components — use `TextField`, `SelectField`, or `FileField` from `@/components/ui/form-fields`, or `MediaUpload` with a required `tooltip` prop.
-2. **`tooltip` is required** (TypeScript-enforced on form field components) — short, plain-English guidance for venue staff.
+1. **Never raw `<input>` / `<select>` / `<textarea>`** in routes or feature components - use `TextField`, `SelectField`, or `FileField` from `@/components/ui/form-fields`, or `MediaUpload` with a required `tooltip` prop.
+2. **`tooltip` is required** (TypeScript-enforced on form field components) - short, plain-English guidance for venue staff.
 3. **Triple exposure** (all three):
    - Native `title` on the control (hover fallback)
    - `aria-describedby` → tooltip element id (screen readers)
-   - Visible **?** control (`FieldTooltipIcon`) beside the label — bubble shows on **? hover/focus only**, not when the field is focused
-4. **Copy lives in** `apps/web/src/content/field-tooltips.ts` — add new keys there; do not inline long tooltip strings in JSX.
+   - Visible **?** control (`FieldTooltipIcon`) beside the label - bubble shows on **? hover/focus only**, not when the field is focused
+4. **Copy lives in** `apps/web/src/content/field-tooltips.ts` - add new keys there; do not inline long tooltip strings in JSX.
 
 ## Components
 
@@ -22,7 +22,7 @@ Every **text input**, **select**, **textarea**, and **file picker** in the SPA m
 | --------- | ------- |
 | `TextField` | `type="text"`, email, number, etc. |
 | `SelectField` | `<select>` dropdowns |
-| `FileField` | Visible file inputs — hidden `<input type="file">` + outline **Choose file** button (same affordance as `MediaUpload`) |
+| `FileField` | Visible file inputs - hidden `<input type="file">` + outline **Choose file** button (same affordance as `MediaUpload`) |
 | `MediaUpload` | Hidden file input + upload UX |
 | `FieldTooltipIcon` | Custom labels (only if wrapping a control manually) |
 
@@ -46,9 +46,9 @@ import { FIELD_TOOLTIPS } from '@/content/field-tooltips';
 ## Don't
 
 - Use placeholder text as the only help (placeholders ≠ tooltips).
-- Ship a bare native file input in the UI — always use the hidden input + visible button pattern.
+- Ship a bare native file input in the UI - always use the hidden input + visible button pattern.
 - Ship `title=""` or omit `aria-describedby`.
-- Add `@radix-ui/react-tooltip` unless explicitly requested — use shared `form-fields` pattern.
+- Add `@radix-ui/react-tooltip` unless explicitly requested - use shared `form-fields` pattern.
 
 ## Docs
 

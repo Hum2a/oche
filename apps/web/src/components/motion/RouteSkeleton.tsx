@@ -5,7 +5,11 @@ import {
   SessionOverviewSkeleton,
 } from '@/components/ui/skeleton';
 
-/** Route-aware Suspense fallback — skeleton matches destination layout. */
+function ShimmerBlock({ className }: { className: string }) {
+  return <div className={`oche-shimmer rounded-md bg-[var(--color-line)] ${className}`} aria-hidden />;
+}
+
+/** Route-aware Suspense fallback - skeleton matches destination layout. */
 export function RouteSkeleton() {
   const { pathname } = useLocation();
 
@@ -28,12 +32,12 @@ export function RouteSkeleton() {
   if (pathname.startsWith('/sessions/new')) {
     return (
       <div className="oche-enter-fade oche-enter-up mx-auto max-w-lg grid gap-4 py-2">
-        <div className="h-8 w-48 animate-pulse rounded-md bg-[var(--color-line)]" aria-hidden />
-        <div className="h-4 w-full max-w-sm animate-pulse rounded-md bg-[var(--color-line)]" aria-hidden />
-        <div className="h-10 animate-pulse rounded-md bg-[var(--color-line)]" aria-hidden />
+        <ShimmerBlock className="h-8 w-48" />
+        <ShimmerBlock className="h-4 w-full max-w-sm" />
+        <ShimmerBlock className="h-10" />
         <div className="grid gap-2">
-          <div className="h-24 animate-pulse rounded-md bg-[var(--color-line)]" aria-hidden />
-          <div className="h-24 animate-pulse rounded-md bg-[var(--color-line)]" aria-hidden />
+          <ShimmerBlock className="h-24" />
+          <ShimmerBlock className="h-24" />
         </div>
       </div>
     );

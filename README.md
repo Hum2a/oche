@@ -1,10 +1,10 @@
-# Oche — Game Session Dashboard
+# Oche - Game Session Dashboard
 
 A live scoreboard for competitive-socialising sessions (darts, golf, and friends): see players and scores update in real time, edit scores, browse past matches, and watch the game video.
 
-Built for the **501 Entertainment Cloud Developer** take-home — the same domain as the **501 Hub** (venue-facing live games + match history). Stack choices favour edge latency, secure multi-tenant data, and practical media handling.
+Built for the **501 Entertainment Cloud Developer** take-home - the same domain as the **501 Hub** (venue-facing live games + match history). Stack choices favour edge latency, secure multi-tenant data, and practical media handling.
 
-**Submitting?** Start with [SUBMISSION.md](SUBMISSION.md) — one-page coverage of the brief, live URLs, and graded README pointers.
+**Submitting?** Start with [SUBMISSION.md](SUBMISSION.md) - one-page coverage of the brief, live URLs, and graded README pointers.
 
 [![CI](https://github.com/humza-butt/oche/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/humza-butt/oche/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/humza-butt/oche/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/humza-butt/oche/actions/workflows/codeql.yml)
@@ -27,12 +27,12 @@ Vite + React 19 SPA (TanStack Query, Tailwind v4 + shadcn) · Hono on Cloudflare
 
 ## Quick start
 
-Works on **macOS, Linux, and Windows** (PowerShell). No `cp` or `psql` required — use the npm scripts.
+Works on **macOS, Linux, and Windows** (PowerShell). No `cp` or `psql` required - use the npm scripts.
 
 ```bash
 npm run setup                  # install + .env / .dev.vars templates
 # Fill DATABASE_URL (+ DATABASE_URL_STAGING for deploy) in .env, then:
-npm run setup:dev-vars:sync    # sync secrets into apps/api/.dev.vars
+npm run setup:dev-vars:sync    # sync secrets into apps/api/.dev.vars (JWT + media signing for local venue switch)
 npm run db:prepare             # migrate + force-rls + seed (one command)
 npm run dev                    # web :5173 + api :8787
 npm run check                  # typecheck + lint + unit tests + bundle budget
@@ -67,7 +67,7 @@ Venue operators expect instant score feedback and smooth scrolling through long 
 
 ## Efficient handling of images & video
 
-Game photos and session video are served from **R2** on Cloudflare’s CDN (zero egress fees on R2). Objects use immutable hashed keys and long cache lifetimes where public. Player photos use responsive **`srcset`**; private uploads use **signed, short-lived URLs**. Video is **MP4 with HTTP byte-range** so seeking does not download the whole file — poster frame and metadata-only preload first. The schema supports **HLS** (`hls_url`); an offline **FFmpeg** script (`npm run media:transcode`) demonstrates transcoding without running paid Container workers in the take-home. Upload from the UI validates mime type and size.
+Game photos and session video are served from **R2** on Cloudflare’s CDN (zero egress fees on R2). Objects use immutable hashed keys and long cache lifetimes where public. Player photos use responsive **`srcset`**; private uploads use **signed, short-lived URLs**. Video is **MP4 with HTTP byte-range** so seeking does not download the whole file - poster frame and metadata-only preload first. The schema supports **HLS** (`hls_url`); an offline **FFmpeg** script (`npm run media:transcode`) demonstrates transcoding without running paid Container workers in the take-home. Upload from the UI validates mime type and size.
 
 ## What I'd do differently at scale
 
@@ -75,16 +75,16 @@ At demo scale the current design is sufficient; at **501’s venue volume** I wo
 
 ## Security concerns & production mitigations
 
-501 systems handle player data across **40+ countries** — the design assumes mistakes in application code and enforces isolation in the database.
+501 systems handle player data across **40+ countries** - the design assumes mistakes in application code and enforces isolation in the database.
 
-- **Input validation** — Zod `.strict()` on every body; unknown keys rejected.
-- **Row-Level Security** — every table RLS-enabled **and forced**; the app connects as a `NOBYPASSRLS` role; access keyed on a transaction-scoped `app.current_owner`, so a forgotten `WHERE` cannot leak another venue’s data. `score_events` is append-only. _(Take-home: GUC from API key header. Production: JWT → Neon `authenticatedRole` + `authUid()`.)_ See [docs/RLS.md](docs/RLS.md).
-- **SQL injection** — parameterised Drizzle queries only.
-- **XSS** — React escaping + strict CSP; **CORS** allowlisted per environment.
-- **Media** — signed, expiring URLs; strict mime/size validation on upload.
-- **PII / GDPR** — player names and photos are personal data: minimisation, retention limits, erasure path. Staging data is disposable and never seeded from production.
-- **Secrets & isolation** — Wrangler secrets per environment; staging and production fully isolated (Neon branch, Worker env, R2 bucket each).
-- **Production hardening** — real auth + RBAC, WAF, secret rotation, monitoring/alerting, backups, least-privilege Cloudflare tokens, dependency scanning. See [SECURITY.md](SECURITY.md) and [docs/AUTH.md](docs/AUTH.md).
+- **Input validation** - Zod `.strict()` on every body; unknown keys rejected.
+- **Row-Level Security** - every table RLS-enabled **and forced**; the app connects as a `NOBYPASSRLS` role; access keyed on a transaction-scoped `app.current_owner`, so a forgotten `WHERE` cannot leak another venue’s data. `score_events` is append-only. _(Take-home: GUC from API key header. Production: JWT → Neon `authenticatedRole` + `authUid()`.)_ See [docs/RLS.md](docs/RLS.md).
+- **SQL injection** - parameterised Drizzle queries only.
+- **XSS** - React escaping + strict CSP; **CORS** allowlisted per environment.
+- **Media** - signed, expiring URLs; strict mime/size validation on upload.
+- **PII / GDPR** - player names and photos are personal data: minimisation, retention limits, erasure path. Staging data is disposable and never seeded from production.
+- **Secrets & isolation** - Wrangler secrets per environment; staging and production fully isolated (Neon branch, Worker env, R2 bucket each).
+- **Production hardening** - real auth + RBAC, WAF, secret rotation, monitoring/alerting, backups, least-privilege Cloudflare tokens, dependency scanning. See [SECURITY.md](SECURITY.md) and [docs/AUTH.md](docs/AUTH.md).
 
 ---
 

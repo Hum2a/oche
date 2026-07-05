@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils';
 type ScoreStepButtonProps = {
   direction: 'up' | 'down';
   label: string;
-  onClick: () => void;
+  onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
 };
 
 /** +/- score control with accent press feedback. */

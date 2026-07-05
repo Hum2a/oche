@@ -8,9 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const rootPkgPath = join(repoRoot, 'package.json');
-const version =
-  process.env.VERSION_SEMVER ||
-  JSON.parse(readFileSync(rootPkgPath, 'utf8')).version;
+const version = process.env.VERSION_SEMVER || JSON.parse(readFileSync(rootPkgPath, 'utf8')).version;
 
 const packageJsonPaths = [
   'package.json',

@@ -5,7 +5,7 @@ flowchart TB
   subgraph Client
     SPA["React SPA<br/>(Cloudflare Pages)"]
   end
-  subgraph Edge["Cloudflare Worker — Hono API"]
+  subgraph Edge["Cloudflare Worker - Hono API"]
     MW["Validation · CORS · headers · rate limit"]
     PR["Resolve principal"]
     TX["withPrincipal() transaction<br/>SET LOCAL app.current_owner"]

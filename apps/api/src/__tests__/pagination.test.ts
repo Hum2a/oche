@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { decodeCursor, encodeCursor } from '../lib/pagination.js';
+import { decodeCursor, encodeCursor, parseListQuery } from '../lib/pagination.js';
 
 describe('pagination cursor', () => {
   it('round-trips a cursor', () => {
@@ -10,5 +10,11 @@ describe('pagination cursor', () => {
 
   it('returns null for invalid cursor', () => {
     expect(decodeCursor('not-valid')).toBeNull();
+  });
+
+  it('parses optional status filter', () => {
+    const q = parseListQuery('http://localhost/sessions?status=completed&limit=10');
+    expect(q.status).toBe('completed');
+    expect(q.limit).toBe(10);
   });
 });
