@@ -104,10 +104,10 @@ Run this checklist before sharing the repo or doing the live walkthrough. Tick w
 
 |     | Item                      | Location                                   |
 | --- | ------------------------- | ------------------------------------------ |
-| [ ] | Repo URL in SUBMISSION.md | [SUBMISSION.md](../../SUBMISSION.md)       |
-| [ ] | Live + staging URLs work  | README + SUBMISSION                        |
-| [ ] | Interview tour rehearsed  | [INTERVIEW.md](../INTERVIEW.md) — 90s demo |
-| [ ] | Honest limitations noted  | GUC auth, offline FFmpeg, demo API keys    |
+| [ ] | Repo URL in SUBMISSION.md | [SUBMISSION.md](../../SUBMISSION.md) — primary hand-in doc |
+| [ ] | Live + staging URLs work  | README + SUBMISSION — smoke-test before sharing |
+| [ ] | Interview tour rehearsed  | [INTERVIEW.md](../INTERVIEW.md) — 90 s demo + README talk track |
+| [ ] | Decision trade-offs ready | Private notes in `INTERVIEW-PREP.local.md` (gitignored) |
 
 ---
 

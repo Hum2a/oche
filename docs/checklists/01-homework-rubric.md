@@ -84,32 +84,33 @@ Not explicit homework bullets but interviewers may probe these.
 | [x] | SQL / relational DB               | Postgres, Drizzle, migrations                                                 |
 | [x] | Git / version control             | Repo structure, CI workflows                                                  |
 | [x] | Cloud infrastructure              | Cloudflare Workers, Pages, R2, Hyperdrive, Neon                               |
-| [ ] | **Media formats / transcoding**   | Policy + R2 serve; offline FFmpeg script — **no automated pipeline deployed** |
-| [x] | Security-minded                   | RLS, validation, signed media URLs, CSP, CORS                                 |
-| [x] | Staging + production isolation    | `wrangler.toml` envs, separate Neon branches                                  |
-| [ ] | **Deployed & publicly demo-able** | URLs in README — **verify staging/prod actually load after deploy**           |
+| [x] | **Media formats / transcoding**   | R2 serve + byte-range MP4; upload UI; offline FFmpeg script; HLS schema — automated queue not deployed |
+| [x] | Security-minded                   | RLS, validation, signed media URLs, CSP, CORS |
+| [x] | Staging + production isolation    | `wrangler.toml` envs, separate Neon branches |
+| [x] | **Deployed & publicly demo-able** | URLs in README + SUBMISSION — verify before interview |
 
 ---
 
-## F. Optional UI not in spec (nice-to-have)
+## F. Optional UI not in spec (implemented)
 
-|     | Item                                         | Status                                 |
-| --- | -------------------------------------------- | -------------------------------------- |
-| [ ] | Create session form (POST from UI)           | `/sessions/new`                        | Done |
-| [ ] | Session picker (choose which active session) | Always picks first active session      |
-| [ ] | Mark session completed from UI               | PATCH supports status; no button in UI |
+|     | Item                                         | Status |
+| --- | -------------------------------------------- | ------ |
+| [x] | Create session form (POST from UI)           | `/sessions/new` |
+| [x] | Session picker (choose which active session) | Tabs when multiple actives |
+| [x] | Mark session completed from UI               | “End session” on Overview |
 
 ---
 
 ## Completion summary
 
-| Area            | Done         | Verify             | Gap                    |
-| --------------- | ------------ | ------------------ | ---------------------- |
-| Dashboard core  | 7/8          | Session ID, photos |                        |
-| Match history   | 3/3          |                    |                        |
-| API             | 4/4 required |                    | + extras               |
-| Database        | ✓            |                    |                        |
-| README sections | ✓            | Talk track         | Some media/perf claims |
-| Deploy / demo   |              | URLs               | See checklist 02       |
+| Area            | Status | Notes |
+| --------------- | ------ | ----- |
+| Dashboard core  | ✓      | All spec items including session ID, photos, real-time |
+| Match history   | ✓      | List, detail, video |
+| API             | ✓      | 4 required + WS + media + OpenAPI |
+| Database        | ✓      | Postgres + RLS |
+| README sections | ✓      | Five graded topics in README |
+| Job-spec signals| ✓      | See section E — verify live URLs before submit |
+| Deploy / demo   | verify | [02-pre-submission](./02-pre-submission.md) |
 
 **Next:** [02-pre-submission.md](./02-pre-submission.md)

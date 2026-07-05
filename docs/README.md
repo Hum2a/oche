@@ -13,8 +13,8 @@ Central index for the **501 Cloud Developer** take-home. Start here before imple
 | 5    | [checklists/03-known-gaps.md](./checklists/03-known-gaps.md)           | Fix or explain before interview                                  |
 | 6    | [checklists/04-enhancements.md](./checklists/04-enhancements.md)       | Full enhancement backlog (checkboxes)                            |
 
-**Submission one-pager:** [SUBMISSION.md](../SUBMISSION.md)  
-**Interview prep:** [INTERVIEW.md](./INTERVIEW.md)
+**Submission one-pager:** [SUBMISSION.md](../SUBMISSION.md) — **start here for reviewers**  
+**Interview walkthrough:** [INTERVIEW.md](./INTERVIEW.md) — 90 s demo + graded README talk track
 
 ---
 

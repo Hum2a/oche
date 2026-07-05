@@ -93,6 +93,10 @@ temp/
 *.swo
 *~
 
+# --- Private interview prep (never commit) ---
+INTERVIEW-PREP.local.md
+*.local.md
+
 # --- Media pipeline (local FFmpeg / upload scratch — artifacts go to R2, not git) ---
 uploads/
 scratch/
