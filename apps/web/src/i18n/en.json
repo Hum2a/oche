@@ -43,16 +43,74 @@
   },
   "history": {
     "title": "Match history",
+    "subtitle": "Find past legs and live boards. Narrow the list with the filters below.",
     "includeActive": "Include active",
     "searchPlaceholder": "Search by title…",
     "loadError": "Couldn't load match history.",
-    "emptyTitle": "No completed sessions yet",
-    "emptyHint": "Completed games appear here once you end a live session.",
+    "emptyTitle": "No sessions yet",
+    "emptyHint": "Live and completed games appear here once you create a session.",
     "emptyActiveHint": "No sessions match your search.",
+    "noFilterMatches": "No matches for these filters",
+    "noFilterMatchesHint": "Try a wider date range, pick “Everything” for status, or clear filters.",
     "viewLive": "View live sessions",
     "loadingMore": "Loading more…",
     "scrollForMore": "Scroll for more",
-    "noVideo": "No video"
+    "noVideo": "No video",
+    "filters": {
+      "ariaLabel": "Match history filters",
+      "toggleLabel": "Refine results",
+      "toggleHint": "Status, recording, format, players, date, and sort.",
+      "toggleShow": "Show",
+      "toggleHide": "Hide",
+      "activeBadge": "{{count}} active",
+      "searchLabel": "Find a match",
+      "searchHint": "Matches session titles, e.g. “Friday Night” or “League”.",
+      "resultsSummary": "{{shown}} of {{total}} loaded",
+      "clear": "Clear filters ({{count}})",
+      "status": {
+        "label": "Status",
+        "hint": "Completed legs are archived. Live ones are still on the scoreboard.",
+        "completed": "Completed",
+        "active": "Still live",
+        "all": "Everything"
+      },
+      "video": {
+        "label": "Recording",
+        "hint": "Filter by whether a clip or poster was uploaded for the match.",
+        "any": "Any",
+        "withVideo": "Has clip",
+        "noVideo": "Scores only"
+      },
+      "game": {
+        "label": "Format",
+        "hint": "Guessed from the session title (501, Around the Clock, Killer, etc.).",
+        "any": "All formats",
+        "other": "Other"
+      },
+      "players": {
+        "label": "Players",
+        "hint": "How many names were on the scoreboard for that leg.",
+        "any": "Any",
+        "two": "2 players",
+        "three": "3 players",
+        "fourPlus": "4+ players"
+      },
+      "date": {
+        "label": "When",
+        "hint": "Based on the date the session was created.",
+        "any": "Any time",
+        "week": "Last 7 days",
+        "month": "Last 30 days",
+        "year": "Last year"
+      },
+      "sort": {
+        "label": "Sort",
+        "hint": "Order the list after other filters are applied.",
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "titleAsc": "Name A–Z"
+      }
+    }
   },
   "sessionDetail": {
     "notFound": "We couldn't find that match - it may have been removed or you don't have access.",

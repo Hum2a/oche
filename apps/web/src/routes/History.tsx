@@ -3,11 +3,18 @@ import { useVirtualizer } from '@tanstack/react-virtual';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { HistoryFiltersPanel } from '@/components/HistoryFiltersPanel';
 import { PosterThumb } from '@/components/PosterThumb';
 import { QueryEmpty, QueryError } from '@/components/QueryFeedback';
 import { Button } from '@/components/ui/button';
 import { HistoryListSkeleton } from '@/components/ui/skeleton';
 import { api } from '@/lib/api';
+import {
+  DEFAULT_HISTORY_FILTERS,
+  applyHistoryFilters,
+  listSessionsStatusParam,
+  type HistoryFiltersState,
+} from '@/lib/history-filters';
 
 const ROW_HEIGHT = 72;
 
@@ -19,7 +26,7 @@ function formatWhen(iso: string) {
   });
 }
 
-function useDebouncedValue(value: string, ms: number) {
+function useDebouncedValue<T>(value: T, ms: number): T {
   const [debounced, setDebounced] = useState(value);
   useEffect(() => {
     const timer = window.setTimeout(() => setDebounced(value), ms);
@@ -28,22 +35,26 @@ function useDebouncedValue(value: string, ms: number) {
   return debounced;
 }
 
-/** Match history: virtualised list with cursor pagination. */
+/** Match history: virtualised list with cursor pagination and client-side filters. */
 export function History() {
   const { t } = useTranslation();
   const parentRef = useRef<HTMLDivElement>(null);
-  const [includeActive, setIncludeActive] = useState(false);
-  const [search, setSearch] = useState('');
-  const debouncedSearch = useDebouncedValue(search, 200);
+  const [filters, setFilters] = useState<HistoryFiltersState>(DEFAULT_HISTORY_FILTERS);
+  const debouncedSearch = useDebouncedValue(filters.search, 200);
+  const effectiveFilters = useMemo(
+    () => ({ ...filters, search: debouncedSearch }),
+    [filters, debouncedSearch],
+  );
+  const apiStatus = listSessionsStatusParam(filters.status);
 
   const { data, isLoading, error, fetchNextPage, hasNextPage, isFetchingNextPage, refetch, isRefetching } =
     useInfiniteQuery({
-      queryKey: ['sessions', 'history', includeActive ? 'all' : 'completed'],
+      queryKey: ['sessions', 'history', apiStatus ?? 'all'],
       queryFn: ({ pageParam }) =>
         api.listSessions({
           cursor: pageParam ?? undefined,
           limit: 20,
-          status: includeActive ? undefined : 'completed',
+          status: apiStatus,
         }),
       initialPageParam: null as string | null,
       getNextPageParam: (last) => last.nextCursor,
@@ -51,11 +62,10 @@ export function History() {
 
   const rows = useMemo(() => data?.pages.flatMap((p) => p.data) ?? [], [data?.pages]);
 
-  const filteredRows = useMemo(() => {
-    const q = debouncedSearch.trim().toLowerCase();
-    if (!q) return rows;
-    return rows.filter((s) => s.title.toLowerCase().includes(q));
-  }, [rows, debouncedSearch]);
+  const filteredRows = useMemo(
+    () => applyHistoryFilters(rows, effectiveFilters),
+    [rows, effectiveFilters],
+  );
 
   const virtualCount = hasNextPage ? filteredRows.length + 1 : filteredRows.length;
 
@@ -93,11 +103,12 @@ export function History() {
   if (showEmpty) {
     return (
       <div className="oche-enter-up space-y-4">
-        <HistoryHeader
-          search={search}
-          onSearchChange={setSearch}
-          includeActive={includeActive}
-          onIncludeActiveChange={setIncludeActive}
+        <HistoryPageHeader />
+        <HistoryFiltersPanel
+          filters={filters}
+          onChange={setFilters}
+          totalLoaded={0}
+          matchCount={0}
         />
         <QueryEmpty
           title={t('history.emptyTitle')}
@@ -115,15 +126,16 @@ export function History() {
 
   return (
     <div className="oche-enter-up space-y-4">
-      <HistoryHeader
-        search={search}
-        onSearchChange={setSearch}
-        includeActive={includeActive}
-        onIncludeActiveChange={setIncludeActive}
+      <HistoryPageHeader />
+      <HistoryFiltersPanel
+        filters={filters}
+        onChange={setFilters}
+        totalLoaded={rows.length}
+        matchCount={filteredRows.length}
       />
 
       {showNoMatches ? (
-        <QueryEmpty title={t('history.emptyActiveHint')} hint={t('history.searchPlaceholder')} />
+        <QueryEmpty title={t('history.noFilterMatches')} hint={t('history.noFilterMatchesHint')} />
       ) : (
         <div
           ref={parentRef}
@@ -179,43 +191,12 @@ export function History() {
   );
 }
 
-function HistoryHeader({
-  search,
-  onSearchChange,
-  includeActive,
-  onIncludeActiveChange,
-}: {
-  search: string;
-  onSearchChange: (v: string) => void;
-  includeActive: boolean;
-  onIncludeActiveChange: (v: boolean) => void;
-}) {
+function HistoryPageHeader() {
   const { t } = useTranslation();
-
   return (
-    <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <h1 className="text-2xl font-semibold">{t('history.title')}</h1>
-      </div>
-      <div className="flex flex-wrap items-center gap-3">
-        <label className="flex items-center gap-2 text-sm text-[var(--color-muted)]">
-          <input
-            type="checkbox"
-            checked={includeActive}
-            onChange={(e) => onIncludeActiveChange(e.target.checked)}
-            className="rounded border-[var(--color-line)]"
-          />
-          {t('history.includeActive')}
-        </label>
-        <input
-          type="search"
-          value={search}
-          onChange={(e) => onSearchChange(e.target.value)}
-          placeholder={t('history.searchPlaceholder')}
-          className="min-w-[12rem] rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-1.5 text-sm"
-          aria-label={t('history.searchPlaceholder')}
-        />
-      </div>
+    <header>
+      <h1 className="text-2xl font-semibold">{t('history.title')}</h1>
+      <p className="mt-1 text-sm text-[var(--color-muted)]">{t('history.subtitle')}</p>
     </header>
   );
 }
