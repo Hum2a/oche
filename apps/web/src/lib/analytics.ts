@@ -1,4 +1,4 @@
-/** Privacy-preserving analytics — only loads when env is set (no PII). */
+/** Privacy-preserving analytics - only loads when env is set (no PII). */
 export function initAnalytics(): void {
   const plausibleDomain = import.meta.env.VITE_PLAUSIBLE_DOMAIN;
   if (plausibleDomain) {
