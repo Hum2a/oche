@@ -100,7 +100,7 @@ describe('History', () => {
     await screen.findByRole('link', { name: /Friday Night 501/i });
 
     fireEvent.change(screen.getByLabelText('Find a match'), { target: { value: 'Charity' } });
-    expect(await screen.findByText(/No matches for these filters/i, { timeout: 500 })).toBeInTheDocument();
+    expect(await screen.findByText(/No matches for these filters/i, undefined, { timeout: 500 })).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText('Find a match'), { target: { value: '' } });
     expect(await screen.findByRole('link', { name: /Friday Night 501/i }, { timeout: 500 })).toBeInTheDocument();
