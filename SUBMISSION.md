@@ -24,7 +24,7 @@ It maps directly to the homework brief and is designed to be **walked through an
 | **OpenAPI docs** | https://oche.humza-butt.space/docs/ |
 | **Repository** | https://github.com/humza-butt/oche |
 
-**Quick demo path (~2 min):** open production → edit a score → expand **Live analytics** → **Share board** link in a second tab for WebSocket sync → **End session** → completion panel + final analytics → `/history` (completed only) → session detail → video + click score timeline to seek → export scorecard.
+**Quick demo path (~2 min):** open production → edit a score → expand **Live analytics** → **Share board** (full URL for a second device) → second tab for WebSocket sync → **End session** → completion panel + final analytics → `/history` → use **filters/search** on tagged session cards → session detail → **Back**, video + timeline seek → **Export scorecard** (preview modal) → switch **Venue A/B** (full-screen transition, owner-scoped data).
 
 ---
 
@@ -34,7 +34,7 @@ It maps directly to the homework brief and is designed to be **walked through an
 
 | Requirement | Implementation |
 | ----------- | -------------- |
-| Session ID | `SessionId` component - truncated UUID + copy |
+| Session ID | `SessionId` component - truncated UUID + copy (raw match ref; distinct from **Share board** link) |
 | Players (names + scores) | Live dashboard (`Overview.tsx`) with +/- score controls |
 | Player photo | `PlayerAvatar` with responsive `srcset`; seed + upload paths |
 | Status (active / completed) | Badge on overview; end-session flow marks completed |
@@ -46,9 +46,11 @@ It maps directly to the homework brief and is designed to be **walked through an
 
 | Requirement | Implementation |
 | ----------- | -------------- |
-| List previous sessions | `/history` with `?status=completed`, cursor pagination + virtualised list + title search |
-| Click → load session | `/history/:id` → `SessionDetail.tsx` |
-| Plays video of game | `<video>` with MP4 byte-range seek; optional HLS source |
+| List previous sessions | `/history` with cursor pagination, virtualised list, **filter panel** (status, format, video, players, dates, sort), and title search |
+| Session cards | `HistorySessionCard` - metadata tags, game-format colour accents, live pulse badge |
+| Click → load session | `/history/:id` → `SessionDetail.tsx` with **Back** (history-aware) |
+| Plays video of game | `<video>` with MP4 byte-range seek; optional HLS source; timeline click seeks proportionally |
+| Export scorecard | Preview modal (`ScorecardPreviewModal`) then print/save PDF - no surprise new tab |
 
 ### API ✓
 
@@ -112,7 +114,10 @@ Each is defensible in interview - tied to production thinking, not scope creep f
 | **Playwright e2e + axe a11y** | Quality signal for customer-facing UI |
 | **PWA + offline history** | Venue Wi-Fi drops; read-only cache keeps history usable |
 | **Live progress + analytics** | Checkout bars, SVG charts, witty remarks; final report on session end |
-| **Operator UX (Tier 8)** | Post-session CTA, share link, keyboard shortcuts, append-only undo, timeline video seek |
+| **Operator UX (Tier 8)** | Post-session CTA, share link vs match ref, keyboard shortcuts, append-only undo, timeline video seek |
+| **History discovery** | Collapsible filter panel, client-side refine on loaded rows, tagged cards with game-format gradients |
+| **Multi-venue demo** | Owner switcher with full-screen transition, query cache reset, owner-scoped React Query keys |
+| **Analytics seed + charts** | Rich interleaved score events in seed; SVG race chart path animation fix |
 
 Full tier list: [docs/ROADMAP.md](docs/ROADMAP.md) · [docs/EXTRAS.md](docs/EXTRAS.md).
 
@@ -123,13 +128,15 @@ Full tier list: [docs/ROADMAP.md](docs/ROADMAP.md) · [docs/EXTRAS.md](docs/EXTR
 ```bash
 npm run setup
 # Fill DATABASE_URL in .env, then:
-npm run setup:dev-vars:sync
+npm run setup:dev-vars:sync   # merges apps/api/.dev.vars.example (JWT + media signing for local venue switch)
 npm run db:prepare
 npm run dev          # web :5173 · api :8787
 npm run check        # typecheck · lint · unit tests · bundle budget
 ```
 
 API smoke test: `curl -H "x-oche-owner: demo-key-a" http://localhost:8787/sessions`
+
+**Demo venues:** header **Venue A / B** switcher - each owner sees isolated sessions (RLS). Switching clears stale cache and navigates off venue-specific routes.
 
 Windows-friendly - no manual `cp` or `psql` required. See [README.md](README.md).
 
@@ -141,7 +148,7 @@ I would rather explain trade-offs than oversell.
 
 | Topic | Take-home choice | Production path |
 | ----- | ---------------- | --------------- |
-| Auth | Demo API key in SPA + `x-oche-owner` header | JWT (or venue SSO) + Neon `authenticatedRole` / RLS `auth.uid()` |
+| Auth | Demo API key in SPA + `x-oche-owner` header; JWT via `/auth/token` when `OCHE_JWT_SECRET` set (falls back to API key locally) | JWT (or venue SSO) + Neon `authenticatedRole` / RLS `auth.uid()` |
 | WebSocket auth | `?key=` query param (browser limitation) | Cookie session or subprotocol |
 | Transcoding | Offline FFmpeg script; seed uses MP4 | R2 event → Queue → Container worker with retries/DLQ |
 | Rate limiting | In-memory per isolate | Durable Object or Cloudflare rate limit rules |

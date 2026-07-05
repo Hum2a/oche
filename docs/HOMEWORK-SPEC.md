@@ -90,9 +90,11 @@ Provide a short explanation covering:
 | Responsive UI | Tailwind, sticky header, mobile nav | Resize browser |
 | Update scores | PATCH + optimistic UI | Reload persists |
 | Real-time | Durable Object WebSocket + polling fallback | Second tab |
-| Match history list | `History.tsx` | `/history` |
-| Click → detail | `/history/:id` | Session loads |
-| Play video | `SessionDetail.tsx` + `<video>` | Seek works |
+| Match history list | `History.tsx` + `HistoryFiltersPanel` | `/history` - search + refine filters |
+| Session cards | `HistorySessionCard.tsx` | Tags, gradients, live badge |
+| Click → detail | `/history/:id` | Session loads; Back returns to history |
+| Play video | `SessionDetail.tsx` + `<video>` | Seek works; timeline click seeks |
+| Venue switch demo | `OwnerSwitcher` + `VenueSwitchBridge` | A/B isolation; no stale session 404 |
 | GET/POST/PATCH API | `apps/api` Hono routes | curl / OpenAPI |
 | Database | Neon Postgres + Drizzle + RLS | `db:prepare` |
 | README sections | [README.md](../README.md) | Five topics present |
@@ -107,6 +109,8 @@ Provide a short explanation covering:
 | R2 media + signed URLs + transcode script | “Know your formats” |
 | OpenAPI, Zod strict, CI | Production API hygiene |
 | Playwright + axe | Customer-facing quality |
+| History filters + tagged cards | Operator discovery at venue scale |
+| Multi-venue switcher + RLS demo | Multi-tenant isolation story |
 
 ---
 

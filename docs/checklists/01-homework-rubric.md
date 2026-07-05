@@ -29,6 +29,8 @@ Legend: `[x]` = implemented in repo (verify manually before interview). `[ ]` = 
 | [x] | Click session → load detail | Route `/history/:id` → `SessionDetail.tsx`                                                  |
 | [x] | Plays video of game         | `<video>` with MP4 (+ optional HLS source); seed uses Big Buck Bunny for completed sessions |
 
+**Extras (beyond rubric minimum):** filter panel + tagged cards (`HistorySessionCard`), scorecard preview modal, venue switcher demo (RLS isolation).
+
 ---
 
 ## B. REST API

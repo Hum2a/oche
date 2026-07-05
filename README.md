@@ -32,7 +32,7 @@ Works on **macOS, Linux, and Windows** (PowerShell). No `cp` or `psql` required 
 ```bash
 npm run setup                  # install + .env / .dev.vars templates
 # Fill DATABASE_URL (+ DATABASE_URL_STAGING for deploy) in .env, then:
-npm run setup:dev-vars:sync    # sync secrets into apps/api/.dev.vars
+npm run setup:dev-vars:sync    # sync secrets into apps/api/.dev.vars (JWT + media signing for local venue switch)
 npm run db:prepare             # migrate + force-rls + seed (one command)
 npm run dev                    # web :5173 + api :8787
 npm run check                  # typecheck + lint + unit tests + bundle budget

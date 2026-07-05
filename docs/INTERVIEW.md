@@ -15,9 +15,10 @@ Public talking points for the 501 Cloud Developer follow-up. Rehearse the **90-s
 5. **Security** - show `packages/db/src/schema.ts` RLS policies; `withPrincipal()` in API routes.
 6. **Proof** - run `npm run db:rls:check` or `npm run test:rls` (isolation is tested, not assumed).
 7. **Cloud** - mention staging vs production: separate Neon branches, Worker envs, R2 buckets, custom domains.
-8. **Analytics** - expand live/final analytics panel; charts animate in on session end.
-9. **Operator polish** - share board link for second device; keyboard `?` shortcuts; undo appends correcting event (not delete).
-10. **History** - completed-only list by default; search by title; timeline click seeks video (demo mapping).
+8. **Analytics** - expand live/final analytics panel; charts animate in on session end (rich seed data for realistic race lines).
+9. **Operator polish** - **Share board** (URL) vs **Copy** (UUID); keyboard `?` shortcuts; undo appends correcting event (not delete).
+10. **History** - filter panel + tagged cards; timeline click seeks video; export scorecard preview modal.
+11. **Multi-venue** - switch Venue A/B; overlay transition; each owner sees isolated data (RLS + owner-scoped cache keys).
 
 ---
 
@@ -92,6 +93,8 @@ Public talking points for the 501 Cloud Developer follow-up. Rehearse the **90-s
 | Question | Direction |
 | -------- | --------- |
 | **Why arcade motion in an operator dashboard?** | Instant feedback for score changes; same 501 brand language as the intro; particles are non-blocking overlays with reduced-motion + tier controls |
+| **Share board vs Copy match ref?** | Share copies a deep link (`/?session=`) for another device; Copy is the raw UUID for support/logs |
+| **What happens when you switch demo venues?** | Clear persisted React Query cache, navigate off stale session routes, exchange auth, reload owner-scoped queries - RLS already isolates rows |
 | **Add auth + RBAC** | Auth provider → JWT in Worker → map to owner UUID → RLS policies use `auth.uid()` instead of GUC |
 | **10k concurrent WebSocket sessions** | DO per session (already); shard hot sessions; hibernation; backpressure on broadcast; consider pub/sub fan-out |
 | **Thousands of sessions in history** | Virtualised list (done); keyset pagination (done); add search index on `created_at` + owner |
@@ -126,7 +129,9 @@ Full gap list: [checklists/03-known-gaps.md](./checklists/03-known-gaps.md).
 | `apps/api/src/durable-objects/session-room.ts` | WebSocket broadcast |
 | `packages/db/src/schema.ts` | Tables + RLS policy definitions |
 | `packages/db/src/with-principal.ts` | How RLS context is set |
-| `apps/web/src/lib/media-src.ts` | Responsive image URLs |
+| `apps/web/src/routes/History.tsx` | Virtualised history + filters |
+| `apps/web/src/components/HistorySessionCard.tsx` | Tagged cards + game-format accents |
+| `apps/web/src/lib/auth.tsx` | Venue switch + owner-scoped cache reset |
 
 ---
 

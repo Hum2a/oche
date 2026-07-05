@@ -26,7 +26,10 @@ Run this checklist before sharing the repo or doing the live walkthrough. Tick w
 | [ ] | Increase a score          | UI updates; survives page reload                    |
 | [ ] | Second browser tab        | Score change appears in both tabs (WebSocket)       |
 | [ ] | Open `/history`           | Session list with dates / player counts             |
+| [ ] | History filters + search  | Refine by status/format; tagged cards visible       |
 | [ ] | Click a completed session | Detail page + video element plays (or loads poster) |
+| [ ] | Export scorecard          | Preview modal opens; print dialog works             |
+| [ ] | Venue A ↔ B switch        | Overlay transition; no error on stale session ID    |
 | [ ] | API auth                  | Request without `x-oche-owner` → 401                |
 
 ---
@@ -116,7 +119,8 @@ Run this checklist before sharing the repo or doing the live walkthrough. Tick w
 |     | Beat                                     | Done |
 | --- | ---------------------------------------- | ---- |
 | [ ] | Live dashboard + score edit + second tab |      |
-| [ ] | History → session → video                |      |
+| [ ] | History filters → session → video + seek |      |
+| [ ] | Venue switch (A/B) + analytics charts    |      |
 | [ ] | Show RLS schema + `withPrincipal()`      |      |
 | [ ] | Run `npm run db:rls:check` or `test:rls` |      |
 | [ ] | Mention staging vs prod isolation        |      |

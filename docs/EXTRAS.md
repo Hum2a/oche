@@ -25,6 +25,7 @@ Optional polish for interview “product thinking” questions. All features are
 | ------------- | ------------------------------------------- |
 | Export helper | `apps/web/src/lib/export-scorecard.ts`      |
 | UI            | “Export scorecard” on session detail header |
+| Preview modal | `ScorecardPreviewModal.tsx` - ranked players, winner callout, event table; portal to `document.body` (avoids route transform clipping) |
 
 Opens a print-ready page (title, final scores, score event table). User saves as PDF via browser print dialog - no server round-trip, no extra bundle weight.
 
@@ -95,10 +96,12 @@ Lane-side workflows beyond the homework minimum.
 
 | Feature | Location |
 | ------- | -------- |
-| Live + final analytics | `SessionAnalyticsPanel.tsx`, `session-analytics.ts`, SVG charts |
+| Live + final analytics | `SessionAnalyticsPanel.tsx`, `session-analytics.ts`, SVG charts (`seriesLinePath` race animation) |
 | Post-session completion | `SessionCompletePanel.tsx` → history link + export scorecard |
-| Share board deep link | `ShareSessionButton.tsx`, `/?session={uuid}` on Overview |
-| History filter + search | `GET /sessions?status=completed`, title search on History |
+| Share board deep link | `ShareSessionButton.tsx` - copies `/?session={uuid}` URL (distinct from **Copy** match ref in `SessionId`) |
+| History filters + search | `HistoryFiltersPanel.tsx`, `history-filters.ts` - status, format, video, players, dates, sort; search always visible |
+| History session cards | `HistorySessionCard.tsx` - tags (date, players, status, format, clip), game-format gradients |
+| Session detail navigation | Back button (`navigate(-1)` with `/history` fallback) |
 | Keyboard shortcuts | `useScoreKeyboard.ts`, `ScoreShortcutsHelp.tsx` (`1-9`, `+/-`, `u`, `?`) |
 | Undo last visit | `score-undo.ts` - inverse delta PATCH (append-only audit trail) |
 | Timeline video seek | Click score event → proportional seek in `SessionVideo` |
@@ -106,6 +109,35 @@ Lane-side workflows beyond the homework minimum.
 **Undo honesty:** does not delete `score_events`; appends a compensating event. Same production audit pattern.
 
 **Video seek honesty:** proportional by visit order only; production would use frame markers or sidecar JSON.
+
+---
+
+## 7.8 Multi-venue demo switcher
+
+Shows RLS isolation in the interview without a full auth provider.
+
+| Piece | Location |
+| ----- | -------- |
+| Venue select | `OwnerSwitcher.tsx` in header |
+| Auth exchange | `auth.tsx` - `/auth/token` with API-key fallback when JWT not configured |
+| Switch transition | `VenueSwitchOverlay.tsx`, `VenueSwitchBridge.tsx`, `venue-switch.ts` |
+| Cache isolation | React Query keys include `ownerId`; persisted cache cleared on switch |
+| Safe navigation | Leaves `/history/:id`, `/?session=`, `/sessions/new` before loading new owner |
+
+**Try it:** Open a live board on Venue A → switch to Venue B → full-screen “Switching venue” overlay → land on Venue B’s sessions (no cross-venue 404 on stale session IDs).
+
+**Local JWT:** `npm run setup:dev-vars:sync` merges `apps/api/.dev.vars.example` (`OCHE_JWT_SECRET`, `MEDIA_SIGNING_SECRET`).
+
+---
+
+## 7.9 Rich seed data for analytics
+
+| Piece | Location |
+| ----- | -------- |
+| Scripted score events | `packages/db/src/seed.ts` - 85 interleaved events across 6 sessions (501, killer, comeback arcs) |
+| Purpose | Live/final analytics charts and race lines have realistic shape in demo |
+
+Re-seed after pull: `npm run db:seed` (or `db:seed:staging` on deploy).
 
 ---
 
