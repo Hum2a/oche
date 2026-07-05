@@ -18,7 +18,7 @@ export function FieldTooltipIcon({
   text: string;
   /** Tooltip side relative to the ? icon. */
   placement?: 'top' | 'bottom';
-  /** Horizontal alignment — use `end` for controls near the right edge of the header. */
+  /** Horizontal alignment - use `end` for controls near the right edge of the header. */
   align?: 'center' | 'end';
 }) {
   return (
