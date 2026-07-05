@@ -13,6 +13,8 @@ type UseScoreOutboxOptions = {
 export function useScoreOutbox({ sessionId, onSyncError }: UseScoreOutboxOptions) {
   const outboxRef = useRef<Map<string, number>>(new Map());
   const inFlightRef = useRef<Map<string, number>>(new Map());
+  const inFlightWorkRef = useRef<Map<string, Promise<void>>>(new Map());
+  const setPendingRef = useRef<Set<string>>(new Set());
   const timerRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
   const burstAtRef = useRef<Map<string, number>>(new Map());
 
@@ -21,9 +23,21 @@ export function useScoreOutbox({ sessionId, onSyncError }: UseScoreOutboxOptions
   }, []);
 
   const hasPendingSync = useCallback(
-    (playerId: string) => getPendingDelta(playerId) !== 0,
+    (playerId: string) => getPendingDelta(playerId) !== 0 || setPendingRef.current.has(playerId),
     [getPendingDelta],
   );
+
+  const cancelOutbox = useCallback((playerId: string) => {
+    const existing = timerRef.current.get(playerId);
+    if (existing) clearTimeout(existing);
+    timerRef.current.delete(playerId);
+    burstAtRef.current.delete(playerId);
+    outboxRef.current.delete(playerId);
+  }, []);
+
+  const waitForInFlight = useCallback(async (playerId: string) => {
+    await inFlightWorkRef.current.get(playerId);
+  }, []);
 
   const flush = useCallback(
     async (playerId: string) => {
@@ -36,14 +50,23 @@ export function useScoreOutbox({ sessionId, onSyncError }: UseScoreOutboxOptions
       outboxRef.current.delete(playerId);
       inFlightRef.current.set(playerId, (inFlightRef.current.get(playerId) ?? 0) + delta);
 
+      const work = (async () => {
+        try {
+          await api.patchScores(sessionId, [{ playerId, delta }]);
+        } catch {
+          outboxRef.current.set(playerId, (outboxRef.current.get(playerId) ?? 0) + delta);
+          onSyncError();
+        } finally {
+          inFlightRef.current.set(playerId, (inFlightRef.current.get(playerId) ?? 0) - delta);
+          if (inFlightRef.current.get(playerId) === 0) inFlightRef.current.delete(playerId);
+        }
+      })();
+
+      inFlightWorkRef.current.set(playerId, work);
       try {
-        await api.patchScores(sessionId, [{ playerId, delta }]);
-      } catch {
-        outboxRef.current.set(playerId, (outboxRef.current.get(playerId) ?? 0) + delta);
-        onSyncError();
+        await work;
       } finally {
-        inFlightRef.current.set(playerId, (inFlightRef.current.get(playerId) ?? 0) - delta);
-        if (inFlightRef.current.get(playerId) === 0) inFlightRef.current.delete(playerId);
+        inFlightWorkRef.current.delete(playerId);
       }
     },
     [onSyncError, sessionId],
@@ -79,8 +102,32 @@ export function useScoreOutbox({ sessionId, onSyncError }: UseScoreOutboxOptions
     for (const timer of timerRef.current.values()) clearTimeout(timer);
     timerRef.current.clear();
     burstAtRef.current.clear();
-    await Promise.all([...outboxRef.current.keys()].map((playerId) => flush(playerId)));
+    const playerIds = new Set([
+      ...outboxRef.current.keys(),
+      ...inFlightWorkRef.current.keys(),
+      ...setPendingRef.current,
+    ]);
+    await Promise.all([...playerIds].map((playerId) => flush(playerId)));
+    await Promise.all([...inFlightWorkRef.current.values()]);
   }, [flush]);
+
+  const setAbsolute = useCallback(
+    async (playerId: string, score: number) => {
+      cancelOutbox(playerId);
+      await waitForInFlight(playerId);
+
+      setPendingRef.current.add(playerId);
+      try {
+        await api.patchScores(sessionId, [{ playerId, set: score }]);
+      } catch {
+        onSyncError();
+        throw new Error('Score sync failed');
+      } finally {
+        setPendingRef.current.delete(playerId);
+      }
+    },
+    [cancelOutbox, onSyncError, sessionId, waitForInFlight],
+  );
 
   useEffect(() => {
     const timers = timerRef.current;
@@ -90,5 +137,5 @@ export function useScoreOutbox({ sessionId, onSyncError }: UseScoreOutboxOptions
     };
   }, []);
 
-  return { enqueue, flushAll, getPendingDelta, hasPendingSync };
+  return { enqueue, flushAll, setAbsolute, getPendingDelta, hasPendingSync };
 }

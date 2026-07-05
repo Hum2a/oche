@@ -10,6 +10,7 @@ import { useMotionBurst } from '@/components/motion/MotionBurstContext';
 import { GameGuideCard } from '@/components/GameGuideCard';
 import { AnimatedScore } from '@/components/AnimatedScore';
 import { PlayerAvatar } from '@/components/PlayerAvatar';
+import { ScoreEditor } from '@/components/ScoreEditor';
 import { ScoreStepButton } from '@/components/ScoreStepButton';
 import { resolveGameId } from '@/content/game-guides';
 import { QueryEmpty, QueryError } from '@/components/QueryFeedback';
@@ -104,7 +105,7 @@ function SessionPanel({ id }: { id: string }) {
     setSaveError('Couldn’t save that score — we’ve put the numbers back.');
   }, [qc, id]);
 
-  const { enqueue: enqueueScore, flushAll: flushScores, getPendingDelta, hasPendingSync } =
+  const { enqueue: enqueueScore, flushAll: flushScores, setAbsolute, hasPendingSync } =
     useScoreOutbox({ sessionId: id, onSyncError: onScoreSyncError });
 
   const { connected } = useLiveSession(id, (m) => {
@@ -160,7 +161,7 @@ function SessionPanel({ id }: { id: string }) {
       return {
         ...server,
         players: server.players.map((sp) => {
-          if (getPendingDelta(sp.id) === 0) return sp;
+          if (!hasPendingSync(sp.id)) return sp;
           const cachedPlayer = cached.players.find((p) => p.id === sp.id);
           return cachedPlayer ? { ...sp, score: cachedPlayer.score } : sp;
         }),
@@ -189,6 +190,24 @@ function SessionPanel({ id }: { id: string }) {
 
     celebrateBump(playerId, prevScore, newScore, delta, sourceEl);
     enqueueScore(playerId, delta);
+  }
+
+  async function overwriteScore(playerId: string, newScore: number) {
+    setSaveError(null);
+    const current = qc.getQueryData<Session>(['session', id]);
+    if (!current) return;
+
+    const player = current.players.find((p) => p.id === playerId);
+    const prevScore = player?.score ?? 0;
+    if (newScore === prevScore) return;
+
+    qc.setQueryData<Session>(['session', id], {
+      ...current,
+      players: current.players.map((p) => (p.id === playerId ? { ...p, score: newScore } : p)),
+    });
+
+    celebrateBump(playerId, prevScore, newScore, newScore - prevScore);
+    await setAbsolute(playerId, newScore);
   }
 
   async function endSession() {
@@ -278,7 +297,7 @@ function SessionPanel({ id }: { id: string }) {
           <li
             key={p.id}
             className={cn(
-              'oche-score-row relative flex items-center justify-between rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-3',
+              'oche-score-row group/score relative flex items-center justify-between rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-3',
               pulseId === p.id && pulseRemote && 'oche-score-pulse-remote',
               pulseId === p.id && !pulseRemote && 'oche-score-pulse-local',
             )}
@@ -297,7 +316,11 @@ function SessionPanel({ id }: { id: string }) {
                 label={`Decrease ${p.name}`}
                 onClick={(e) => void bump(p.id, -1, e.currentTarget)}
               />
-              <AnimatedScore value={p.score} className="min-w-14 text-3xl" aria-label={`${p.name} score`} />
+              <ScoreEditor
+                playerName={p.name}
+                score={p.score}
+                onSave={(next) => overwriteScore(p.id, next)}
+              />
               <ScoreStepButton
                 direction="up"
                 label={`Increase ${p.name}`}

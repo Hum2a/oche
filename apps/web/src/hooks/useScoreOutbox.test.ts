@@ -64,4 +64,20 @@ describe('useScoreOutbox', () => {
     expect(patchScores).toHaveBeenNthCalledWith(1, SESSION_ID, [{ playerId: PLAYER_ID, delta: 1 }]);
     expect(patchScores).toHaveBeenNthCalledWith(2, SESSION_ID, [{ playerId: PLAYER_ID, delta: 1 }]);
   });
+
+  it('overwrites with an absolute set after clearing the outbox', async () => {
+    const onSyncError = vi.fn();
+    const { result } = renderHook(() =>
+      useScoreOutbox({ sessionId: SESSION_ID, onSyncError }),
+    );
+
+    act(() => result.current.enqueue(PLAYER_ID, 1));
+    await act(async () => {
+      await result.current.setAbsolute(PLAYER_ID, 180);
+    });
+
+    expect(patchScores).toHaveBeenCalledTimes(1);
+    expect(patchScores).toHaveBeenCalledWith(SESSION_ID, [{ playerId: PLAYER_ID, set: 180 }]);
+    expect(onSyncError).not.toHaveBeenCalled();
+  });
 });

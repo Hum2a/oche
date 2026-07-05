@@ -111,4 +111,20 @@ describe('Overview', () => {
     expect(patchScores).toHaveBeenCalledWith(SESSION_ID, [{ playerId: PLAYER_ID, delta: 3 }]);
     vi.useRealTimers();
   });
+
+  it('overwrites a score manually via edit', async () => {
+    const user = userEvent.setup();
+    renderOverview();
+
+    await screen.findByRole('heading', { name: summary.title });
+    await user.click(screen.getByRole('button', { name: 'Edit Alice score' }));
+
+    const input = screen.getByLabelText('Alice score');
+    await user.clear(input);
+    await user.type(input, '180');
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+
+    expect(screen.getByLabelText('Alice score')).toHaveTextContent('180');
+    expect(patchScores).toHaveBeenCalledWith(SESSION_ID, [{ playerId: PLAYER_ID, set: 180 }]);
+  });
 });
