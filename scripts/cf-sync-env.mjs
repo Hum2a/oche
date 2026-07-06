@@ -57,7 +57,7 @@ function loadLocalStore() {
 }
 
 /**
- * @param {Record<string, string[]>} spec
+ * @param {Record<string, string[] | { candidates: string[], fallback?: string }>} spec
  * @param {Record<string, string>} store
  */
 function resolveBindings(spec, store) {
@@ -65,8 +65,10 @@ function resolveBindings(spec, store) {
   const out = {};
   /** @type {string[]} */
   const missing = [];
-  for (const [remoteKey, candidates] of Object.entries(spec)) {
-    const hit = pick(store, candidates);
+  for (const [remoteKey, entry] of Object.entries(spec)) {
+    const candidates = Array.isArray(entry) ? entry : entry.candidates;
+    const fallback = Array.isArray(entry) ? undefined : entry.fallback;
+    const hit = pick(store, candidates, fallback);
     if (!hit) {
       missing.push(`${remoteKey} (${candidates.join(' | ')})`);
       continue;
@@ -221,6 +223,10 @@ async function main() {
       hadMissing = true;
       console.log(`  skip  missing Pages vars: ${requiredMissing.join('; ')}`);
     } else {
+      console.log(
+        `  plan  VITE_API_BASE=${pagesVars.bindings.VITE_API_BASE} (SW + runtime caching)`,
+      );
+      console.log(`  plan  VITE_APP_ORIGIN=${pagesVars.bindings.VITE_APP_ORIGIN}`);
       await syncPagesVars(pages.project, pages.deploymentConfig, pagesVars.bindings);
     }
 
@@ -242,7 +248,7 @@ async function main() {
   console.log(
     dryRun
       ? 'Dry-run complete. Re-run without --dry-run to upload.\n'
-      : 'Sync complete. Redeploy Workers/Pages if runtime already running.\n',
+      : 'Sync complete. Redeploy web (npm run deploy:web:prod) so VITE_* vars and SW apiOrigin are baked into the build.\n',
   );
 }
 

@@ -20,7 +20,9 @@ Run order:
 npm run db:generate        # schema + policies → SQL
 npm run db:migrate         # apply drizzle migrations
 psql "$DATABASE_URL" -f packages/db/migrations/zzzz_force_rls.sql   # FORCE + grants
-npm run db:seed            # two owners (A,B) for isolation tests
+npm run db:seed            # demo owners (A,B) for isolation tests
+npm run db:seed:staging    # same seed against Neon staging branch
+npm run db:seed:prod       # same seed against Neon production branch
 npm run db:rls:check       # asserts RLS enabled+forced everywhere
 ```
 

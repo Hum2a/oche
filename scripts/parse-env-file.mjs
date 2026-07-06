@@ -34,11 +34,13 @@ export function readEnvFile(path) {
  * First non-empty value from candidate keys (env-specific suffix, then shared).
  * @param {Record<string, string | undefined>} store
  * @param {string[]} candidates
+ * @param {string} [fallback]
  */
-export function pick(store, candidates) {
+export function pick(store, candidates, fallback) {
   for (const key of candidates) {
     const v = store[key]?.trim();
     if (v) return { key, value: v };
   }
+  if (fallback?.trim()) return { key: '(fallback)', value: fallback.trim() };
   return null;
 }

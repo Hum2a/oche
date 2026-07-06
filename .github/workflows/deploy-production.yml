@@ -30,6 +30,9 @@ jobs:
       - name: Migrate Neon (production branch)
         run: npm run db:migrate:prod
 
+      - name: Force RLS on production
+        run: npm run db:force-rls:prod
+
       - name: Deploy API (Worker, env=production)
         run: npm run deploy -w apps/api -- --env production
 

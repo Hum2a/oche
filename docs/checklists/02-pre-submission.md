@@ -86,8 +86,9 @@ Run this checklist before sharing the repo or doing the live walkthrough. Tick w
 | --- | ----------------------- | ------------------------------------------------- |
 | [ ] | Build with prod API URL | `VITE_API_BASE=https://oche-api.humza-butt.space` |
 | [ ] | Migrate prod            | `npm run db:migrate:prod`                         |
-| [ ] | Force RLS prod          | via `DATABASE_URL_PROD` + `db:force-rls`          |
-| [ ] | Deploy                  | Tag `v*` or `npm run deploy:prod`                 |
+| [ ] | Force RLS prod          | `npm run db:force-rls:prod`                       |
+| [ ] | Seed prod (optional)    | `npm run db:seed:prod`                            |
+| [ ] | Deploy                  | Tag `v*` or `npm run deploy:prod:full`            |
 | [ ] | Smoke test prod URLs    | Same as staging                                   |
 
 ---

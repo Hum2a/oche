@@ -11,6 +11,8 @@ loadEnv({ path: resolve(dirname(fileURLToPath(import.meta.url)), '../../.env') }
  *   db:migrate            -> DATABASE_URL
  *   db:migrate:staging    -> DATABASE_URL_STAGING
  *   db:migrate:prod       -> DATABASE_URL_PROD
+ *   db:seed:staging       -> DATABASE_URL_STAGING
+ *   db:seed:prod          -> DATABASE_URL_PROD
  */
 export default defineConfig({
   schema: './src/schema.ts',
