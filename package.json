@@ -89,6 +89,8 @@
     "stats": "node scripts/stats.mjs",
     "rules:sync": "node scripts/rules-sync.mjs",
     "rules:check": "node scripts/rules-sync.mjs --check",
+    "git:sync-branches": "node scripts/sync-branches-from-master.mjs",
+    "git:sync-branches:push": "node scripts/sync-branches-from-master.mjs --push",
     "docs:api": "typedoc",
     "export:openapi": "node scripts/export-openapi.mjs",
     "icons:generate": "node scripts/generate-icons.mjs",
