@@ -137,7 +137,7 @@ Shows RLS isolation in the interview without a full auth provider.
 | Scripted score events | `packages/db/src/seed.ts` - 85 interleaved events across 6 sessions (501, killer, comeback arcs) |
 | Purpose               | Live/final analytics charts and race lines have realistic shape in demo                          |
 
-Re-seed after pull: `npm run db:seed` (or `db:seed:staging` on deploy).
+Re-seed after pull: `npm run db:seed` (local), `db:seed:staging`, or `db:seed:prod` per environment.
 
 ---
 

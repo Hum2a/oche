@@ -219,8 +219,9 @@ db:migrate         apply to the env in DATABASE_URL
 db:migrate:staging apply to Neon staging branch
 db:migrate:prod    apply to Neon prod branch
 db:studio          drizzle studio
-db:seed            seed current env (idempotent)
+db:seed            seed current env (idempotent; demo owners A + B only)
 db:seed:staging    seed staging
+db:seed:prod       seed production (demo owners only — does not wipe other owners)
 db:reset           drop + recreate + migrate + seed (local/staging only; guarded against prod)
 db:rls:check       fail if any table lacks RLS enabled+forced, or app role can bypass
 ```
@@ -349,7 +350,7 @@ Tooling:
 - drizzle.config.ts reads DATABASE_URL; the Worker connects THROUGH Hyperdrive at runtime (Neon direct URL
   for migrations/seed). Provide a db helper that, per request, opens a transaction and SET LOCAL
   app.current_owner before queries.
-- Scripts: db:generate, db:migrate, db:migrate:staging, db:migrate:prod, db:seed, db:seed:staging, db:reset
+- Scripts: db:generate, db:migrate, db:migrate:staging, db:migrate:prod, db:seed, db:seed:staging, db:seed:prod, db:reset
   (guarded so it refuses if the target looks like prod), and db:rls:check (query pg_class: fail if any table
   has relrowsecurity=false or relforcerowsecurity=false; assert the app role is NOT a bypassrls role).
 - Seed: ~6 sessions across 2 owner_ids (to prove isolation), mixed active/completed, 2–4 players each with

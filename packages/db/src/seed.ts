@@ -7,12 +7,13 @@
  *   - Other modes: cumulative positive deltas, leader = highest total
  */
 import './load-env.js';
-import { eq } from 'drizzle-orm';
+import { eq, inArray } from 'drizzle-orm';
 import { createDb } from './client.js';
 import { players, scoreEvents, sessions } from './schema.js';
 
 const OWNER_A = '11111111-1111-1111-1111-111111111111';
 const OWNER_B = '22222222-2222-2222-2222-222222222222';
+const SEED_OWNERS = [OWNER_A, OWNER_B];
 
 const VIDEO_URL = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4';
 const VIDEO_POSTER =
@@ -277,8 +278,8 @@ async function main() {
   if (!url) throw new Error('DATABASE_URL is required for seeding');
   const db = createDb(url);
 
-  // Idempotent: clear prior seed rows for these owners.
-  await db.delete(sessions); // cascades to players + score_events
+  // Idempotent: replace demo sessions for the two seed owners only (safe on prod).
+  await db.delete(sessions).where(inArray(sessions.ownerId, SEED_OWNERS)); // cascades to players + score_events
 
   for (const spec of SESSION_SPECS) {
     await seedSession(db, spec);
