@@ -113,8 +113,6 @@ The brief asks for short explanations on five topics. Each is in [README.md](REA
 
 ## Notable extras (beyond the brief)
 
-Each is defensible in interview - tied to production thinking, not scope creep for its own sake.
-
 | Extra                            | Why it matters for 501                                                                               |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | **RLS + isolation tests**        | Multi-venue / multi-operator data separation - defence in depth beyond app filters                   |
