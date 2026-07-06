@@ -329,6 +329,77 @@
     animation-delay: calc(var(--col-i, 0) * 55ms + 160ms);
   }
 
+  .oche-chart-pie-slice {
+    cursor: pointer;
+    transition:
+      filter var(--duration-fast) var(--ease-oche),
+      opacity var(--duration-fast) var(--ease-oche);
+  }
+
+  .oche-chart-pie-slice[data-dimmed='true'] {
+    opacity: 0.35;
+  }
+
+  .oche-chart-pie-slice[data-hovered='true'] {
+    filter: brightness(1.15);
+  }
+
+  .oche-chart-bar {
+    transition:
+      filter var(--duration-fast) var(--ease-oche),
+      opacity var(--duration-fast) var(--ease-oche);
+  }
+
+  .oche-chart-bar[data-dimmed='true'] {
+    opacity: 0.35;
+  }
+
+  .oche-chart-bar[data-hovered='true'] {
+    filter: brightness(1.2);
+  }
+
+  .oche-chart-dot {
+    transform-origin: center;
+    transform-box: fill-box;
+    transition: transform var(--duration-fast) var(--ease-spring);
+  }
+
+  .oche-chart-hit:hover .oche-chart-dot {
+    transform: scale(1.4);
+  }
+
+  .oche-chart-legend-row[data-hovered='true'] {
+    background: color-mix(in srgb, var(--color-oche) 8%, transparent);
+  }
+
+  .oche-chart-legend-row:hover .oche-chart-player-bar {
+    filter: brightness(1.12);
+  }
+
+  .oche-chart-player-bar {
+    transition: filter var(--duration-fast) var(--ease-oche);
+  }
+
+  .oche-chart-stat:hover {
+    border-color: color-mix(in srgb, var(--color-oche) 30%, var(--color-line));
+  }
+
+  .oche-chart-tooltip {
+    animation: oche-chart-tooltip-in 0.15s var(--ease-oche) both;
+  }
+
+  @keyframes oche-chart-tooltip-in {
+    from {
+      opacity: 0;
+      transform: translateY(calc(-100% + 4px));
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(-100%);
+    }
+  }
+
   .oche-scorecard-backdrop {
     animation: oche-fade-in var(--duration-normal) var(--ease-oche) both;
   }

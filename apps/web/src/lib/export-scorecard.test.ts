@@ -1,6 +1,6 @@
 import type { Session } from '@oche/shared';
-import { describe, expect, it } from 'vitest';
-import { scorecardHtml } from './export-scorecard';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { exportSessionScorecard, printScorecardInIframe, scorecardHtml } from './export-scorecard';
 
 const labels = {
   title: 'Scorecard',
@@ -27,14 +27,22 @@ const session: Session = {
   videoPoster: null,
   players: [
     { id: 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', name: 'Alice', score: 0, photoUrl: null, position: 0 },
+    { id: 'cccccccc-cccc-cccc-cccc-cccccccccccc', name: 'Ben', score: 32, photoUrl: null, position: 1 },
   ],
   scoreEvents: [
     {
-      id: 'cccccccc-cccc-cccc-cccc-cccccccccccc',
+      id: 'dddddddd-dddd-dddd-dddd-dddddddddddd',
       playerId: 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb',
       delta: -40,
       newScore: 461,
       createdAt: '2026-06-01T12:05:00.000Z',
+    },
+    {
+      id: 'eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee',
+      playerId: 'cccccccc-cccc-cccc-cccc-cccccccccccc',
+      delta: -60,
+      newScore: 441,
+      createdAt: '2026-06-01T12:10:00.000Z',
     },
   ],
 };
@@ -47,9 +55,60 @@ describe('scorecardHtml', () => {
     expect(html).toContain('-40');
   });
 
+  it('ranks 501 players with the leader first', () => {
+    const html = scorecardHtml(session, labels);
+    expect(html.indexOf('Alice')).toBeLessThan(html.indexOf('Ben'));
+  });
+
   it('escapes HTML in titles', () => {
     const html = scorecardHtml({ ...session, title: '<script>x</script>' }, labels);
     expect(html).not.toContain('<script>x</script>');
     expect(html).toContain('&lt;script&gt;');
+  });
+});
+
+describe('exportSessionScorecard', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it('opens a blob URL in a new tab when the browser allows it', () => {
+    const createObjectURL = vi.fn(() => 'blob:scorecard');
+    const revokeObjectURL = vi.fn();
+    vi.stubGlobal('URL', { createObjectURL, revokeObjectURL });
+
+    const open = vi.spyOn(window, 'open').mockReturnValue({
+      addEventListener: vi.fn(),
+    } as unknown as Window);
+
+    exportSessionScorecard(session, labels);
+
+    expect(createObjectURL).toHaveBeenCalled();
+    expect(open).toHaveBeenCalledWith('blob:scorecard', '_blank');
+  });
+
+  it('falls back to an iframe when popups are blocked', () => {
+    vi.stubGlobal('URL', {
+      createObjectURL: vi.fn(() => 'blob:scorecard'),
+      revokeObjectURL: vi.fn(),
+    });
+    vi.spyOn(window, 'open').mockReturnValue(null);
+    const iframeSpy = vi.spyOn(document, 'createElement');
+
+    exportSessionScorecard(session, labels);
+
+    expect(iframeSpy).toHaveBeenCalledWith('iframe');
+  });
+});
+
+describe('printScorecardInIframe', () => {
+  it('writes the scorecard into a hidden iframe', () => {
+    const html = scorecardHtml(session, labels);
+    printScorecardInIframe(html);
+    const frame = document.querySelector('iframe');
+    expect(frame).not.toBeNull();
+    expect(frame?.contentDocument?.body.textContent).toContain('Friday Night 501');
+    frame?.remove();
   });
 });

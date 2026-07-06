@@ -8,8 +8,9 @@ import { GameGuideCard } from '@/components/GameGuideCard';
 import { Button } from '@/components/ui/button';
 import { FileField, SelectField, TextField } from '@/components/ui/form-fields';
 import { FIELD_TOOLTIPS } from '@/content/field-tooltips';
-import { GAME_GUIDES, GAME_OPTIONS, type GameId, resolveGameId } from '@/content/game-guides';
+import { GAME_GUIDES, GAME_OPTIONS, type GameId, type Leg501Start, resolveGameId, startingScoreForGame } from '@/content/game-guides';
 import { api } from '@/lib/api';
+import { useAuth } from '@/lib/auth';
 import { uploadMedia } from '@/lib/upload-media';
 import { cn } from '@/lib/utils';
 
@@ -21,10 +22,12 @@ const TITLE_HINTS: Record<GameId, string> = {
   general: 'Office League - Quarterfinal',
 };
 
-function titleForGuide(gameId: GameId, rawTitle: string): string {
+function titleForGuide(gameId: GameId, rawTitle: string, leg501: Leg501Start = 501): string {
   const trimmed = rawTitle.trim();
-  if (resolveGameId(trimmed) === gameId) return trimmed;
-  return `${GAME_GUIDES[gameId].name} - ${trimmed}`;
+  const guided = resolveGameId(trimmed) === gameId ? trimmed : `${GAME_GUIDES[gameId].name} - ${trimmed}`;
+  if (gameId !== '501' || leg501 === 501) return guided;
+  if (guided.toLowerCase().includes('301')) return guided;
+  return guided.includes('501') ? guided.replace(/501/g, '301') : `301 - ${guided}`;
 }
 
 /** Create a session with players and optional photos. */
@@ -32,7 +35,9 @@ export function CreateSession() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const qc = useQueryClient();
+  const { ownerId } = useAuth();
   const [gameId, setGameId] = useState<GameId>('501');
+  const [leg501, setLeg501] = useState<Leg501Start>(501);
   const [title, setTitle] = useState('');
   const [names, setNames] = useState(['', '']);
   const [photos, setPhotos] = useState<(File | null)[]>([null, null]);
@@ -74,8 +79,8 @@ export function CreateSession() {
   }
 
   function finishIntro() {
-    if (createdSession) {
-      qc.setQueryData(['session', createdSession.id], createdSession);
+    if (createdSession && ownerId) {
+      qc.setQueryData(['session', ownerId, createdSession.id], createdSession);
     }
     setShowMiniIntro(false);
     navigate('/', { replace: true });
@@ -97,22 +102,25 @@ export function CreateSession() {
 
     setUploading(true);
     setUploadProgress(0);
+    const sessionTitle = titleForGuide(gameId, title.trim(), leg501);
+    const openingScore = startingScoreForGame(gameId, sessionTitle);
     try {
       const withPhotos = await Promise.all(
         players.map(async (p, index) => {
           const file = photos[index];
+          const base = { name: p.name, score: openingScore, position: p.position };
           if (!file) {
             setUploadProgress(Math.round(((index + 1) / players.length) * 100));
-            return { name: p.name, score: 0, position: p.position };
+            return base;
           }
           const uploaded = await uploadMedia(file);
           setUploadProgress(Math.round(((index + 1) / players.length) * 100));
-          return { name: p.name, score: 0, position: p.position, photoUrl: uploaded.key };
+          return { ...base, photoUrl: uploaded.key };
         }),
       );
 
       create.mutate({
-        title: titleForGuide(gameId, title.trim()),
+        title: sessionTitle,
         status: 'active',
         players: withPhotos,
       });
@@ -153,6 +161,18 @@ export function CreateSession() {
           </SelectField>
 
           <GameGuideCard gameId={gameId} defaultOpen className="mb-1" />
+
+          {gameId === '501' ? (
+            <SelectField
+              label="Starting score"
+              tooltip="301 is a shorter leg - same rules, faster finish."
+              value={String(leg501)}
+              onChange={(e) => setLeg501(Number(e.target.value) as Leg501Start)}
+            >
+              <option value="501">501</option>
+              <option value="301">301</option>
+            </SelectField>
+          ) : null}
 
           <TextField
             label="Title"

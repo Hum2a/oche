@@ -141,4 +141,21 @@ describe('Overview', () => {
     expect(screen.getByLabelText('Alice score')).toHaveTextContent('180');
     expect(patchScores).toHaveBeenCalledWith(SESSION_ID, [{ playerId: PLAYER_ID, set: 180 }]);
   });
+
+  it('does not increase a 501 score above the leg maximum', async () => {
+    vi.mocked(api.getSession).mockResolvedValue({
+      ...session,
+      players: [{ id: PLAYER_ID, name: 'Alice', score: 501, photoUrl: null, position: 0 }],
+    });
+    const user = userEvent.setup();
+    renderOverview();
+
+    await screen.findByRole('heading', { name: summary.title });
+    expect(screen.getByLabelText('Alice score')).toHaveTextContent('501');
+    expect(screen.getByRole('button', { name: 'Increase Alice' })).toBeDisabled();
+
+    await user.click(screen.getByRole('button', { name: 'Increase Alice' }));
+    expect(screen.getByLabelText('Alice score')).toHaveTextContent('501');
+    expect(patchScores).not.toHaveBeenCalled();
+  });
 });

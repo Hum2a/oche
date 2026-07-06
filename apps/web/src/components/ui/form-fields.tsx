@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -138,49 +138,73 @@ export type FileFieldProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, '
   tooltip: string;
 };
 
-export function FileField({ label, tooltip, id, className, onChange, disabled, ...props }: FileFieldProps) {
+export function FileField({ label, tooltip, id, className, onChange, disabled, accept, ...props }: FileFieldProps) {
   const uid = useId();
   const inputId = id ?? uid;
   const tipId = `${inputId}-tip`;
   const inputRef = useRef<HTMLInputElement>(null);
   const [fileName, setFileName] = useState<string | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     setFileName(file?.name ?? null);
+    setPreviewUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      if (file?.type.startsWith('image/')) return URL.createObjectURL(file);
+      return null;
+    });
     onChange?.(e);
   }
 
   return (
     <div className={cn('field-root grid gap-1.5 text-sm', className)}>
       <FieldLabelRow label={label} tooltip={tooltip} htmlFor={inputId} tipId={tipId} />
-      <div className="flex flex-wrap items-center gap-2">
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="oche-press shrink-0"
-          title={tooltip}
-          aria-describedby={tipId}
-          disabled={disabled}
-          onClick={() => inputRef.current?.click()}
-        >
-          {fileName ? 'Change file' : 'Choose file'}
-        </Button>
-        <span
-          className={cn(
-            'min-w-0 truncate text-xs',
-            fileName ? 'text-[var(--color-chalk)]' : 'text-[var(--color-muted)]',
-          )}
-          title={fileName ?? undefined}
-        >
-          {fileName ?? 'No file chosen'}
-        </span>
+      <div className="flex flex-wrap items-center gap-3">
+        {previewUrl ? (
+          <img
+            src={previewUrl}
+            alt=""
+            width={56}
+            height={56}
+            className="h-14 w-14 shrink-0 rounded-full border border-[var(--color-line)] bg-[var(--color-line)] object-cover oche-enter-fade"
+          />
+        ) : null}
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="oche-press shrink-0"
+            title={tooltip}
+            aria-describedby={tipId}
+            disabled={disabled}
+            onClick={() => inputRef.current?.click()}
+          >
+            {fileName ? 'Change file' : 'Choose file'}
+          </Button>
+          <span
+            className={cn(
+              'min-w-0 truncate text-xs',
+              fileName ? 'text-[var(--color-chalk)]' : 'text-[var(--color-muted)]',
+            )}
+            title={fileName ?? undefined}
+          >
+            {fileName ?? 'No file chosen'}
+          </span>
+        </div>
       </div>
       <input
         ref={inputRef}
         id={inputId}
         type="file"
+        accept={accept}
         title={tooltip}
         aria-describedby={tipId}
         aria-label={label}

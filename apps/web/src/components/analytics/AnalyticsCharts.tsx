@@ -1,5 +1,6 @@
-import { useMemo, type CSSProperties, type ReactNode } from 'react';
+import { useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ChartTooltip, useChartTooltip } from '@/components/analytics/ChartTooltip';
 import {
   DEFAULT_CHART_PAD,
   pathLengthFromPoints,
@@ -51,6 +52,8 @@ function ScoreRaceChart({
   animateKey: number;
   emptyMessage: string;
 }) {
+  const { t } = useTranslation();
+  const { tip, show, move, hide } = useChartTooltip();
   const active = series.filter((s) => s.points.length > 1);
   if (!active.length) return <ChartEmpty message={emptyMessage} />;
 
@@ -67,7 +70,8 @@ function ScoreRaceChart({
   const xTicks = Array.from({ length: xMax + 1 }, (_, i) => i);
 
   return (
-    <figure key={`line-${animateKey}`}>
+    <figure key={`line-${animateKey}`} className="relative" onMouseLeave={hide}>
+      <ChartTooltip tip={tip} onDismiss={hide} />
       <svg
         viewBox={`0 0 ${LINE_W} ${LINE_H}`}
         className="oche-analytics-svg w-full"
@@ -122,7 +126,7 @@ function ScoreRaceChart({
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="oche-analytics-line"
+                className="oche-analytics-line oche-chart-line"
                 style={
                   {
                     ['--line-i' as string]: i,
@@ -131,17 +135,40 @@ function ScoreRaceChart({
                   } as CSSProperties
                 }
               />
-              {s.points.slice(-1).map((p) => (
-                <circle
-                  key={`dot-${p.visit}`}
-                  cx={xScale(p.visit)}
-                  cy={yScale(p.value)}
-                  r="3.5"
-                  fill={s.color}
-                  className="oche-analytics-dot"
-                  style={{ ['--line-i' as string]: i }}
-                />
-              ))}
+              {s.points.map((p) => {
+                if (p.visit === 0) return null;
+                const cx = xScale(p.visit);
+                const cy = yScale(p.value);
+                return (
+                  <g
+                    key={`${s.playerId}-${p.visit}`}
+                    className="oche-chart-hit"
+                    onMouseEnter={(e) =>
+                      show(
+                        e,
+                        s.name,
+                        t('analytics.tooltipRacePoint', {
+                          visit: p.visit,
+                          value: p.value,
+                          label,
+                        }),
+                      )
+                    }
+                    onMouseMove={move}
+                    onMouseLeave={hide}
+                  >
+                    <circle cx={cx} cy={cy} r="10" fill="transparent" className="cursor-pointer" />
+                    <circle
+                      cx={cx}
+                      cy={cy}
+                      r="3.5"
+                      fill={s.color}
+                      className="oche-analytics-dot oche-chart-dot"
+                      style={{ ['--line-i' as string]: i }}
+                    />
+                  </g>
+                );
+              })}
             </g>
           );
         })}
@@ -168,40 +195,68 @@ function VisitSharePie({
   animateKey: number;
   emptyMessage: string;
 }) {
+  const { t } = useTranslation();
+  const { tip, show, move, hide } = useChartTooltip();
+  const [highlightId, setHighlightId] = useState<string | null>(null);
   const active = slices.filter((s) => s.value > 0);
   const arcs = useMemo(() => pieArcs(active, PIE_SIZE / 2, PIE_SIZE / 2, PIE_SIZE / 2 - 4), [active]);
 
   if (!active.length) return <ChartEmpty message={emptyMessage} />;
 
+  const revealSlice = (e: React.MouseEvent, slice: PieSlice) => {
+    setHighlightId(slice.playerId);
+    show(
+      e,
+      slice.name,
+      t('analytics.tooltipVisitShare', { visits: slice.value, pct: slice.pct }),
+    );
+  };
+
   return (
-    <figure key={`pie-${animateKey}`} className="flex flex-col items-center gap-3 sm:flex-row sm:items-start">
+    <figure
+      key={`pie-${animateKey}`}
+      className="relative flex flex-col items-center gap-3 sm:flex-row sm:items-start"
+      onMouseLeave={() => {
+        hide();
+        setHighlightId(null);
+      }}
+    >
+      <ChartTooltip tip={tip} onDismiss={hide} />
       <svg
         viewBox={`0 0 ${PIE_SIZE} ${PIE_SIZE}`}
         className="oche-analytics-svg h-[7.5rem] w-[7.5rem] shrink-0"
         role="img"
         aria-label="Visit share by player"
       >
-        {arcs.map((arc, i) => (
+        {arcs.map((arc, i) => {
+          const slice = active.find((s) => s.playerId === arc.playerId);
+          return (
           <path
             key={arc.playerId}
             d={arc.d}
             fill={arc.color}
-            className="oche-analytics-pie-slice"
+            className="oche-analytics-pie-slice oche-chart-pie-slice"
+            data-dimmed={highlightId != null && highlightId !== arc.playerId ? 'true' : undefined}
+            data-hovered={highlightId === arc.playerId ? 'true' : undefined}
             style={{ ['--slice-i' as string]: i }}
+            onMouseEnter={(e) => slice && revealSlice(e, slice)}
+            onMouseMove={move}
+            onMouseLeave={() => setHighlightId(null)}
           />
-        ))}
+          );
+        })}
         <circle
           cx={PIE_SIZE / 2}
           cy={PIE_SIZE / 2}
           r={PIE_SIZE / 2 - 28}
-          className="fill-[var(--color-surface)]"
+          className="fill-[var(--color-surface)] pointer-events-none"
         />
         <text
           x={PIE_SIZE / 2}
           y={PIE_SIZE / 2}
           textAnchor="middle"
           dominantBaseline="middle"
-          className="fill-[var(--color-chalk)] text-[11px] font-medium"
+          className="fill-[var(--color-chalk)] text-[11px] font-medium pointer-events-none"
         >
           {active.reduce((s, v) => s + v.value, 0)}
         </text>
@@ -209,17 +264,24 @@ function VisitSharePie({
           x={PIE_SIZE / 2}
           y={PIE_SIZE / 2 + 12}
           textAnchor="middle"
-          className="fill-[var(--color-muted)] text-[8px]"
+          className="fill-[var(--color-muted)] text-[8px] pointer-events-none"
         >
           visits
         </text>
       </svg>
       <ul className="min-w-0 flex-1 space-y-1.5 text-xs">
         {active.map((s) => (
-          <li key={s.playerId} className="flex items-center justify-between gap-2">
+          <li
+            key={s.playerId}
+            className="oche-chart-legend-row flex cursor-default items-center justify-between gap-2 rounded px-1 py-0.5 transition-colors hover:bg-[var(--color-canvas)]/60"
+            data-hovered={highlightId === s.playerId ? 'true' : undefined}
+            onMouseEnter={(e) => revealSlice(e, s)}
+            onMouseMove={move}
+            onMouseLeave={() => setHighlightId(null)}
+          >
             <span className="flex min-w-0 items-center gap-1.5">
               <span
-                className="inline-block h-2 w-2 shrink-0 rounded-sm"
+                className="inline-block h-2 w-2 shrink-0 rounded-sm transition-transform"
                 style={{ background: s.color }}
                 aria-hidden
               />
@@ -244,6 +306,10 @@ function VisitSizeBars({
   emptyMessage: string;
   caption: string;
 }) {
+  const { t } = useTranslation();
+  const { tip, show, move, hide } = useChartTooltip();
+  const [highlightIndex, setHighlightIndex] = useState<number | null>(null);
+
   if (!bars.length) return <ChartEmpty message={emptyMessage} />;
 
   const pad = { top: 8, right: 8, bottom: 22, left: 8 };
@@ -252,7 +318,8 @@ function VisitSizeBars({
   const barW = Math.min(22, slot * 0.65);
 
   return (
-    <figure key={`bars-${animateKey}`}>
+    <figure key={`bars-${animateKey}`} className="relative" onMouseLeave={hide}>
+      <ChartTooltip tip={tip} onDismiss={hide} />
       <svg
         viewBox={`0 0 ${BAR_W} ${BAR_H}`}
         className="oche-analytics-svg w-full"
@@ -265,7 +332,27 @@ function VisitSizeBars({
           const y = BAR_H - pad.bottom - h;
 
           return (
-            <g key={`${bar.visit}-${bar.playerId}`}>
+            <g
+              key={`${bar.visit}-${bar.playerId}`}
+              className="oche-chart-hit cursor-pointer"
+              onMouseEnter={(e) => {
+                setHighlightIndex(i);
+                show(
+                  e,
+                  bar.playerName,
+                  t('analytics.tooltipVisitBar', { visit: bar.visit, points: bar.points }),
+                );
+              }}
+              onMouseMove={move}
+              onMouseLeave={() => setHighlightIndex(null)}
+            >
+              <rect
+                x={x - (slot - barW) / 2}
+                y={pad.top}
+                width={slot}
+                height={BAR_H - pad.top - pad.bottom}
+                fill="transparent"
+              />
               <rect
                 x={x}
                 y={y}
@@ -273,14 +360,16 @@ function VisitSizeBars({
                 height={h}
                 rx="2"
                 fill={bar.color}
-                className="oche-analytics-col-fill"
+                className="oche-analytics-col-fill oche-chart-bar"
+                data-dimmed={highlightIndex != null && highlightIndex !== i ? 'true' : undefined}
+                data-hovered={highlightIndex === i ? 'true' : undefined}
                 style={{ ['--col-i' as string]: i }}
               />
               <text
                 x={x + barW / 2}
                 y={BAR_H - 6}
                 textAnchor="middle"
-                className="fill-[var(--color-muted)] text-[8px]"
+                className="fill-[var(--color-muted)] text-[8px] pointer-events-none"
               >
                 {bar.visit}
               </text>

@@ -4,7 +4,10 @@
  * Mirror index: docs/GAME-GUIDES.md · Cursor rule: .cursor/rules/32-game-guides.mdc
  */
 
-export type GameId = '501' | 'around-the-clock' | 'cricket' | 'killer' | 'general';
+import { resolveGameId, startingScoreForGame as startingScoreForGameWithContext, type GameId } from '@oche/shared';
+
+export type { GameId, GameScoreContext, Leg501Start, ScoreBounds } from '@oche/shared';
+export { resolveGameId, scoreBoundsForGame, scoreBoundsForTitle, leg501FromTitle } from '@oche/shared';
 
 export type GameGuide = {
   id: GameId;
@@ -107,20 +110,15 @@ export const GAME_OPTIONS = (Object.keys(GAME_GUIDES) as GameId[]).map((id) => (
   label: GAME_GUIDES[id].name,
 }));
 
-/** Infer game mode from session title (seed titles include keywords). */
-export function resolveGameId(title: string): GameId {
-  const t = title.toLowerCase();
-  if (t.includes('501')) return '501';
-  if (t.includes('around the clock') || t.includes('around-the-clock')) return 'around-the-clock';
-  if (t.includes('cricket')) return 'cricket';
-  if (t.includes('killer') || t.includes('bullseye') || t.includes('bonanza')) return 'killer';
-  return 'general';
-}
-
 export function getGameGuide(id: GameId): GameGuide {
   return GAME_GUIDES[id];
 }
 
 export function getGameGuideForTitle(title: string): GameGuide {
   return getGameGuide(resolveGameId(title));
+}
+
+/** Opening score on the board when a session is created. */
+export function startingScoreForGame(gameId: GameId, title: string): number {
+  return startingScoreForGameWithContext(gameId, { title });
 }

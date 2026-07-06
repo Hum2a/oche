@@ -1,4 +1,5 @@
 import type { Session } from '@oche/shared';
+import { resolveGameId } from '@oche/shared';
 
 export type ScorecardLabels = {
   title: string;
@@ -36,17 +37,32 @@ export function formatScorecardDate(iso: string): string {
   return formatDate(iso);
 }
 
+function rankedPlayers(session: Session): Session['players'] {
+  const sorted = [...session.players];
+  const gameId = resolveGameId(session.title);
+  if (gameId === '501') sorted.sort((a, b) => a.score - b.score);
+  else sorted.sort((a, b) => b.score - a.score);
+  return sorted;
+}
+
+function orderedEvents(session: Session): Session['scoreEvents'] {
+  return [...(session.scoreEvents ?? [])].sort(
+    (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
+  );
+}
+
 function scorecardHtml(session: Session, labels: ScorecardLabels): string {
   const playerNames = new Map(session.players.map((p) => [p.id, p.name]));
 
-  const playerRows = session.players
+  const playerRows = rankedPlayers(session)
     .map(
       (p) =>
         `<tr><td>${escapeHtml(p.name)}</td><td style="text-align:right;font-weight:600">${p.score}</td></tr>`,
     )
     .join('');
 
-  const eventRows = session.scoreEvents
+  const events = orderedEvents(session);
+  const eventRows = events
     .map((e) => {
       const name = playerNames.get(e.playerId) ?? labels.player;
       const delta = e.delta > 0 ? `+${e.delta}` : String(e.delta);
@@ -88,7 +104,7 @@ function scorecardHtml(session: Session, labels: ScorecardLabels): string {
     <tbody>${playerRows}</tbody>
   </table>
   ${
-    session.scoreEvents.length
+    events.length
       ? `<h2>${escapeHtml(labels.events)}</h2>
   <table>
     <thead><tr>
@@ -102,20 +118,57 @@ function scorecardHtml(session: Session, labels: ScorecardLabels): string {
       : ''
   }
   <footer>${escapeHtml(labels.footer)}</footer>
-  <script>window.onload = () => { window.print(); };</script>
+  <script>window.addEventListener('load', () => { window.focus(); window.print(); });</script>
 </body>
 </html>`;
+}
+
+function printScorecardInIframe(html: string): void {
+  const frame = document.createElement('iframe');
+  frame.setAttribute('aria-hidden', 'true');
+  frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+  document.body.appendChild(frame);
+
+  const cleanup = () => window.setTimeout(() => frame.remove(), 1_000);
+  const triggerPrint = () => {
+    const win = frame.contentWindow;
+    if (win && typeof win.print === 'function') {
+      win.focus();
+      win.print();
+    }
+    cleanup();
+  };
+
+  const doc = frame.contentDocument ?? frame.contentWindow?.document;
+  if (!doc) {
+    frame.remove();
+    return;
+  }
+
+  doc.open();
+  doc.write(html);
+  doc.close();
+
+  if (frame.contentWindow?.document.readyState === 'complete') triggerPrint();
+  else frame.addEventListener('load', triggerPrint, { once: true });
 }
 
 /** Open a print-ready scorecard in a new tab (Save as PDF via browser print). */
 export function exportSessionScorecard(session: Session, labels: ScorecardLabels): void {
   const html = scorecardHtml(session, labels);
-  const win = window.open('', '_blank', 'noopener,noreferrer,width=800,height=900');
-  if (!win) return;
-  win.document.open();
-  win.document.write(html);
-  win.document.close();
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+
+  // Do not pass noopener - it makes window.open return null and silently breaks export.
+  const win = window.open(url, '_blank');
+  if (win) {
+    win.addEventListener('load', () => URL.revokeObjectURL(url), { once: true });
+    return;
+  }
+
+  URL.revokeObjectURL(url);
+  printScorecardInIframe(html);
 }
 
 /** @internal exported for unit tests */
-export { scorecardHtml };
+export { scorecardHtml, printScorecardInIframe };
