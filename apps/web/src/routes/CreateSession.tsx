@@ -10,6 +10,7 @@ import { FileField, SelectField, TextField } from '@/components/ui/form-fields';
 import { FIELD_TOOLTIPS } from '@/content/field-tooltips';
 import { GAME_GUIDES, GAME_OPTIONS, type GameId, resolveGameId } from '@/content/game-guides';
 import { api } from '@/lib/api';
+import { useAuth } from '@/lib/auth';
 import { uploadMedia } from '@/lib/upload-media';
 import { cn } from '@/lib/utils';
 
@@ -32,6 +33,7 @@ export function CreateSession() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const qc = useQueryClient();
+  const { ownerId } = useAuth();
   const [gameId, setGameId] = useState<GameId>('501');
   const [title, setTitle] = useState('');
   const [names, setNames] = useState(['', '']);
@@ -74,8 +76,8 @@ export function CreateSession() {
   }
 
   function finishIntro() {
-    if (createdSession) {
-      qc.setQueryData(['session', createdSession.id], createdSession);
+    if (createdSession && ownerId) {
+      qc.setQueryData(['session', ownerId, createdSession.id], createdSession);
     }
     setShowMiniIntro(false);
     navigate('/', { replace: true });
