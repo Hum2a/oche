@@ -83,6 +83,7 @@
     "release:patch": "node scripts/release.mjs --patch",
     "release:minor": "node scripts/release.mjs --minor",
     "release:major": "node scripts/release.mjs --major",
+    "release:initial": "node scripts/release.mjs --initial",
     "release:dry-run": "node scripts/release.mjs --patch --dry-run",
     "version:sync": "node scripts/sync-version-pins.mjs",
     "loc": "node scripts/loc.mjs",

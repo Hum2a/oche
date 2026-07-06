@@ -50,6 +50,7 @@ Options:
   --patch           Increment patch version (v0.0.X) (default when bumping)
   --name NAME       Append custom name to version (e.g., beta → v1.0.0-beta)
   --set-tag TAG     Set specific tag (vX.Y.Z or vX.Y.Z-NAME)
+  --initial         Tag current package.json version (first release; no bump)
   --current         Show current release tag and version pins
   --force           Force tag creation even if commit is already tagged
   --no-push         Commit and tag locally without pushing to origin
@@ -61,6 +62,7 @@ Examples:
   npm run release:patch
   npm run release:minor
   npm run release:major
+  npm run release:initial
   npm run release -- --set-tag v1.2.3
   npm run release:dry-run
 
@@ -74,6 +76,7 @@ function parseArgs(argv) {
     increment: '',
     name: '',
     setTag: '',
+    initial: false,
     showCurrent: false,
     force: false,
     noPush: false,
@@ -94,6 +97,9 @@ function parseArgs(argv) {
         break;
       case '--name':
         opts.name = argv[++i] ?? '';
+        break;
+      case '--initial':
+        opts.initial = true;
         break;
       case '--set-tag':
         opts.setTag = argv[++i] ?? '';
@@ -125,9 +131,10 @@ function parseArgs(argv) {
     }
   }
 
-  if (!opts.increment && !opts.showCurrent) {
-    console.error('Error: No version bump specified (--major, --minor, --patch, or --set-tag).\n');
+  if (!opts.increment && !opts.showCurrent && !opts.initial) {
+    console.error('Error: No version bump specified (--major, --minor, --patch, --set-tag, or --initial).\n');
     console.error('Use dedicated npm scripts (recommended):');
+    console.error('  npm run release:initial   # first release: tag package.json version (e.g. v1.0.0)');
     console.error('  npm run release:patch');
     console.error('  npm run release:minor');
     console.error('  npm run release:major');
@@ -276,6 +283,12 @@ function generateChangelogFromCommits(sinceTag) {
   return `${blocks.join('\n\n')}\n`;
 }
 
+function changelogHasVersion(versionNumber) {
+  if (!existsSync(CHANGELOG_FILE)) return false;
+  const text = readFileSync(CHANGELOG_FILE, 'utf8');
+  return new RegExp(`^## \\[${versionNumber.replace(/\./g, '\\.')}\\]`, 'm').test(text);
+}
+
 function updateChangelogCompareLinks(newTag, previousTag) {
   if (!existsSync(CHANGELOG_FILE)) return;
   const url = repoUrl();
@@ -390,7 +403,10 @@ if (opts.showCurrent) {
 }
 
 let newTag;
-if (opts.increment === 'set') {
+if (opts.initial) {
+  newTag = `v${readRootVersion()}`;
+  console.log(`Initial release tag from package.json: ${newTag}`);
+} else if (opts.increment === 'set') {
   newTag = opts.setTag;
   console.log(`Setting tag directly to: ${newTag}`);
 } else {
@@ -398,6 +414,9 @@ if (opts.increment === 'set') {
     const pkgVersion = readRootVersion();
     latestTag = pkgVersion && pkgVersion !== '0.0.0' ? `v${pkgVersion}` : 'v0.0.0';
     console.log(`No git tags found. Baseline: ${latestTag}`);
+    console.log(
+      `Hint: for the first release at ${latestTag}, use "npm run release:initial" (not release:major).`,
+    );
   } else {
     console.log(`Current release tag: ${latestTag}`);
   }
@@ -410,7 +429,12 @@ if (opts.increment === 'set') {
 }
 
 const versionSemver = semverFromTag(newTag);
-const updateChangelogFile = !opts.name && existsSync(CHANGELOG_FILE);
+const versionNumber = versionSemver.replace(/-.*$/, '');
+let updateChangelogFile = !opts.name && existsSync(CHANGELOG_FILE);
+if (updateChangelogFile && (opts.initial || opts.increment === 'set') && changelogHasVersion(versionNumber)) {
+  console.log(`CHANGELOG already documents v${versionNumber} - skipping changelog update`);
+  updateChangelogFile = false;
+}
 
 if (opts.dryRun) {
   console.log('\nDry run - would release:');
