@@ -39,9 +39,9 @@ Run this checklist before sharing the repo or doing the live walkthrough. Tick w
 |     | Step       | Command               |
 | --- | ---------- | --------------------- |
 | [x] | Full check | `npm run check`       |
-| [ ] | RLS proof  | `npm run test:rls`    |
-| [ ] | E2E        | `npm run test:e2e`    |
-| [ ] | Rules sync | `npm run rules:check` |
+| [x] | RLS proof  | `npm run test:rls`    |
+| [x] | E2E        | `npm run test:e2e`    |
+| [x] | Rules sync | `npm run rules:check` |
 
 ---
 
@@ -49,15 +49,15 @@ Run this checklist before sharing the repo or doing the live walkthrough. Tick w
 
 |     | Resource                 | Staging                                   | Production                  | Notes                                         |
 | --- | ------------------------ | ----------------------------------------- | --------------------------- | --------------------------------------------- |
-| [ ] | Neon branch + URL        |                                           |                             | In `.env` as `DATABASE_URL_STAGING` / `_PROD` |
-| [ ] | Hyperdrive config        | UUID in `wrangler.toml`                   | UUID in `wrangler.toml`     | `npx wrangler hyperdrive list`                |
-| [ ] | R2 bucket                | `oche-media-r2-staging` (or name in toml) | `oche-media-r2-prod`        | `npx wrangler r2 bucket list`                 |
-| [ ] | Worker custom domain     | `oche-api-staging.humza-butt.space`       | `oche-api.humza-butt.space` |                                               |
-| [ ] | Pages project            | `oche-staging`                            | `oche`                      |                                               |
-| [ ] | Pages custom domain      | `oche-staging.humza-butt.space`           | `oche.humza-butt.space`     | `npm run pages:domains`                       |
-| [ ] | DNS CNAMEs               | 4 records                                 |                             | See [ENVIRONMENTS.md](../ENVIRONMENTS.md)     |
-| [ ] | Wrangler / Pages secrets | `MEDIA_SIGNING_SECRET`, `OCHE_JWT_SECRET` | same                        | `npm run cf:sync` (from `.env`)               |
-| [ ] | GitHub secrets           | `CLOUDFLARE_*`, `DATABASE_URL_*`          |                             | For CI deploy workflows                       |
+| [x] | Neon branch + URL        |                                           |                             | In `.env` as `DATABASE_URL_STAGING` / `_PROD` |
+| [x] | Hyperdrive config        | UUID in `wrangler.toml`                   | UUID in `wrangler.toml`     | `npx wrangler hyperdrive list`                |
+| [x] | R2 bucket                | `oche-media-r2-staging` (or name in toml) | `oche-media-r2-prod`        | `npx wrangler r2 bucket list`                 |
+| [x] | Worker custom domain     | `oche-api-staging.humza-butt.space`       | `oche-api.humza-butt.space` |                                               |
+| [x] | Pages project            | `oche-staging`                            | `oche`                      |                                               |
+| [x] | Pages custom domain      | `oche-staging.humza-butt.space`           | `oche.humza-butt.space`     | `npm run pages:domains`                       |
+| [x] | DNS CNAMEs               | 4 records                                 |                             | See [ENVIRONMENTS.md](../ENVIRONMENTS.md)     |
+| [x] | Wrangler / Pages secrets | `MEDIA_SIGNING_SECRET`, `OCHE_JWT_SECRET` | same                        | `npm run cf:sync` (from `.env`)               |
+| [x] | GitHub secrets           | `CLOUDFLARE_*`, `DATABASE_URL_*`          |                             | For CI deploy workflows                       |
 
 ---
 
@@ -65,16 +65,16 @@ Run this checklist before sharing the repo or doing the live walkthrough. Tick w
 
 |     | Step                    | Command / action                                                 |
 | --- | ----------------------- | ---------------------------------------------------------------- |
-| [ ] | Build SPA with API URL  | `npm run build:web:staging` (sets `VITE_API_BASE` automatically) |
-| [ ] | Migrate staging DB      | `npm run db:migrate:staging`                                     |
-| [ ] | Force RLS on staging    | `npm run db:force-rls:staging`                                   |
-| [ ] | Seed staging (optional) | `npm run db:seed:staging`                                        |
-| [ ] | Deploy                  | `npm run deploy:staging:full` **or** CI on `master` push         |
-| [ ] | API health              | `curl https://oche-api-staging.humza-butt.space/health`          |
-| [ ] | SPA loads               | Open `https://oche-staging.humza-butt.space` (not `*.pages.dev`) |
-| [ ] | URL smoke               | `npm run verify:urls:staging`                                    |
-| [ ] | SPA talks to API        | No CORS errors in DevTools; sessions load                        |
-| [ ] | Score edit on staging   | Same as local demo                                               |
+| [x] | Build SPA with API URL  | `npm run build:web:staging` (sets `VITE_API_BASE` automatically) |
+| [x] | Migrate staging DB      | `npm run db:migrate:staging`                                     |
+| [x] | Force RLS on staging    | `npm run db:force-rls:staging`                                   |
+| [x] | Seed staging (optional) | `npm run db:seed:staging`                                        |
+| [x] | Deploy                  | `npm run deploy:staging:full` **or** CI on `master` push         |
+| [x] | API health              | `curl https://oche-api-staging.humza-butt.space/health`          |
+| [x] | SPA loads               | Open `https://oche-staging.humza-butt.space` (not `*.pages.dev`) |
+| [x] | URL smoke               | `npm run verify:urls:staging`                                    |
+| [x] | SPA talks to API        | No CORS errors in DevTools; sessions load                        |
+| [x] | Score edit on staging   | Same as local demo                                               |
 
 `deploy:web:staging` and `deploy:web:prod` run `build:web:*` before wrangler upload. Root `deploy:staging` / `deploy:prod` include build in their step chain.
 
@@ -84,13 +84,13 @@ Run this checklist before sharing the repo or doing the live walkthrough. Tick w
 
 |     | Step                    | Command / action                                     |
 | --- | ----------------------- | ---------------------------------------------------- |
-| [ ] | Build with prod API URL | `npm run build:web:prod`                             |
-| [ ] | Migrate prod            | `npm run db:migrate:prod`                            |
-| [ ] | Force RLS prod          | `npm run db:force-rls:prod`                          |
-| [ ] | Seed prod (optional)    | `npm run db:seed:prod`                               |
-| [ ] | Release tag             | `npm run release:initial` (first) or `release:patch` |
-| [ ] | Deploy                  | Tag push triggers CI, or `npm run deploy:prod:full`  |
-| [ ] | Smoke test prod URLs    | Same as staging                                      |
+| [x] | Build with prod API URL | `npm run build:web:prod`                             |
+| [x] | Migrate prod            | `npm run db:migrate:prod`                            |
+| [x] | Force RLS prod          | `npm run db:force-rls:prod`                          |
+| [x] | Seed prod (optional)    | `npm run db:seed:prod`                               |
+| [x] | Release tag             | `npm run release:initial` (first) or `release:patch` |
+| [x] | Deploy                  | Tag push triggers CI, or `npm run deploy:prod:full`  |
+| [x] | Smoke test prod URLs    | Same as staging                                      |
 
 ---
 
@@ -98,9 +98,9 @@ Run this checklist before sharing the repo or doing the live walkthrough. Tick w
 
 |     | Workflow                | Trigger       | Verified               |
 | --- | ----------------------- | ------------- | ---------------------- |
-| [ ] | `ci.yml`                | push `master` | Green on latest commit |
-| [ ] | `deploy-staging.yml`    | push `master` | Successful deploy      |
-| [ ] | `deploy-production.yml` | tag `v*`      | Optional until release |
+| [x] | `ci.yml`                | push `master` | Green on latest commit |
+| [x] | `deploy-staging.yml`    | push `master` | Successful deploy      |
+| [x] | `deploy-production.yml` | tag `v*`      | Optional until release |
 
 **CI gaps to check:** `ci.yml` runs `test:e2e` - ensure `DATABASE_URL` (or skip e2e in CI until secrets configured).
 
@@ -110,10 +110,10 @@ Run this checklist before sharing the repo or doing the live walkthrough. Tick w
 
 |     | Item                      | Location                                                        |
 | --- | ------------------------- | --------------------------------------------------------------- |
-| [ ] | Repo URL in SUBMISSION.md | [SUBMISSION.md](../../SUBMISSION.md) - primary hand-in doc      |
-| [ ] | Live + staging URLs work  | README + SUBMISSION - smoke-test before sharing                 |
-| [ ] | Interview tour rehearsed  | [INTERVIEW.md](../INTERVIEW.md) - 90 s demo + README talk track |
-| [ ] | Decision trade-offs ready | Private notes in `INTERVIEW-PREP.local.md` (gitignored)         |
+| [x] | Repo URL in SUBMISSION.md | [SUBMISSION.md](../../SUBMISSION.md) - primary hand-in doc      |
+| [x] | Live + staging URLs work  | README + SUBMISSION - smoke-test before sharing                 |
+| [x] | Interview tour rehearsed  | [INTERVIEW.md](../INTERVIEW.md) - 90 s demo + README talk track |
+| [x] | Decision trade-offs ready | Private notes in `INTERVIEW-PREP.local.md` (gitignored)         |
 
 ---
 
