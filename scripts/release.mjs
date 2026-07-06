@@ -26,7 +26,8 @@ function run(cmd, args = [], { silent = false, allowFail = false } = {}) {
   const result = spawnSync(cmd, args, {
     cwd: repoRoot,
     encoding: 'utf8',
-    shell: process.platform === 'win32',
+    // Never shell-wrap git/node — on Windows, `-m Release v1.0.0` splits into ref + message.
+    shell: false,
     stdio: silent ? 'pipe' : 'inherit',
   });
   if (result.status !== 0 && !allowFail) {
