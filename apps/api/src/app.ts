@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import type { Env } from './env.js';
+import { resolveCorsOrigin } from './lib/cors.js';
 import { logError } from './lib/logger.js';
 import { bodySizeLimit, healthHandler, rateLimit, securityHeaders, traceMiddleware } from './middleware.js';
 import { openApiDocument } from './openapi/spec.js';
@@ -16,7 +17,12 @@ export function createApp() {
   app.use('*', traceMiddleware);
   app.use('*', securityHeaders);
   app.use('*', rateLimit());
-  app.use('*', (c, next) => cors({ origin: c.env.APP_ORIGIN, credentials: true })(c, next));
+  app.use('*', (c, next) =>
+    cors({
+      origin: (origin) => resolveCorsOrigin(origin, c.env),
+      credentials: true,
+    })(c, next),
+  );
 
   app.get('/health', healthHandler);
   app.get('/openapi.json', (c) => c.json(openApiDocument));

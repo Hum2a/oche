@@ -42,7 +42,7 @@ bucket_name = "oche-media-dev"
 # ---------------- Staging ----------------
 [env.staging]
 name = "oche-api-staging"
-vars = { ENVIRONMENT = "staging", APP_ORIGIN = "https://oche-staging.humza-butt.space" }
+vars = { ENVIRONMENT = "staging", APP_ORIGIN = "https://oche-staging.humza-butt.space,https://oche-staging.pages.dev" }
 routes = [{ pattern = "oche-api-staging.humza-butt.space", custom_domain = true }]
 
 [[env.staging.hyperdrive]]
@@ -68,7 +68,7 @@ class_name = "RateLimiter"
 # ---------------- Production ----------------
 [env.production]
 name = "oche-api"
-vars = { ENVIRONMENT = "production", APP_ORIGIN = "https://oche.humza-butt.space" }
+vars = { ENVIRONMENT = "production", APP_ORIGIN = "https://oche.humza-butt.space,https://oche.pages.dev" }
 routes = [{ pattern = "oche-api.humza-butt.space", custom_domain = true }]
 
 [[env.production.hyperdrive]]
