@@ -1,17 +1,17 @@
 # GitHub automation
 
-Workflows are tuned for a solo take-home: **heavy jobs run on `main` only** to save Actions minutes and deploy churn. PRs to `main` still get a lightweight dependency review.
+Workflows are tuned for a solo take-home: **heavy jobs run on `master` only** to save Actions minutes and deploy churn. PRs to `master` still get a lightweight dependency review.
 
 ## Workflows
 
-| Workflow                                                            | Trigger             | Purpose                                                                                          |
-| ------------------------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------ |
-| [ci.yml](../.github/workflows/ci.yml)                               | Push `main`, manual | Full verify: rules, OpenAPI sync, typecheck, lint, format, coverage, contracts, build, size, e2e |
-| [codeql.yml](../.github/workflows/codeql.yml)                       | Push `main`, manual | GitHub CodeQL static analysis                                                                    |
-| [dependency-review.yml](../.github/workflows/dependency-review.yml) | PR → `main`         | Flags risky dependency changes                                                                   |
-| [deploy-staging.yml](../.github/workflows/deploy-staging.yml)       | Push `main`, manual | Migrate + force RLS + deploy staging                                                             |
-| [deploy-production.yml](../.github/workflows/deploy-production.yml) | Tag `v*`, manual    | Migrate + deploy production                                                                      |
-| [release.yml](../.github/workflows/release.yml)                     | Push `main`         | Changesets version PRs                                                                           |
+| Workflow                                                            | Trigger                | Purpose                                                                                          |
+| ------------------------------------------------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------ |
+| [ci.yml](../.github/workflows/ci.yml)                               | Push `master`, manual  | Full verify: rules, OpenAPI sync, typecheck, lint, format, coverage, contracts, build, size, e2e |
+| [codeql.yml](../.github/workflows/codeql.yml)                       | Push `master`, manual  | GitHub CodeQL static analysis                                                                    |
+| [dependency-review.yml](../.github/workflows/dependency-review.yml) | PR → `master`          | Flags risky dependency changes                                                                   |
+| [deploy-staging.yml](../.github/workflows/deploy-staging.yml)       | Push `master`, manual  | Migrate + force RLS + deploy staging                                                             |
+| [deploy-production.yml](../.github/workflows/deploy-production.yml) | Tag `v*`, manual       | Migrate + deploy production                                                                      |
+| [release.yml](../.github/workflows/release.yml)                     | Push `master`          | Changesets version PRs                                                                           |
 
 ## Composite action
 
@@ -35,7 +35,7 @@ Workflows are tuned for a solo take-home: **heavy jobs run on `main` only** to s
 
 Enable in **Settings → General**:
 
-- Default branch: `main`
+- Default branch: `master`
 - **Allow squash merging** (clean history)
 - Delete head branches after merge
 

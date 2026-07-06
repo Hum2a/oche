@@ -145,8 +145,7 @@ Re-seed after pull: `npm run db:seed` (local), `db:seed:staging`, or `db:seed:pr
 
 ```bash
 npm run export:openapi   # refresh public/openapi.json
-npm run build:web:staging
-# PWA only in production build - npm run build -w apps/web
+npm run build:web:prod   # PWA service worker included in production build
 ```
 
 ---

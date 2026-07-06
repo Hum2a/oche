@@ -1,9 +1,9 @@
-# Full verification pipeline - runs on main only to keep CI minutes down.
+# Full verification pipeline - runs on master only to keep CI minutes down.
 name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   workflow_dispatch:
 
 concurrency:

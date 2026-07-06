@@ -1,8 +1,8 @@
 # Default reviewers for all paths (501 take-home - solo maintainer).
-* @humza-butt
+* @Hum2a
 
 # Infrastructure & security-sensitive areas
-/.github/ @humza-butt
-/apps/api/ @humza-butt
-/packages/db/ @humza-butt
-/SECURITY.md @humza-butt
+/.github/ @Hum2a
+/apps/api/ @Hum2a
+/packages/db/ @Hum2a
+/SECURITY.md @Hum2a

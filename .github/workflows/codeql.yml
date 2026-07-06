@@ -1,9 +1,9 @@
-# Static analysis - main only (free for public repos).
+# Static analysis - master only (free for public repos).
 name: CodeQL
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   workflow_dispatch:
 
 permissions:

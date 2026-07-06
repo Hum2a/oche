@@ -6,6 +6,17 @@
 
 ---
 
+## For reviewers (start here)
+
+1. **Live app** → https://oche.humza-butt.space (staging: https://oche-staging.humza-butt.space)
+2. **2-minute demo** → follow the path in [Live demo](#live-demo) below
+3. **Brief coverage** → [Homework requirements](#homework-requirements---coverage)
+4. **Graded README topics** → [README graded answers](#readme-graded-answers-required-written-sections) (full text in [README.md](README.md))
+5. **Run locally** → [Run locally](#run-locally-reviewer-quick-start)
+6. **Interview prep** → [docs/INTERVIEW.md](docs/INTERVIEW.md)
+
+---
+
 ## What this is
 
 Oche is a React dashboard for competitive-socialising game sessions (darts, golf, and similar): operators see **session ID**, **players with photos and scores**, and **active/completed status**; they can **edit scores** and watch updates arrive in **real time**; they can browse **match history**, open a session, and **play back the game video**. A Hono REST API backs the SPA; data lives in **Neon Postgres** with **row-level security** on every table. The stack runs on **Cloudflare** (Workers, Pages, R2, Durable Objects) with **isolated staging and production** environments.
@@ -16,13 +27,14 @@ It maps directly to the homework brief and is designed to be **walked through an
 
 ## Live demo
 
-| Environment        | URL                                   |
-| ------------------ | ------------------------------------- |
-| **Production app** | https://oche.humza-butt.space         |
-| **Staging app**    | https://oche-staging.humza-butt.space |
-| **API**            | https://oche-api.humza-butt.space     |
-| **OpenAPI docs**   | https://oche.humza-butt.space/docs/   |
-| **Repository**     | https://github.com/humza-butt/oche    |
+| Environment        | URL                                        |
+| ------------------ | ------------------------------------------ |
+| **Production app** | https://oche.humza-butt.space              |
+| **Staging app**    | https://oche-staging.humza-butt.space      |
+| **Production API** | https://oche-api.humza-butt.space          |
+| **Staging API**    | https://oche-api-staging.humza-butt.space  |
+| **OpenAPI docs**   | https://oche.humza-butt.space/docs/        |
+| **Repository**     | https://github.com/Hum2a/oche              |
 
 **Quick demo path (~2 min):** open production → edit a score → expand **Live analytics** → **Share board** (full URL for a second device) → second tab for WebSocket sync → **End session** → completion panel + final analytics → `/history` → use **filters/search** on tagged session cards → session detail → **Back**, video + timeline seek → **Export scorecard** (preview modal) → switch **Venue A/B** (full-screen transition, owner-scoped data).
 
@@ -166,6 +178,7 @@ Details: [docs/checklists/03-known-gaps.md](docs/checklists/03-known-gaps.md) ·
 | [docs/README.md](docs/README.md)                                               | Full docs hub                                   |
 | [docs/HOMEWORK-SPEC.md](docs/HOMEWORK-SPEC.md)                                 | Spec ↔ implementation mapping                   |
 | [docs/INTERVIEW.md](docs/INTERVIEW.md)                                         | 90 s walkthrough + likely “extend it” questions |
+| [docs/RELEASE.md](docs/RELEASE.md)                                             | First release tag (`npm run release:initial`)   |
 | [docs/checklists/01-homework-rubric.md](docs/checklists/01-homework-rubric.md) | Rubric tick-list                                |
 | [docs/checklists/02-pre-submission.md](docs/checklists/02-pre-submission.md)   | Deploy verification                             |
 

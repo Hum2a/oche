@@ -1,4 +1,3 @@
-import { useTranslation } from 'react-i18next';
 import { CopyToClipboardButton } from '@/components/ui/copy-to-clipboard-button';
 
 /** Truncated session UUID with one-click copy. */

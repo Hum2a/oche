@@ -14,9 +14,9 @@
 
 ## Get help
 
-1. Search [existing issues](https://github.com/humza-butt/oche/issues).
-2. Open a [bug report](https://github.com/humza-butt/oche/issues/new?template=bug_report.yml) with repro steps and environment.
-3. For vulnerabilities, use [GitHub Security Advisories](https://github.com/humza-butt/oche/security/advisories/new) - do not file public issues.
+1. Search [existing issues](https://github.com/Hum2a/oche/issues).
+2. Open a [bug report](https://github.com/Hum2a/oche/issues/new?template=bug_report.yml) with repro steps and environment.
+3. For vulnerabilities, use [GitHub Security Advisories](https://github.com/Hum2a/oche/security/advisories/new) - do not file public issues.
 
 ## Live environments
 

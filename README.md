@@ -6,8 +6,8 @@ Built for the **501 Entertainment Cloud Developer** take-home - the same domain 
 
 **Submitting?** Start with [SUBMISSION.md](SUBMISSION.md) - one-page coverage of the brief, live URLs, and graded README pointers.
 
-[![CI](https://github.com/humza-butt/oche/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/humza-butt/oche/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/humza-butt/oche/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/humza-butt/oche/actions/workflows/codeql.yml)
+[![CI](https://github.com/Hum2a/oche/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/Hum2a/oche/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/Hum2a/oche/actions/workflows/codeql.yml/badge.svg?branch=master)](https://github.com/Hum2a/oche/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)](package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)

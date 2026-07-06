@@ -50,12 +50,12 @@ Claims in README, PERFORMANCE, MEDIA that are **design or partial** - don’t ov
 
 | Pri | Issue                                 | Detail                                                                 | Action                                                       |
 | --- | ------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------ |
-| 🔴  | `deploy:staging` skips `build:web`    | Root script deploys `dist/` as-is                                      | **Fix:** add `build:web` to deploy steps · CI already builds |
-| 🔴  | `VITE_API_BASE` not in deploy scripts | Prod build may default to `localhost:8787`                             | **Fix:** pass env in deploy workflow + local deploy docs     |
-| 🟡  | `db:force-rls` not in deploy pipeline | Migrations only                                                        | **Fix:** add to deploy-staging/prod workflows once per env   |
+| ✅  | ~~`deploy:web:*` skipped build~~      | Fixed: `deploy:web:staging/prod` run `build:web:*` first               | -                                                            |
+| ✅  | ~~`VITE_API_BASE` not in deploy~~     | Fixed: `scripts/build-web.mjs` per env                                 | -                                                            |
+| ✅  | ~~PWA `apiOrigin` in service worker~~ | Fixed: RegExp baked at build time in `vite.config.ts`                  | Redeploy web after `cf:sync`                                 |
+| 🟡  | CI workflows branch name              | Workflows must trigger on `master` (repo default branch)               | Verify `.github/workflows/*.yml`                             |
+| 🟡  | `db:force-rls` not in deploy pipeline | Migrations only in CI                                                  | Run `db:force-rls:staging/prod` once per env or add to workflow |
 | 🟡  | `db:seed:staging` not automatic       | Empty staging until seeded                                             | Run manually or add to deploy                                |
-| 🟡  | R2 bucket names vs docs               | Docs say `oche-media-staging`; account may use `oche-media-r2-staging` | **Done** in wrangler.toml - align ENVIRONMENTS.md            |
-| 🟡  | Wrangler v3 vs v4 warning             | Outdated CLI                                                           | Optional upgrade                                             |
 | 🟢  | `deploy:all` runs prod after staging  | Dangerous if unintended                                                | Document; use with care                                      |
 
 ---
@@ -82,9 +82,9 @@ Claims in README, PERFORMANCE, MEDIA that are **design or partial** - don’t ov
 
 ## Suggested fix order (before interview)
 
-1. 🔴 Deploy staging with correct `VITE_API_BASE` + smoke test live URL
-2. 🟡 Align README virtualization claim - implement **or** soften wording (srcset done)
-3. 🟡 Re-seed DB (`npm run db:seed`) if player photos still show initials
+1. 🔴 Smoke-test production + staging URLs (`npm run verify:urls`)
+2. 🟡 Confirm CI green on `master` (badges in README)
+3. 🟡 Re-seed DB if player photos show initials only
 4. 🟡 Rehearse [INTERVIEW.md](../INTERVIEW.md) including auth/RLS honesty
 
 ---

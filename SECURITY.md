@@ -24,7 +24,7 @@ This is an interview / portfolio project, not a production service with a formal
 
 | Severity                      | Channel                                                                                                                                    |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Vulnerability**             | [GitHub Security Advisories](https://github.com/humza-butt/oche/security/advisories/new) (private) - please do **not** open a public issue |
+| **Vulnerability**             | [GitHub Security Advisories](https://github.com/Hum2a/oche/security/advisories/new) (private) - please do **not** open a public issue |
 | **General security question** | Issue with label `security` or contact via GitHub profile                                                                                  |
 
 We aim to acknowledge reports within **72 hours** and provide a fix or mitigation plan for confirmed issues affecting deployed staging/production.

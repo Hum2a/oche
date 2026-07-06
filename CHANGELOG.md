@@ -14,5 +14,5 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 - Staging + production environments on Cloudflare with per-env Neon branches, R2 buckets, secrets.
 - Test suite (unit, RLS isolation, e2e/a11y), docs hub, ADRs, diagrams, DX scripts.
 
-[Unreleased]: https://github.com/humza-butt/oche/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/humza-butt/oche/compare/v0.0.0...v1.0.0
+[Unreleased]: https://github.com/Hum2a/oche/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Hum2a/oche/compare/v0.0.0...v1.0.0

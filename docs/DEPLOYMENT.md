@@ -5,7 +5,7 @@
 1. **Neon**: create the project (`main` branch) and a `staging` branch. Copy both connection strings.
 2. **Hyperdrive**: create one config per branch → note the ids → set them in `apps/api/wrangler.toml`.
 3. **R2**: create `oche-media` and `oche-media-staging`.
-4. **Pages**: create two projects (`oche`, `oche-staging`); build command `npm run build -w apps/web`, output `apps/web/dist`. Set **production branch** to `main` on both.
+4. **Pages**: create two projects (`oche`, `oche-staging`); build command `npm ci && npm run build:web:prod` (or `build:web:staging`), output `apps/web/dist`, root `/`. Set **production branch** to `master` on both. Alternatively deploy via CI/wrangler only (`npm run deploy:web:prod`) and leave Pages build command empty.
 5. **Custom domains** (one-time, or idempotent via script):
    - Production app: `oche.humza-butt.space` on project `oche`
    - Staging app: `oche-staging.humza-butt.space` on project `oche-staging`
@@ -18,8 +18,8 @@ After deploy, CI runs `npm run verify:urls` to confirm the app loads at the cust
 
 ## Flow
 
-- Push to **`main`** → `ci.yml` (full verify) + `deploy-staging.yml` (migrate, force RLS, deploy staging Worker/Pages). Manual re-run via **Actions → Deploy staging → Run workflow**.
-- Tag **`v*`** on `main` → `deploy-production.yml` (gated by GitHub **production** environment) migrates prod + deploys prod. See [RELEASE.md](RELEASE.md) for the release script and npm commands.
+- Push to **`master`** → `ci.yml` (full verify) + `deploy-staging.yml` (migrate, force RLS, deploy staging Worker/Pages). Manual re-run via **Actions → Deploy staging → Run workflow**.
+- Tag **`v*`** on `master` → `deploy-production.yml` (gated by GitHub **production** environment) migrates prod + deploys prod. First release: `npm run release:initial`. See [RELEASE.md](RELEASE.md).
 - Rollback: see RUNBOOK.md.
 
 ## CI secrets (optional but recommended)

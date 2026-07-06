@@ -1,9 +1,9 @@
-# Staging deploy - main only (+ manual) to limit Cloudflare/Neon churn.
+# Staging deploy - master only (+ manual) to limit Cloudflare/Neon churn.
 name: Deploy staging
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   workflow_dispatch:
 
 concurrency:

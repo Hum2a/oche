@@ -171,7 +171,7 @@ function tagCommit(tag) {
 
 function repoUrl() {
   const remote = runQuiet('git', ['remote', 'get-url', 'origin']);
-  if (!remote) return 'https://github.com/humza-butt/oche';
+  if (!remote) return 'https://github.com/Hum2a/oche';
   return remote
     .replace(/\.git$/, '')
     .replace(/^git@github.com:/, 'https://github.com/')
