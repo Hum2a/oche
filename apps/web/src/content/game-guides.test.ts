@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GAME_OPTIONS, resolveGameId, startingScoreForGame, type GameId } from './game-guides.js';
+import { GAME_OPTIONS, resolveGameId, scoreBoundsForGame, startingScoreForGame, type GameId } from './game-guides.js';
 
 const SAMPLE_TITLES: Record<GameId, string> = {
   '501': 'Friday Night 501',
@@ -30,9 +30,28 @@ describe('startingScoreForGame', () => {
   });
 });
 
+describe('scoreBoundsForGame', () => {
+  it('matches opening semantics for each mode', () => {
+    const expected: Record<GameId, { min: number; max: number }> = {
+      '501': { min: 0, max: 501 },
+      'around-the-clock': { min: 0, max: 21 },
+      cricket: { min: 0, max: 999 },
+      killer: { min: 0, max: 3 },
+      general: { min: 0, max: 999 },
+    };
+
+    for (const { id } of GAME_OPTIONS) {
+      expect(scoreBoundsForGame(id, { title: SAMPLE_TITLES[id] })).toEqual(expected[id]);
+    }
+  });
+});
+
 describe('resolveGameId', () => {
   it('detects 501 from title', () => {
     expect(resolveGameId('Friday Night 501 - Lane 3')).toBe('501');
+  });
+  it('detects 301 legs as 501', () => {
+    expect(resolveGameId('301 - Quick leg')).toBe('501');
   });
   it('detects around the clock', () => {
     expect(resolveGameId('Birthday Bash - Around the Clock')).toBe('around-the-clock');

@@ -1,4 +1,5 @@
-import { parseScoreInput, SCORE_MAX, SCORE_MIN } from '@/lib/score-bounds';
+import type { ScoreBounds } from '@/lib/score-bounds';
+import { parseScoreInput } from '@/lib/score-bounds';
 import { cn } from '@/lib/utils';
 import { useEffect, useId, useRef, useState } from 'react';
 import { AnimatedScore } from '@/components/AnimatedScore';
@@ -7,6 +8,7 @@ import { Button } from '@/components/ui/button';
 type ScoreEditorProps = {
   playerName: string;
   score: number;
+  bounds: ScoreBounds;
   onSave: (score: number) => void | Promise<void>;
   className?: string;
   disabled?: boolean;
@@ -27,7 +29,7 @@ function PencilIcon({ className }: { className?: string }) {
 }
 
 /** Live score display with optional manual overwrite via inline edit. */
-export function ScoreEditor({ playerName, score, onSave, className, disabled }: ScoreEditorProps) {
+export function ScoreEditor({ playerName, score, bounds, onSave, className, disabled }: ScoreEditorProps) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(String(score));
   const [error, setError] = useState<string | null>(null);
@@ -51,7 +53,7 @@ export function ScoreEditor({ playerName, score, onSave, className, disabled }: 
   }
 
   async function submit() {
-    const parsed = parseScoreInput(draft);
+    const parsed = parseScoreInput(draft, bounds);
     if (!parsed.ok) {
       setError(parsed.error);
       return;
@@ -78,8 +80,8 @@ export function ScoreEditor({ playerName, score, onSave, className, disabled }: 
           id={inputId}
           type="number"
           inputMode="numeric"
-          min={SCORE_MIN}
-          max={SCORE_MAX}
+          min={bounds.min}
+          max={bounds.max}
           step={1}
           value={draft}
           disabled={saving}

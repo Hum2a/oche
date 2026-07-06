@@ -17,6 +17,7 @@ import { ScoreStepButton } from '@/components/ScoreStepButton';
 import { SessionCompletePanel } from '@/components/SessionCompletePanel';
 import { ShareSessionButton } from '@/components/ShareSessionButton';
 import { resolveGameId } from '@/content/game-guides';
+import { boundedDelta, scoreBoundsForTitle } from '@/lib/score-bounds';
 import { QueryEmpty, QueryError } from '@/components/QueryFeedback';
 import { SessionId } from '@/components/SessionId';
 import { SessionPicker } from '@/components/SessionPicker';
@@ -218,6 +219,10 @@ function SessionPanel({ id }: { id: string }) {
   });
 
   const gameId = resolveGameId(session?.title ?? '');
+  const scoreBounds = useMemo(
+    () => scoreBoundsForTitle(session?.title ?? ''),
+    [session?.title],
+  );
   const progress = useMemo(
     () => (session ? computeSessionProgress(session, gameId) : null),
     [session, gameId],
@@ -242,8 +247,9 @@ function SessionPanel({ id }: { id: string }) {
 
       const player = current.players.find((p) => p.id === playerId);
       const prevScore = player?.score ?? 0;
-      const newScore = prevScore + delta;
-      if (newScore === prevScore) return;
+      const result = boundedDelta(prevScore, delta, scoreBounds);
+      if (!result.ok) return;
+      const { next: newScore, delta: appliedDelta } = result;
 
       qc.setQueryData<Session>(
         sessionQueryKey,
@@ -253,15 +259,15 @@ function SessionPanel({ id }: { id: string }) {
             players: current.players.map((p) => (p.id === playerId ? { ...p, score: newScore } : p)),
           },
           playerId,
-          delta,
+          appliedDelta,
           newScore,
         ),
       );
 
-      celebrateBump(playerId, prevScore, newScore, delta, sourceEl);
-      enqueueScore(playerId, delta);
+      celebrateBump(playerId, prevScore, newScore, appliedDelta, sourceEl);
+      enqueueScore(playerId, appliedDelta);
     },
-    [qc, sessionQueryKey, celebrateBump, enqueueScore],
+    [qc, sessionQueryKey, celebrateBump, enqueueScore, scoreBounds],
   );
 
   async function overwriteScore(playerId: string, newScore: number) {
@@ -272,6 +278,10 @@ function SessionPanel({ id }: { id: string }) {
     const player = current.players.find((p) => p.id === playerId);
     const prevScore = player?.score ?? 0;
     if (newScore === prevScore) return;
+    if (newScore < scoreBounds.min || newScore > scoreBounds.max) {
+      setSaveError(`Score must be ${scoreBounds.min}–${scoreBounds.max}`);
+      return;
+    }
     const delta = newScore - prevScore;
 
     qc.setQueryData<Session>(
@@ -505,16 +515,19 @@ function SessionPanel({ id }: { id: string }) {
                   <ScoreStepButton
                     direction="down"
                     label={`Decrease ${p.name}`}
+                    disabled={p.score <= scoreBounds.min}
                     onClick={(e) => void bump(p.id, -1, e.currentTarget)}
                   />
                   <ScoreEditor
                     playerName={p.name}
                     score={p.score}
+                    bounds={scoreBounds}
                     onSave={(next) => overwriteScore(p.id, next)}
                   />
                   <ScoreStepButton
                     direction="up"
                     label={`Increase ${p.name}`}
+                    disabled={p.score >= scoreBounds.max}
                     onClick={(e) => void bump(p.id, 1, e.currentTarget)}
                   />
                 </span>

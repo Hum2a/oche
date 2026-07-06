@@ -85,6 +85,7 @@ sessions.post('/', async (c) => {
   const ownerId = c.get('ownerId');
   const db = getDb(c.env);
   const created = await createSession(db, ownerId, parsed.data);
+  if ('error' in created) return c.json({ error: created.error }, created.status);
   if (c.env.CACHE) await bumpSessionListCache(c.env.CACHE, ownerId);
 
   const origin = new URL(c.req.url).origin;

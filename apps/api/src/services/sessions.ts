@@ -1,8 +1,8 @@
 import { players, scoreEvents, sessions, withPrincipal, type Db } from '@oche/db';
 import type { CreateSessionInput, PatchSessionInput, WsServerMessage } from '@oche/shared';
+import { applyScoreChange, scoreBoundsForTitle } from '@oche/shared';
 import { and, desc, eq, inArray, lt, or, sql } from 'drizzle-orm';
 import { encodeCursor, type ListCursor } from '../lib/pagination.js';
-import { applyScoreChange, SCORE_MAX, SCORE_MIN } from '../lib/scores.js';
 import { serializeSession, serializeSessionSummary } from '../lib/serialize.js';
 
 export async function listSessions(
@@ -77,6 +77,12 @@ export async function getSession(db: Db, ownerId: string, sessionId: string) {
 
 export async function createSession(db: Db, ownerId: string, input: CreateSessionInput) {
   return withPrincipal(db, ownerId, async (tx) => {
+    const scoreBounds = scoreBoundsForTitle(input.title);
+    for (const player of input.players) {
+      const result = applyScoreChange(0, { set: player.score }, scoreBounds);
+      if (!result.ok) return { error: result.error, status: 422 as const };
+    }
+
     const [s] = await tx
       .insert(sessions)
       .values({
@@ -111,6 +117,7 @@ export async function patchSession(
     const [s] = await tx.select().from(sessions).where(eq(sessions.id, sessionId));
     if (!s) return null;
 
+    const scoreBounds = scoreBoundsForTitle(s.title);
     const broadcasts: WsServerMessage[] = [];
 
     if (input.status && input.status !== s.status) {
@@ -129,7 +136,7 @@ export async function patchSession(
           .where(and(eq(players.id, change.playerId), eq(players.sessionId, sessionId)));
         if (!p) continue;
 
-        const result = applyScoreChange(p.score, change);
+        const result = applyScoreChange(p.score, change, scoreBounds);
         if (!result.ok) return { error: result.error, status: 422 as const };
         if (result.delta === 0) continue;
 
@@ -158,8 +165,8 @@ export async function patchSession(
           and(
             eq(players.id, change.playerId),
             eq(players.sessionId, sessionId),
-            sql`${players.score} + ${delta} >= ${SCORE_MIN}`,
-            sql`${players.score} + ${delta} <= ${SCORE_MAX}`,
+            sql`${players.score} + ${delta} >= ${scoreBounds.min}`,
+            sql`${players.score} + ${delta} <= ${scoreBounds.max}`,
           ),
         )
         .returning({ id: players.id, score: players.score });
@@ -171,7 +178,7 @@ export async function patchSession(
           .where(and(eq(players.id, change.playerId), eq(players.sessionId, sessionId)));
         if (!p) continue;
 
-        const result = applyScoreChange(p.score, change);
+        const result = applyScoreChange(p.score, change, scoreBounds);
         if (!result.ok) return { error: result.error, status: 422 as const };
         continue;
       }
