@@ -1,22 +1,9 @@
-import { useState } from 'react';
-import { useMotionBurst } from '@/components/motion/MotionBurstContext';
+import { useTranslation } from 'react-i18next';
+import { CopyToClipboardButton } from '@/components/ui/copy-to-clipboard-button';
 
 /** Truncated session UUID with one-click copy. */
 export function SessionId({ id }: { id: string }) {
-  const [copied, setCopied] = useState(false);
-  const { spawnBurst } = useMotionBurst();
   const short = `${id.slice(0, 8)}…${id.slice(-4)}`;
-
-  async function copy(e: React.MouseEvent<HTMLButtonElement>) {
-    try {
-      await navigator.clipboard.writeText(id);
-      setCopied(true);
-      spawnBurst(e.clientX, e.clientY, 'bubble');
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      /* clipboard unavailable */
-    }
-  }
 
   return (
     <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[var(--color-muted)]">
@@ -26,14 +13,7 @@ export function SessionId({ id }: { id: string }) {
           {short}
         </code>
       </span>
-      <button
-        type="button"
-        onClick={copy}
-        className={`oche-press oche-interactive rounded border border-[var(--color-line)] px-2 py-0.5 text-[10px] uppercase tracking-wide hover:border-[var(--color-oche)] active:border-[var(--color-oche)] ${copied ? 'oche-copy-pop border-[var(--color-oche)] text-[var(--color-oche)]' : ''}`}
-        aria-label={`Copy match reference ${id}`}
-      >
-        {copied ? 'Copied' : 'Copy'}
-      </button>
+      <CopyToClipboardButton text={id} aria-label={`Copy match reference ${id}`} />
     </p>
   );
 }

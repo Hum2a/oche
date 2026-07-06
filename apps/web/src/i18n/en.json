@@ -1,4 +1,8 @@
 {
+  "common": {
+    "copy": "Copy",
+    "copied": "Copied"
+  },
   "nav": {
     "liveSessions": "Live",
     "matchHistory": "History",
@@ -137,6 +141,8 @@
   "apiKeys": {
     "title": "Tablet keys",
     "subtitle": "Issue login keys for lane tablets. Each key is shown once - copy it somewhere safe. Revoke any key that's lost or retired.",
+    "revealTitle": "Copy this key now - it won't be shown again.",
+    "copyKey": "Copy key",
     "emptyHint": "Create a key for each lane tablet you want on the scoreboard.",
     "loadError": "Couldn't load your keys. Try again?"
   },

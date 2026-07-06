@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { QueryEmpty, QueryError } from '@/components/QueryFeedback';
 import { Button } from '@/components/ui/button';
+import { CopyToClipboardButton } from '@/components/ui/copy-to-clipboard-button';
 import { TextField } from '@/components/ui/form-fields';
 import { FIELD_TOOLTIPS } from '@/content/field-tooltips';
 import { api } from '@/lib/api';
@@ -81,19 +82,23 @@ export function ApiKeys() {
           className="mb-6 rounded-md border border-[var(--color-oche)]/40 bg-[var(--color-oche)]/10 px-4 py-3 text-sm"
           role="status"
         >
-          <p className="font-medium text-[var(--color-chalk)]">
-            Copy this key now - it won’t be shown again.
-          </p>
+          <p className="font-medium text-[var(--color-chalk)]">{t('apiKeys.revealTitle')}</p>
           <code className="mt-2 block break-all font-mono text-xs">{revealedKey}</code>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="mt-3"
-            onClick={() => setRevealedKey(null)}
-          >
-            Dismiss
-          </Button>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <CopyToClipboardButton
+              text={revealedKey}
+              variant="button"
+              label={t('apiKeys.copyKey')}
+            />
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setRevealedKey(null)}
+            >
+              Dismiss
+            </Button>
+          </div>
         </div>
       ) : null}
 
