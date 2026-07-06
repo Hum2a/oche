@@ -16,7 +16,8 @@ export function SessionCompletePanel({ session }: SessionCompletePanelProps) {
   const { t } = useTranslation();
   const [scorecardOpen, setScorecardOpen] = useState(false);
   const gameId = resolveGameId(session.title);
-  const completedSession = session.status === 'completed' ? session : { ...session, status: 'completed' as const };
+  const completedSession =
+    session.status === 'completed' ? session : { ...session, status: 'completed' as const };
 
   const scorecardLabels: ScorecardLabels = {
     title: t('scorecard.title'),

@@ -205,11 +205,7 @@ function VisitSharePie({
 
   const revealSlice = (e: React.MouseEvent, slice: PieSlice) => {
     setHighlightId(slice.playerId);
-    show(
-      e,
-      slice.name,
-      t('analytics.tooltipVisitShare', { visits: slice.value, pct: slice.pct }),
-    );
+    show(e, slice.name, t('analytics.tooltipVisitShare', { visits: slice.value, pct: slice.pct }));
   };
 
   return (
@@ -231,18 +227,18 @@ function VisitSharePie({
         {arcs.map((arc, i) => {
           const slice = active.find((s) => s.playerId === arc.playerId);
           return (
-          <path
-            key={arc.playerId}
-            d={arc.d}
-            fill={arc.color}
-            className="oche-analytics-pie-slice oche-chart-pie-slice"
-            data-dimmed={highlightId != null && highlightId !== arc.playerId ? 'true' : undefined}
-            data-hovered={highlightId === arc.playerId ? 'true' : undefined}
-            style={{ ['--slice-i' as string]: i }}
-            onMouseEnter={(e) => slice && revealSlice(e, slice)}
-            onMouseMove={move}
-            onMouseLeave={() => setHighlightId(null)}
-          />
+            <path
+              key={arc.playerId}
+              d={arc.d}
+              fill={arc.color}
+              className="oche-analytics-pie-slice oche-chart-pie-slice"
+              data-dimmed={highlightId != null && highlightId !== arc.playerId ? 'true' : undefined}
+              data-hovered={highlightId === arc.playerId ? 'true' : undefined}
+              style={{ ['--slice-i' as string]: i }}
+              onMouseEnter={(e) => slice && revealSlice(e, slice)}
+              onMouseMove={move}
+              onMouseLeave={() => setHighlightId(null)}
+            />
           );
         })}
         <circle

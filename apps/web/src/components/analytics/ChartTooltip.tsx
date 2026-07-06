@@ -25,13 +25,7 @@ export function useChartTooltip() {
 }
 
 /** Floating tooltip for SVG chart hover targets (portal to body). */
-export function ChartTooltip({
-  tip,
-  onDismiss,
-}: {
-  tip: ChartTooltipState;
-  onDismiss?: () => void;
-}) {
+export function ChartTooltip({ tip, onDismiss }: { tip: ChartTooltipState; onDismiss?: () => void }) {
   useEffect(() => {
     if (!tip || !onDismiss) return;
     const onScroll = () => onDismiss();

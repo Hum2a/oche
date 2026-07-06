@@ -8,7 +8,14 @@ import { GameGuideCard } from '@/components/GameGuideCard';
 import { Button } from '@/components/ui/button';
 import { FileField, SelectField, TextField } from '@/components/ui/form-fields';
 import { FIELD_TOOLTIPS } from '@/content/field-tooltips';
-import { GAME_GUIDES, GAME_OPTIONS, type GameId, type Leg501Start, resolveGameId, startingScoreForGame } from '@/content/game-guides';
+import {
+  GAME_GUIDES,
+  GAME_OPTIONS,
+  type GameId,
+  type Leg501Start,
+  resolveGameId,
+  startingScoreForGame,
+} from '@/content/game-guides';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { uploadMedia } from '@/lib/upload-media';

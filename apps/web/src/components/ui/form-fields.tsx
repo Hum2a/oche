@@ -138,7 +138,16 @@ export type FileFieldProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, '
   tooltip: string;
 };
 
-export function FileField({ label, tooltip, id, className, onChange, disabled, accept, ...props }: FileFieldProps) {
+export function FileField({
+  label,
+  tooltip,
+  id,
+  className,
+  onChange,
+  disabled,
+  accept,
+  ...props
+}: FileFieldProps) {
   const uid = useId();
   const inputId = id ?? uid;
   const tipId = `${inputId}-tip`;

@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { GAME_OPTIONS, resolveGameId, scoreBoundsForGame, startingScoreForGame, type GameId } from './game-guides.js';
+import {
+  GAME_OPTIONS,
+  resolveGameId,
+  scoreBoundsForGame,
+  startingScoreForGame,
+  type GameId,
+} from './game-guides.js';
 
 const SAMPLE_TITLES: Record<GameId, string> = {
   '501': 'Friday Night 501',

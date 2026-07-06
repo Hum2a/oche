@@ -4,7 +4,11 @@
  * Mirror index: docs/GAME-GUIDES.md · Cursor rule: .cursor/rules/32-game-guides.mdc
  */
 
-import { resolveGameId, startingScoreForGame as startingScoreForGameWithContext, type GameId } from '@oche/shared';
+import {
+  resolveGameId,
+  startingScoreForGame as startingScoreForGameWithContext,
+  type GameId,
+} from '@oche/shared';
 
 export type { GameId, GameScoreContext, Leg501Start, ScoreBounds } from '@oche/shared';
 export { resolveGameId, scoreBoundsForGame, scoreBoundsForTitle, leg501FromTitle } from '@oche/shared';

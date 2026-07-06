@@ -219,10 +219,7 @@ function SessionPanel({ id }: { id: string }) {
   });
 
   const gameId = resolveGameId(session?.title ?? '');
-  const scoreBounds = useMemo(
-    () => scoreBoundsForTitle(session?.title ?? ''),
-    [session?.title],
-  );
+  const scoreBounds = useMemo(() => scoreBoundsForTitle(session?.title ?? ''), [session?.title]);
   const progress = useMemo(
     () => (session ? computeSessionProgress(session, gameId) : null),
     [session, gameId],
@@ -344,9 +341,7 @@ function SessionPanel({ id }: { id: string }) {
     try {
       await flushScores();
       await api.patchSession(id, { status: 'completed' });
-      qc.setQueryData<Session>(sessionQueryKey, (prev) =>
-        prev ? { ...prev, status: 'completed' } : prev,
-      );
+      qc.setQueryData<Session>(sessionQueryKey, (prev) => (prev ? { ...prev, status: 'completed' } : prev));
       setLiquidPhase('reveal');
       spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 'celebration');
       setCompletedStamp(true);
