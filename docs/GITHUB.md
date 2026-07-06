@@ -4,14 +4,14 @@ Workflows are tuned for a solo take-home: **heavy jobs run on `master` only** to
 
 ## Workflows
 
-| Workflow                                                            | Trigger                | Purpose                                                                                          |
-| ------------------------------------------------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------ |
-| [ci.yml](../.github/workflows/ci.yml)                               | Push `master`, manual  | Full verify: rules, OpenAPI sync, typecheck, lint, format, coverage, contracts, build, size, e2e |
-| [codeql.yml](../.github/workflows/codeql.yml)                       | Push `master`, manual  | GitHub CodeQL static analysis                                                                    |
-| [dependency-review.yml](../.github/workflows/dependency-review.yml) | PR → `master`          | Flags risky dependency changes                                                                   |
-| [deploy-staging.yml](../.github/workflows/deploy-staging.yml)       | Push `master`, manual  | Migrate + force RLS + deploy staging                                                             |
-| [deploy-production.yml](../.github/workflows/deploy-production.yml) | Tag `v*`, manual       | Migrate + deploy production                                                                      |
-| [release.yml](../.github/workflows/release.yml)                     | Push `master`          | Changesets version PRs                                                                           |
+| Workflow                                                            | Trigger               | Purpose                                                                                          |
+| ------------------------------------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------ |
+| [ci.yml](../.github/workflows/ci.yml)                               | Push `master`, manual | Full verify: rules, OpenAPI sync, typecheck, lint, format, coverage, contracts, build, size, e2e |
+| [codeql.yml](../.github/workflows/codeql.yml)                       | Push `master`, manual | GitHub CodeQL static analysis                                                                    |
+| [dependency-review.yml](../.github/workflows/dependency-review.yml) | PR → `master`         | Flags risky dependency changes                                                                   |
+| [deploy-staging.yml](../.github/workflows/deploy-staging.yml)       | Push `master`, manual | Migrate + force RLS + deploy staging                                                             |
+| [deploy-production.yml](../.github/workflows/deploy-production.yml) | Tag `v*`, manual      | Migrate + deploy production                                                                      |
+| [release.yml](../.github/workflows/release.yml)                     | Push `master`         | Changesets version PRs                                                                           |
 
 ## Composite action
 

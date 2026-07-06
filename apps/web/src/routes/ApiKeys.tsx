@@ -85,17 +85,8 @@ export function ApiKeys() {
           <p className="font-medium text-[var(--color-chalk)]">{t('apiKeys.revealTitle')}</p>
           <code className="mt-2 block break-all font-mono text-xs">{revealedKey}</code>
           <div className="mt-3 flex flex-wrap gap-2">
-            <CopyToClipboardButton
-              text={revealedKey}
-              variant="button"
-              label={t('apiKeys.copyKey')}
-            />
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => setRevealedKey(null)}
-            >
+            <CopyToClipboardButton text={revealedKey} variant="button" label={t('apiKeys.copyKey')} />
+            <Button type="button" variant="outline" size="sm" onClick={() => setRevealedKey(null)}>
               Dismiss
             </Button>
           </div>

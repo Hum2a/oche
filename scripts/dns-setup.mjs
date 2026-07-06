@@ -7,7 +7,6 @@
  */
 import { PAGES_PROJECTS, WORKER_SCRIPTS, ZONE_NAME } from './domains.mjs';
 import {
-  cfAccount,
   getPagesSubdomain,
   getWorkersSubdomain,
   getZoneId,

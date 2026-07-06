@@ -33,7 +33,8 @@ async function check(label, url, expectHtml = false) {
     let detail = String(res.status);
     if (res.status === 404 && expectHtml) {
       ok = false;
-      detail = '404 - deploy the SPA (npm run build:web:staging && npm run deploy:staging -w apps/web, or push main)';
+      detail =
+        '404 - deploy the SPA (npm run build:web:staging && npm run deploy:staging -w apps/web, or push main)';
     } else if (expectHtml && ok) {
       const text = await res.text();
       if (!text.includes('Oche') && !text.includes('id="root"')) {

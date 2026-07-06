@@ -27,14 +27,14 @@ It maps directly to the homework brief and is designed to be **walked through an
 
 ## Live demo
 
-| Environment        | URL                                        |
-| ------------------ | ------------------------------------------ |
-| **Production app** | https://oche.humza-butt.space              |
-| **Staging app**    | https://oche-staging.humza-butt.space      |
-| **Production API** | https://oche-api.humza-butt.space          |
-| **Staging API**    | https://oche-api-staging.humza-butt.space  |
-| **OpenAPI docs**   | https://oche.humza-butt.space/docs/        |
-| **Repository**     | https://github.com/Hum2a/oche              |
+| Environment        | URL                                       |
+| ------------------ | ----------------------------------------- |
+| **Production app** | https://oche.humza-butt.space             |
+| **Staging app**    | https://oche-staging.humza-butt.space     |
+| **Production API** | https://oche-api.humza-butt.space         |
+| **Staging API**    | https://oche-api-staging.humza-butt.space |
+| **OpenAPI docs**   | https://oche.humza-butt.space/docs/       |
+| **Repository**     | https://github.com/Hum2a/oche             |
 
 **Quick demo path (~2 min):** open production → edit a score → expand **Live analytics** → **Share board** (full URL for a second device) → second tab for WebSocket sync → **End session** → completion panel + final analytics → `/history` → use **filters/search** on tagged session cards → session detail → **Back**, video + timeline seek → **Export scorecard** (preview modal) → switch **Venue A/B** (full-screen transition, owner-scoped data).
 

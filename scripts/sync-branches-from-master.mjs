@@ -180,9 +180,7 @@ function main() {
     console.log('');
   }
 
-  console.log(
-    `Done. Updated ${updated.length}, skipped ${skipped.length}, restored "${startBranch}".\n`,
-  );
+  console.log(`Done. Updated ${updated.length}, skipped ${skipped.length}, restored "${startBranch}".\n`);
 }
 
 main();

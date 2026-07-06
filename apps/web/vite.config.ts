@@ -14,7 +14,7 @@ function apiOrigin(): string {
   }
 }
 
-/** Workbox generateSW must receive a serializable RegExp — not a closure calling apiOrigin(). */
+/** Workbox generateSW must receive a serializable RegExp - not a closure calling apiOrigin(). */
 function sessionsApiUrlPattern(origin: string): RegExp {
   const escaped = origin.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return new RegExp(`^${escaped}/sessions(?:/|\\?|$)`);

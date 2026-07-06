@@ -10,19 +10,19 @@ Oche uses **semver git tags** (`v*`) for production releases. Pushing a tag trig
 
 ## Commands
 
-| Command                               | Description                                         |
-| ------------------------------------- | --------------------------------------------------- |
+| Command                               | Description                                                                            |
+| ------------------------------------- | -------------------------------------------------------------------------------------- |
 | `npm run release:initial`             | **First release** - tag current `package.json` version (e.g. `v1.0.0`) without bumping |
-| `npm run release:current`             | Show latest tag, commit, and `package.json` version |
-| `npm run release:patch`               | Patch bump (`v1.0.0` → `v1.0.1`)                    |
-| `npm run release:minor`               | Minor bump (`v1.0.0` → `v1.1.0`)                    |
-| `npm run release:major`               | Major bump (`v1.0.0` → `v2.0.0`)                    |
-| `npm run release:dry-run`             | Preview a patch release without writing or pushing  |
-| `npm run release -- --set-tag v1.2.3` | Set an explicit tag                                 |
-| `npm run release -- --name beta`      | Pre-release tag (`v1.0.1-beta`, skips CHANGELOG)    |
-| `npm run release -- --no-push`        | Commit + tag locally only                           |
-| `npm run release -- --force`          | Tag current commit even if it already has a tag     |
-| `npm run version:sync`                | Sync version pins from root `package.json` only     |
+| `npm run release:current`             | Show latest tag, commit, and `package.json` version                                    |
+| `npm run release:patch`               | Patch bump (`v1.0.0` → `v1.0.1`)                                                       |
+| `npm run release:minor`               | Minor bump (`v1.0.0` → `v1.1.0`)                                                       |
+| `npm run release:major`               | Major bump (`v1.0.0` → `v2.0.0`)                                                       |
+| `npm run release:dry-run`             | Preview a patch release without writing or pushing                                     |
+| `npm run release -- --set-tag v1.2.3` | Set an explicit tag                                                                    |
+| `npm run release -- --name beta`      | Pre-release tag (`v1.0.1-beta`, skips CHANGELOG)                                       |
+| `npm run release -- --no-push`        | Commit + tag locally only                                                              |
+| `npm run release -- --force`          | Tag current commit even if it already has a tag                                        |
+| `npm run version:sync`                | Sync version pins from root `package.json` only                                        |
 
 On Windows, scripts run via Node (`scripts/release.mjs`) without shell-wrapping git (so `-m "Release v1.0.0"` tags correctly).
 

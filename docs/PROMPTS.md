@@ -221,7 +221,7 @@ db:migrate:prod    apply to Neon prod branch
 db:studio          drizzle studio
 db:seed            seed current env (idempotent; demo owners A + B only)
 db:seed:staging    seed staging
-db:seed:prod       seed production (demo owners only — does not wipe other owners)
+db:seed:prod       seed production (demo owners only - does not wipe other owners)
 db:reset           drop + recreate + migrate + seed (local/staging only; guarded against prod)
 db:rls:check       fail if any table lacks RLS enabled+forced, or app role can bypass
 ```

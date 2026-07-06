@@ -13,10 +13,7 @@ const prodEnv = {
 
 describe('parseAppOrigins', () => {
   it('splits comma-separated origins', () => {
-    expect(parseAppOrigins('https://a.test, https://b.test')).toEqual([
-      'https://a.test',
-      'https://b.test',
-    ]);
+    expect(parseAppOrigins('https://a.test, https://b.test')).toEqual(['https://a.test', 'https://b.test']);
   });
 });
 
@@ -24,9 +21,7 @@ describe('isAllowedCorsOrigin', () => {
   it('allows configured staging custom + pages.dev hosts', () => {
     expect(isAllowedCorsOrigin('https://oche-staging.humza-butt.space', stagingEnv)).toBe(true);
     expect(isAllowedCorsOrigin('https://oche-staging.pages.dev', stagingEnv)).toBe(true);
-    expect(isAllowedCorsOrigin('https://preview-abc.oche-staging.pages.dev', stagingEnv)).toBe(
-      true,
-    );
+    expect(isAllowedCorsOrigin('https://preview-abc.oche-staging.pages.dev', stagingEnv)).toBe(true);
   });
 
   it('rejects unknown staging origins', () => {

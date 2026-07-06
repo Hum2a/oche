@@ -13,7 +13,7 @@ function apiOrigin() {
         return 'http://localhost:8787';
     }
 }
-/** Workbox generateSW must receive a serializable RegExp — not a closure calling apiOrigin(). */
+/** Workbox generateSW must receive a serializable RegExp - not a closure calling apiOrigin(). */
 function sessionsApiUrlPattern(origin) {
     const escaped = origin.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     return new RegExp(`^${escaped}/sessions(?:/|\\?|$)`);

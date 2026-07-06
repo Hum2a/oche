@@ -32,5 +32,5 @@ try {
   console.log('wrote favicon.ico');
 } catch {
   writeFileSync(path.join(publicDir, 'favicon.ico'), favicon32);
-  console.warn('to-ico unavailable — wrote 32px PNG as favicon.ico fallback');
+  console.warn('to-ico unavailable - wrote 32px PNG as favicon.ico fallback');
 }

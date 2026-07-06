@@ -8,7 +8,7 @@ Two long-lived environments, fully isolated.
 | Neon        | `staging` branch                     | `main` branch                   |
 | Worker      | `oche-api-staging` (`[env.staging]`) | `oche-api` (`[env.production]`) |
 | Hyperdrive  | → staging Neon                       | → prod Neon                     |
-| R2          | `oche-media-r2-staging`            | `oche-media-r2-prod`            |
+| R2          | `oche-media-r2-staging`              | `oche-media-r2-prod`            |
 | App         | `oche-staging.humza-butt.space`      | `oche.humza-butt.space`         |
 | API         | `oche-api-staging.humza-butt.space`  | `oche-api.humza-butt.space`     |
 

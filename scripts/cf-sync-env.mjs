@@ -15,7 +15,7 @@
  * DATABASE_URL is never uploaded (Hyperdrive in cloud; local .dev.vars only).
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync, unlinkSync, writeFileSync } from 'node:fs';
+import { unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -204,7 +204,7 @@ async function main() {
     const worker = WORKER_TARGETS[env];
     const pages = PAGES_TARGETS[env];
 
-    console.log(`${env.toUpperCase()} — ${worker.label}`);
+    console.log(`${env.toUpperCase()} - ${worker.label}`);
 
     const workerResolved = resolveBindings(worker.secrets, store);
     if (workerResolved.missing.length) {
@@ -214,7 +214,7 @@ async function main() {
       syncWorkerSecrets(worker.wranglerEnv, workerResolved.bindings);
     }
 
-    console.log(`${env.toUpperCase()} — ${pages.label}`);
+    console.log(`${env.toUpperCase()} - ${pages.label}`);
 
     const pagesVars = resolveBindings(pages.vars, store);
     const optionalVarKeys = new Set(['VITE_PLAUSIBLE_DOMAIN']);
@@ -223,9 +223,7 @@ async function main() {
       hadMissing = true;
       console.log(`  skip  missing Pages vars: ${requiredMissing.join('; ')}`);
     } else {
-      console.log(
-        `  plan  VITE_API_BASE=${pagesVars.bindings.VITE_API_BASE} (SW + runtime caching)`,
-      );
+      console.log(`  plan  VITE_API_BASE=${pagesVars.bindings.VITE_API_BASE} (SW + runtime caching)`);
       console.log(`  plan  VITE_APP_ORIGIN=${pagesVars.bindings.VITE_APP_ORIGIN}`);
       await syncPagesVars(pages.project, pages.deploymentConfig, pagesVars.bindings);
     }

@@ -48,15 +48,15 @@ Claims in README, PERFORMANCE, MEDIA that are **design or partial** - don’t ov
 
 ## Deploy & ops
 
-| Pri | Issue                                 | Detail                                                                 | Action                                                       |
-| --- | ------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------ |
-| ✅  | ~~`deploy:web:*` skipped build~~      | Fixed: `deploy:web:staging/prod` run `build:web:*` first               | -                                                            |
-| ✅  | ~~`VITE_API_BASE` not in deploy~~     | Fixed: `scripts/build-web.mjs` per env                                 | -                                                            |
-| ✅  | ~~PWA `apiOrigin` in service worker~~ | Fixed: RegExp baked at build time in `vite.config.ts`                  | Redeploy web after `cf:sync`                                 |
-| 🟡  | CI workflows branch name              | Workflows must trigger on `master` (repo default branch)               | Verify `.github/workflows/*.yml`                             |
-| 🟡  | `db:force-rls` not in deploy pipeline | Migrations only in CI                                                  | Run `db:force-rls:staging/prod` once per env or add to workflow |
-| 🟡  | `db:seed:staging` not automatic       | Empty staging until seeded                                             | Run manually or add to deploy                                |
-| 🟢  | `deploy:all` runs prod after staging  | Dangerous if unintended                                                | Document; use with care                                      |
+| Pri | Issue                                 | Detail                                                   | Action                                                          |
+| --- | ------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------- |
+| ✅  | ~~`deploy:web:*` skipped build~~      | Fixed: `deploy:web:staging/prod` run `build:web:*` first | -                                                               |
+| ✅  | ~~`VITE_API_BASE` not in deploy~~     | Fixed: `scripts/build-web.mjs` per env                   | -                                                               |
+| ✅  | ~~PWA `apiOrigin` in service worker~~ | Fixed: RegExp baked at build time in `vite.config.ts`    | Redeploy web after `cf:sync`                                    |
+| 🟡  | CI workflows branch name              | Workflows must trigger on `master` (repo default branch) | Verify `.github/workflows/*.yml`                                |
+| 🟡  | `db:force-rls` not in deploy pipeline | Migrations only in CI                                    | Run `db:force-rls:staging/prod` once per env or add to workflow |
+| 🟡  | `db:seed:staging` not automatic       | Empty staging until seeded                               | Run manually or add to deploy                                   |
+| 🟢  | `deploy:all` runs prod after staging  | Dangerous if unintended                                  | Document; use with care                                         |
 
 ---
 
