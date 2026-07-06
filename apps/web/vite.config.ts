@@ -19,11 +19,19 @@ function injectPreconnect(): PluginOption {
     name: 'oche-inject-preconnect',
     transformIndexHtml(html) {
       const base = process.env.VITE_API_BASE ?? 'http://localhost:8787';
+      const appOrigin = process.env.VITE_APP_ORIGIN;
       const tags = ['<link rel="preconnect" href="https://ui-avatars.com" crossorigin />'];
       try {
         tags.unshift(`<link rel="preconnect" href="${new URL(base).origin}" crossorigin />`);
       } catch {
         /* ignore invalid VITE_API_BASE during dev */
+      }
+      if (appOrigin) {
+        try {
+          tags.unshift(`<link rel="canonical" href="${new URL('/', appOrigin).href}" />`);
+        } catch {
+          /* ignore invalid VITE_APP_ORIGIN */
+        }
       }
       return html.replace('</head>', `    ${tags.join('\n    ')}\n  </head>`);
     },

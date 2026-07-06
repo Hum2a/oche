@@ -17,13 +17,22 @@ Two long-lived environments, fully isolated.
 All hostnames are **single-level** subdomains of the apex, so the free Universal SSL `*.humza-butt.space` certificate covers them (deeper nesting like `api.oche.…` would need paid Advanced Certificate Manager).
 
 ```
-oche               CNAME  oche.pages.dev
-oche-api           CNAME  oche-api.<acct>.workers.dev
-oche-staging       CNAME  oche-staging.pages.dev
-oche-api-staging   CNAME  oche-api-staging.<acct>.workers.dev
+oche-staging       CNAME  <oche-staging>.pages.dev   (from Pages API - not always the project name)
+oche               CNAME  <oche>.pages.dev           (e.g. oche-13y.pages.dev)
+oche-api-staging   CNAME  oche-api-staging.<acct-subdomain>.workers.dev  (often Workers-managed)
+oche-api           CNAME  oche-api.<acct-subdomain>.workers.dev
 ```
 
-Add each as a **custom domain** in its Pages/Workers project so Cloudflare issues the edge cert.
+`npm run dns:setup` reads the live Pages/Workers targets from the Cloudflare API. Worker hostnames may show as **Workers-managed DNS** (no manual CNAME needed).
+
+Add each as a **custom domain** in its Pages/Workers project. One command does DNS + Pages:
+
+```bash
+npm run deploy:domains   # needs CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN in .env
+npm run verify:urls
+```
+
+In the Pages dashboard, enable **Redirect `*.pages.dev` to custom domain** so reviewers always land on the humza-butt.space hostnames.
 
 ## Rules
 

@@ -54,7 +54,7 @@ Run this checklist before sharing the repo or doing the live walkthrough. Tick w
 | [ ] | R2 bucket            | `oche-media-r2-staging` (or name in toml) | `oche-media-r2-prod`        | `npx wrangler r2 bucket list`                                |
 | [ ] | Worker custom domain | `oche-api-staging.humza-butt.space`       | `oche-api.humza-butt.space` |                                                              |
 | [ ] | Pages project        | `oche-staging`                            | `oche`                      |                                                              |
-| [ ] | Pages custom domain  | `oche-staging.humza-butt.space`           | `oche.humza-butt.space`     |                                                              |
+| [ ] | Pages custom domain  | `oche-staging.humza-butt.space`           | `oche.humza-butt.space`     | `npm run pages:domains`                                      |
 | [ ] | DNS CNAMEs           | 4 records                                 |                             | See [ENVIRONMENTS.md](../ENVIRONMENTS.md)                    |
 | [ ] | Wrangler secret      | `MEDIA_SIGNING_SECRET`                    | same                        | `npx wrangler secret put MEDIA_SIGNING_SECRET --env staging` |
 | [ ] | GitHub secrets       | `CLOUDFLARE_*`, `DATABASE_URL_*`          |                             | For CI deploy workflows                                      |
@@ -71,7 +71,8 @@ Run this checklist before sharing the repo or doing the live walkthrough. Tick w
 | [ ] | Seed staging (optional) | `npm run db:seed:staging`                                                              |
 | [ ] | Deploy                  | `npm run deploy:staging:full` **or** CI on `main` push                                 |
 | [ ] | API health              | `curl https://oche-api-staging.humza-butt.space/health`                                |
-| [ ] | SPA loads               | Open `https://oche-staging.humza-butt.space`                                           |
+| [ ] | SPA loads               | Open `https://oche-staging.humza-butt.space` (not `*.pages.dev`)                       |
+| [ ] | URL smoke               | `npm run verify:urls:staging`                                                          |
 | [ ] | SPA talks to API        | No CORS errors in DevTools; sessions load                                              |
 | [ ] | Score edit on staging   | Same as local demo                                                                     |
 

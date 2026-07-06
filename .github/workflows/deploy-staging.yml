@@ -40,6 +40,12 @@ jobs:
       - name: Build & deploy web (Pages, staging)
         run: npm run build:web:staging && npm run deploy:staging -w apps/web
 
+      - name: Attach Pages custom domain (staging)
+        run: npm run deploy:domains:staging
+
+      - name: Verify staging URLs
+        run: npm run verify:urls:staging
+
       - name: Staging URLs
         run: |
           {

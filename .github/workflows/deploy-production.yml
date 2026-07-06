@@ -36,6 +36,12 @@ jobs:
       - name: Build & deploy web (Pages, production)
         run: npm run build:web:prod && npm run deploy:prod -w apps/web
 
+      - name: Attach Pages custom domain (production)
+        run: npm run deploy:domains:prod
+
+      - name: Verify production URLs
+        run: npm run verify:urls:prod
+
       - name: Production URLs
         run: |
           {
