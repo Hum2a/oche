@@ -8,7 +8,7 @@
 
 ## For reviewers (start here)
 
-1. **Live app** → https://oche.humza-butt.space (staging: https://oche-staging.humza-butt.space)
+1. **Live app** → [https://oche.humza-butt.space](https://oche.humza-butt.space) (staging: [https://oche-staging.humza-butt.space](https://oche-staging.humza-butt.space))
 2. **2-minute demo** → follow the path in [Live demo](#live-demo) below
 3. **Brief coverage** → [Homework requirements](#homework-requirements---coverage)
 4. **Graded README topics** → [README graded answers](#readme-graded-answers-required-written-sections) (full text in [README.md](README.md))
@@ -16,6 +16,8 @@
 6. **Interview prep** → [docs/INTERVIEW.md](docs/INTERVIEW.md)
 
 ---
+
+
 
 ## What this is
 
@@ -25,24 +27,33 @@ It maps directly to the homework brief and is designed to be **walked through an
 
 ---
 
+
+
 ## Live demo
 
-| Environment        | URL                                       |
-| ------------------ | ----------------------------------------- |
-| **Production app** | https://oche.humza-butt.space             |
-| **Staging app**    | https://oche-staging.humza-butt.space     |
-| **Production API** | https://oche-api.humza-butt.space         |
-| **Staging API**    | https://oche-api-staging.humza-butt.space |
-| **OpenAPI docs**   | https://oche.humza-butt.space/docs/       |
-| **Repository**     | https://github.com/Hum2a/oche             |
+
+| Environment        | URL                                                                                    |
+| ------------------ | -------------------------------------------------------------------------------------- |
+| **Production app** | [https://oche.humza-butt.space](https://oche.humza-butt.space)                         |
+| **Staging app**    | [https://oche-staging.humza-butt.space](https://oche-staging.humza-butt.space)         |
+| **Production API** | [https://oche-api.humza-butt.space](https://oche-api.humza-butt.space)                 |
+| **Staging API**    | [https://oche-api-staging.humza-butt.space](https://oche-api-staging.humza-butt.space) |
+| **OpenAPI docs**   | [https://oche.humza-butt.space/docs/](https://oche.humza-butt.space/docs/)             |
+| **Repository**     | [https://github.com/Hum2a/oche](https://github.com/Hum2a/oche)                         |
+
 
 **Quick demo path (~2 min):** open production → edit a score → expand **Live analytics** → **Share board** (full URL for a second device) → second tab for WebSocket sync → **End session** → completion panel + final analytics → `/history` → use **filters/search** on tagged session cards → session detail → **Back**, video + timeline seek → **Export scorecard** (preview modal) → switch **Venue A/B** (full-screen transition, owner-scoped data).
 
 ---
 
+
+
 ## Homework requirements - coverage
 
+
+
 ### Session overview ✓
+
 
 | Requirement                 | Implementation                                                                                    |
 | --------------------------- | ------------------------------------------------------------------------------------------------- |
@@ -54,7 +65,11 @@ It maps directly to the homework brief and is designed to be **walked through an
 | Update player scores        | `PATCH /sessions/:id` + optimistic UI with rollback                                               |
 | Real-time updates           | WebSocket via SQLite Durable Object; 5 s polling fallback                                         |
 
+
+
+
 ### Match history ✓
+
 
 | Requirement            | Implementation                                                                                                                        |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
@@ -64,7 +79,11 @@ It maps directly to the homework brief and is designed to be **walked through an
 | Plays video of game    | `<video>` with MP4 byte-range seek; optional HLS source; timeline click seeks proportionally                                          |
 | Export scorecard       | Preview modal (`ScorecardPreviewModal`) then print/save PDF - no surprise new tab                                                     |
 
+
+
+
 ### API ✓
+
 
 | Method | Path            | Purpose                                                               |
 | ------ | --------------- | --------------------------------------------------------------------- |
@@ -72,6 +91,7 @@ It maps directly to the homework brief and is designed to be **walked through an
 | GET    | `/sessions/:id` | One session + players + score events                                  |
 | POST   | `/sessions`     | Create session with players                                           |
 | PATCH  | `/sessions/:id` | Update scores and/or status; broadcasts live                          |
+
 
 All bodies validated with Zod (strict). Every DB call runs inside `withPrincipal()` so RLS enforces per-owner isolation.
 
@@ -81,9 +101,12 @@ Neon Postgres · Drizzle ORM · versioned migrations · seed script · RLS enabl
 
 ---
 
-## README graded answers (required written sections)
+
+
+## README graded answers
 
 The brief asks for short explanations on five topics. Each is in [README.md](README.md) with deeper detail in `docs/`.
+
 
 | Topic                      | Summary                                                                                                                                      | Read more                                                         |
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -93,11 +116,15 @@ The brief asks for short explanations on five topics. Each is in [README.md](REA
 | **Security concerns**      | Input validation, RLS, XSS/CORS/CSP, signed media, PII/GDPR, secret isolation                                                                | [SECURITY.md](SECURITY.md) · [RLS.md](docs/RLS.md)                |
 | **Production mitigations** | JWT auth path, WAF, rotation, monitoring, backups, least-privilege tokens, dependency scanning                                               | [SECURITY.md](SECURITY.md) · [AUTH.md](docs/AUTH.md)              |
 
+
 ---
+
+
 
 ## Alignment with the Cloud Developer role
 
 501’s job spec emphasises web mastery, media formats, security, SQL, and cloud - not just the homework bullets.
+
 
 | Skill area                      | How Oche demonstrates it                                                                                         |
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
@@ -109,9 +136,13 @@ The brief asks for short explanations on five topics. Each is in [README.md](REA
 | **Security-minded**             | RLS on every table (proven by tests), no stack traces to clients, staging/prod secret isolation                  |
 | **Communicative / trustworthy** | ADRs, diagrams, runbooks, honest gap list - see [03-known-gaps.md](docs/checklists/03-known-gaps.md)             |
 
+
 ---
 
+
+
 ## Notable extras (beyond the brief)
+
 
 | Extra                            | Why it matters for 501                                                                               |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------- |
@@ -120,7 +151,7 @@ The brief asks for short explanations on five topics. Each is in [README.md](REA
 | **Staging + production**         | Same pipeline reviewers expect in a cloud role; no “works on my machine”                             |
 | **R2 upload from UI**            | Operator workflow: attach photos/video to a session without a separate tool                          |
 | **Create session + end session** | Full session lifecycle, not just read-only demo data                                                 |
-| **OpenAPI + `/docs`**            | API discoverability for Hub integrations                                                             |
+| **OpenAPI +** `/docs`            | API discoverability for Hub integrations                                                             |
 | **Playwright e2e + axe a11y**    | Quality signal for customer-facing UI                                                                |
 | **PWA + offline history**        | Venue Wi-Fi drops; read-only cache keeps history usable                                              |
 | **Live progress + analytics**    | Checkout bars, SVG charts, witty remarks; final report on session end                                |
@@ -129,9 +160,12 @@ The brief asks for short explanations on five topics. Each is in [README.md](REA
 | **Multi-venue demo**             | Owner switcher with full-screen transition, query cache reset, owner-scoped React Query keys         |
 | **Analytics seed + charts**      | Rich interleaved score events in seed; SVG race chart path animation fix                             |
 
+
 Full tier list: [docs/ROADMAP.md](docs/ROADMAP.md) · [docs/EXTRAS.md](docs/EXTRAS.md).
 
 ---
+
+
 
 ## Run locally (reviewer quick start)
 
@@ -152,9 +186,10 @@ Windows-friendly - no manual `cp` or `psql` required. See [README.md](README.md)
 
 ---
 
-## Honest limitations (ask me about these)
 
-I would rather explain trade-offs than oversell.
+
+## Honest limitations
+
 
 | Topic          | Take-home choice                                                                                                              | Production path                                                  |
 | -------------- | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
@@ -163,11 +198,15 @@ I would rather explain trade-offs than oversell.
 | Transcoding    | Offline FFmpeg script; seed uses MP4                                                                                          | R2 event → Queue → Container worker with retries/DLQ             |
 | Rate limiting  | In-memory per isolate                                                                                                         | Durable Object or Cloudflare rate limit rules                    |
 
+
 Details: [docs/checklists/03-known-gaps.md](docs/checklists/03-known-gaps.md) · [docs/INTERVIEW.md](docs/INTERVIEW.md).
 
 ---
 
+
+
 ## Documentation index
+
 
 | Doc                                                                            | Purpose                                         |
 | ------------------------------------------------------------------------------ | ----------------------------------------------- |
@@ -180,6 +219,6 @@ Details: [docs/checklists/03-known-gaps.md](docs/checklists/03-known-gaps.md) ·
 | [docs/checklists/01-homework-rubric.md](docs/checklists/01-homework-rubric.md) | Rubric tick-list                                |
 | [docs/checklists/02-pre-submission.md](docs/checklists/02-pre-submission.md)   | Deploy verification                             |
 
+
 ---
 
-**Prepared for:** walk-through, explanation, and extension in follow-up interview - as requested in the homework brief.
