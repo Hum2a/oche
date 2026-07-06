@@ -1,15 +1,32 @@
 import { describe, expect, it } from 'vitest';
-import { resolveGameId, startingScoreForGame } from './game-guides.js';
+import { GAME_OPTIONS, resolveGameId, startingScoreForGame, type GameId } from './game-guides.js';
+
+const SAMPLE_TITLES: Record<GameId, string> = {
+  '501': 'Friday Night 501',
+  'around-the-clock': 'Birthday Bash - Around the Clock',
+  cricket: 'League Night - Cricket',
+  killer: 'Walk-in - Bullseye Bonanza',
+  general: 'Office League - Quarterfinal',
+};
 
 describe('startingScoreForGame', () => {
-  it('starts 501 legs at 501 (or 301 when titled)', () => {
-    expect(startingScoreForGame('501', 'Friday Night 501')).toBe(501);
-    expect(startingScoreForGame('501', 'Quick 301 leg')).toBe(301);
+  it('opens every game mode with the score the guide describes', () => {
+    const expected: Record<GameId, number> = {
+      '501': 501,
+      'around-the-clock': 0,
+      cricket: 0,
+      killer: 3,
+      general: 0,
+    };
+
+    for (const { id } of GAME_OPTIONS) {
+      expect(startingScoreForGame(id, SAMPLE_TITLES[id])).toBe(expected[id]);
+    }
   });
 
-  it('starts cumulative modes at zero', () => {
-    expect(startingScoreForGame('around-the-clock', 'Birthday Bash')).toBe(0);
-    expect(startingScoreForGame('cricket', 'League Night')).toBe(0);
+  it('starts 501 legs at 301 when the title says so', () => {
+    expect(startingScoreForGame('501', 'Quick 301 leg')).toBe(301);
+    expect(startingScoreForGame('501', 'Friday Night 501')).toBe(501);
   });
 });
 

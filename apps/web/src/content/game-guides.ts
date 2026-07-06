@@ -127,8 +127,14 @@ export function getGameGuideForTitle(title: string): GameGuide {
 
 /** Opening score on the board when a session is created. */
 export function startingScoreForGame(gameId: GameId, title: string): number {
-  if (gameId === '501') {
-    return title.toLowerCase().includes('301') ? 301 : 501;
+  switch (gameId) {
+    case '501':
+      return title.toLowerCase().includes('301') ? 301 : 501;
+    case 'killer':
+      return 3;
+    case 'around-the-clock':
+    case 'cricket':
+    case 'general':
+      return 0;
   }
-  return 0;
 }

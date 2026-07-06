@@ -4,6 +4,7 @@
  *
  * Score events follow real game semantics:
  *   - 501: start at 501, negative deltas per visit, leader = lowest remaining
+ *   - Killer: start at 3 lives, negative deltas per life lost, leader = most lives left
  *   - Other modes: cumulative positive deltas, leader = highest total
  */
 import './load-env.js';
@@ -19,7 +20,7 @@ const VIDEO_URL = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sa
 const VIDEO_POSTER =
   'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg';
 
-type GameMode = '501' | 'cumulative';
+type GameMode = '501' | 'killer' | 'cumulative';
 
 type TimedVisit = {
   /** Index into the session's players array */
@@ -54,11 +55,14 @@ function playerPhotoUrl(name: string): string {
 }
 
 function startScore(mode: GameMode): number {
-  return mode === '501' ? 501 : 0;
+  if (mode === '501') return 501;
+  if (mode === 'killer') return 3;
+  return 0;
 }
 
 function deltaFor(mode: GameMode, points: number): number {
-  return mode === '501' ? -points : points;
+  if (mode === '501' || mode === 'killer') return -points;
+  return points;
 }
 
 /** Scripted legs with interleaved visits for rich analytics (race lines, pie share, momentum). */
@@ -171,18 +175,14 @@ const SESSION_SPECS: SessionSpec[] = [
     title: 'Walk-in - Bullseye Bonanza',
     status: 'active',
     playerNames: ['Leo', 'Mia'],
-    mode: 'cumulative',
+    mode: 'killer',
     startedMinutesAgo: 14,
     visits: [
-      { playerIndex: 0, points: 3, atMinute: 0 },
-      { playerIndex: 1, points: 2, atMinute: 2 },
-      { playerIndex: 0, points: 5, atMinute: 4 },
-      { playerIndex: 1, points: 3, atMinute: 6 },
-      { playerIndex: 0, points: 2, atMinute: 8 },
-      { playerIndex: 1, points: 4, atMinute: 10 },
-      { playerIndex: 0, points: 4, atMinute: 11 },
-      { playerIndex: 1, points: 2, atMinute: 12 },
-      { playerIndex: 0, points: 3, atMinute: 13 },
+      { playerIndex: 0, points: 1, atMinute: 0 },
+      { playerIndex: 1, points: 1, atMinute: 2 },
+      { playerIndex: 0, points: 1, atMinute: 4 },
+      { playerIndex: 1, points: 1, atMinute: 6 },
+      { playerIndex: 0, points: 1, atMinute: 8 },
     ],
   },
   {

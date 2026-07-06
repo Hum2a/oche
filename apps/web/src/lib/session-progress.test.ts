@@ -55,4 +55,19 @@ describe('session-progress', () => {
     expect(formatPlayingTime(30_000)).toBe('Just started');
     expect(formatPlayingTime(30 * 60_000)).toBe('30 min');
   });
+
+  it('picks killer leader by most lives left', () => {
+    const killerSession = {
+      ...baseSession,
+      title: 'Walk-in - Bullseye Bonanza',
+      players: [
+        { id: P1, name: 'Leo', score: 0, photoUrl: null, position: 0 },
+        { id: P2, name: 'Mia', score: 1, photoUrl: null, position: 1 },
+      ],
+      scoreEvents: [],
+    };
+    const progress = computeSessionProgress(killerSession, 'killer');
+    expect(progress.leaderId).toBe(P2);
+    expect(progress.checkoutZoneCount).toBe(0);
+  });
 });
