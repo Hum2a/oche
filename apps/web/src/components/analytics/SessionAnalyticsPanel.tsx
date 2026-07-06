@@ -11,6 +11,7 @@ import {
 import { formatPlayingTime } from '@/lib/session-progress';
 import { cn } from '@/lib/utils';
 import { AnalyticsCharts } from '@/components/analytics/AnalyticsCharts';
+import { ChartTooltip, useChartTooltip } from '@/components/analytics/ChartTooltip';
 
 type SessionAnalyticsPanelProps = {
   session: Session;
@@ -38,9 +39,12 @@ function Chevron() {
   );
 }
 
-function StatPill({ label, value }: { label: string; value: string }) {
+function StatPill({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="rounded-md border border-[var(--color-line)] bg-[var(--color-canvas)]/50 px-2.5 py-1.5 text-center">
+    <div
+      className="oche-chart-stat rounded-md border border-[var(--color-line)] bg-[var(--color-canvas)]/50 px-2.5 py-1.5 text-center transition-colors hover:border-[var(--color-oche)]/30 hover:bg-[var(--color-canvas)]/80"
+      title={hint}
+    >
       <p className="text-[10px] uppercase tracking-wide text-[var(--color-muted)]">{label}</p>
       <p className="score text-sm text-[var(--color-chalk)]">{value}</p>
     </div>
@@ -49,10 +53,12 @@ function StatPill({ label, value }: { label: string; value: string }) {
 
 function AnalyticsBody({ analytics, animateKey }: { analytics: SessionAnalytics; animateKey: number }) {
   const { t } = useTranslation();
+  const { tip, show, move, hide } = useChartTooltip();
   const maxVisits = Math.max(1, ...analytics.players.map((p) => p.visits));
 
   return (
-    <div key={animateKey} className="oche-analytics-stagger space-y-4 pt-4">
+    <div key={animateKey} className="oche-analytics-stagger space-y-4 pt-4" onMouseLeave={hide}>
+      <ChartTooltip tip={tip} onDismiss={hide} />
       <blockquote className="oche-analytics-remark rounded-lg border border-[var(--color-oche)]/25 bg-[var(--color-oche)]/5 px-3 py-2.5 text-sm leading-snug">
         <p className="text-[var(--color-chalk)]">&ldquo;{analytics.remark}&rdquo;</p>
         {analytics.subRemark ? (
@@ -61,13 +67,26 @@ function AnalyticsBody({ analytics, animateKey }: { analytics: SessionAnalytics;
       </blockquote>
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <StatPill label={t('analytics.statVisits')} value={String(analytics.totalVisits)} />
+        <StatPill
+          label={t('analytics.statVisits')}
+          value={String(analytics.totalVisits)}
+          hint={t('analytics.statVisitsHint')}
+        />
         <StatPill
           label={t('analytics.statAvgVisit')}
           value={analytics.avgVisitSize != null ? String(analytics.avgVisitSize) : '-'}
+          hint={t('analytics.statAvgVisitHint')}
         />
-        <StatPill label={t('analytics.statPace')} value={formatMomentum(analytics.momentum)} />
-        <StatPill label={t('analytics.statDuration')} value={formatPlayingTime(analytics.durationMs)} />
+        <StatPill
+          label={t('analytics.statPace')}
+          value={formatMomentum(analytics.momentum)}
+          hint={t('analytics.statPaceHint')}
+        />
+        <StatPill
+          label={t('analytics.statDuration')}
+          value={formatPlayingTime(analytics.durationMs)}
+          hint={t('analytics.statDurationHint')}
+        />
       </div>
 
       <AnalyticsCharts charts={analytics.charts} animateKey={animateKey} />
@@ -81,13 +100,26 @@ function AnalyticsBody({ analytics, animateKey }: { analytics: SessionAnalytics;
             {analytics.players.map((p, i) => (
               <li
                 key={p.playerId}
-                className="oche-analytics-bar-row grid grid-cols-[5rem_1fr_2rem] items-center gap-2 text-xs"
+                className="oche-analytics-bar-row oche-chart-legend-row grid cursor-default grid-cols-[5rem_1fr_2rem] items-center gap-2 rounded px-1 py-0.5 text-xs transition-colors hover:bg-[var(--color-canvas)]/50"
                 style={{ ['--i' as string]: i }}
+                onMouseEnter={(e) =>
+                  show(
+                    e,
+                    p.name,
+                    t('analytics.tooltipPlayerVisits', {
+                      visits: p.visits,
+                      pct: p.visitSharePct,
+                      avg: p.avgVisit ?? '-',
+                    }),
+                  )
+                }
+                onMouseMove={move}
+                onMouseLeave={hide}
               >
                 <span className="truncate font-medium">{p.name}</span>
                 <div className="h-2 overflow-hidden rounded-full bg-[var(--color-line)]">
                   <div
-                    className="oche-analytics-bar h-full rounded-full bg-[var(--color-oche)]"
+                    className="oche-analytics-bar oche-chart-player-bar h-full rounded-full bg-[var(--color-oche)]"
                     style={{ width: `${Math.round((p.visits / maxVisits) * 100)}%` }}
                   />
                 </div>
@@ -112,7 +144,15 @@ function AnalyticsBody({ analytics, animateKey }: { analytics: SessionAnalytics;
             </thead>
             <tbody>
               {analytics.players.map((p) => (
-                <tr key={p.playerId} className="border-b border-[var(--color-line)] last:border-0">
+                <tr
+                  key={p.playerId}
+                  className="oche-chart-table-row border-b border-[var(--color-line)] last:border-0 transition-colors hover:bg-[var(--color-canvas)]/40"
+                  title={t('analytics.tooltipPlayerRow', {
+                    visits: p.visits,
+                    best: p.bestVisit ?? '-',
+                    trend: formatTrend(p.trend),
+                  })}
+                >
                   <td className="px-3 py-2 font-medium">{p.name}</td>
                   <td className="px-3 py-2 tabular-nums">{p.visits}</td>
                   <td className="px-3 py-2 tabular-nums">{p.avgVisit ?? '-'}</td>

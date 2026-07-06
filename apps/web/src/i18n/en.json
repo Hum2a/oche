@@ -136,7 +136,8 @@
     "scorecardWinner": "{{name}} takes the leg",
     "noVideo": "No video for this one - just the scores and the memories.",
     "scoreHistory": "Score history",
-    "timelineSeekHint": "Approximate seek by visit order (demo mapping)."
+    "timelineSeekHint": "Approximate seek by visit order (demo mapping).",
+    "timelineTooltip": "{{name}} {{delta}} → {{score}}"
   },
   "apiKeys": {
     "title": "Tablet keys",
@@ -177,7 +178,16 @@
     "visitSizesCaption": "Visit # · column height = points",
     "lineEmpty": "Lines appear once players start scoring.",
     "pieEmpty": "Pie fills in as visits are logged.",
-    "barsEmpty": "Columns grow with each visit."
+    "barsEmpty": "Columns grow with each visit.",
+    "tooltipRacePoint": "Visit {{visit}} · {{value}} {{label}}",
+    "tooltipVisitShare": "{{visits}} visits · {{pct}}% of the leg",
+    "tooltipVisitBar": "Visit {{visit}} · {{points}} pts",
+    "tooltipPlayerVisits": "{{visits}} visits ({{pct}}%) · avg {{avg}}",
+    "tooltipPlayerRow": "{{visits}} visits · best {{best}} · {{trend}}",
+    "statVisitsHint": "Total score changes logged this session",
+    "statAvgVisitHint": "Mean points per visit across all players",
+    "statPaceHint": "Whether scoring is speeding up or slowing down",
+    "statDurationHint": "Time since the session started"
   },
   "progress": {
     "leader": "Leader",

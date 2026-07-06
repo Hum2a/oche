@@ -46,6 +46,11 @@ export function ScoreTimeline({ events, players, onVisitSelect }: ScoreTimelineP
           return (
             <li
               key={e.id}
+              title={t('sessionDetail.timelineTooltip', {
+                name,
+                delta: deltaLabel,
+                score: e.newScore,
+              })}
               className={cn(
                 'oche-surface relative rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-2.5 before:absolute before:-left-[calc(1rem+5px)] before:top-4 before:h-2 before:w-2 before:rounded-full before:bg-[var(--color-oche)] before:transition-transform before:duration-[var(--duration-normal)] hover:before:scale-125',
                 clickable &&
