@@ -68,7 +68,7 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
         navigateFallback: '/index.html',
-        navigateFallbackDenylist: [/^\/docs\//],
+        navigateFallbackDenylist: [/^\/docs\//, /^\/assets\//, /^\/sw\.js$/, /^\/registerSW\.js$/],
         runtimeCaching: [
           {
             urlPattern: ({ url }) => url.origin === apiOrigin() && /^\/sessions(\/|$|\?)/.test(url.pathname),
