@@ -8,7 +8,7 @@ import { GameGuideCard } from '@/components/GameGuideCard';
 import { Button } from '@/components/ui/button';
 import { FileField, SelectField, TextField } from '@/components/ui/form-fields';
 import { FIELD_TOOLTIPS } from '@/content/field-tooltips';
-import { GAME_GUIDES, GAME_OPTIONS, type GameId, resolveGameId } from '@/content/game-guides';
+import { GAME_GUIDES, GAME_OPTIONS, type GameId, resolveGameId, startingScoreForGame } from '@/content/game-guides';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { uploadMedia } from '@/lib/upload-media';
@@ -99,22 +99,25 @@ export function CreateSession() {
 
     setUploading(true);
     setUploadProgress(0);
+    const sessionTitle = titleForGuide(gameId, title.trim());
+    const openingScore = startingScoreForGame(gameId, sessionTitle);
     try {
       const withPhotos = await Promise.all(
         players.map(async (p, index) => {
           const file = photos[index];
+          const base = { name: p.name, score: openingScore, position: p.position };
           if (!file) {
             setUploadProgress(Math.round(((index + 1) / players.length) * 100));
-            return { name: p.name, score: 0, position: p.position };
+            return base;
           }
           const uploaded = await uploadMedia(file);
           setUploadProgress(Math.round(((index + 1) / players.length) * 100));
-          return { name: p.name, score: 0, position: p.position, photoUrl: uploaded.key };
+          return { ...base, photoUrl: uploaded.key };
         }),
       );
 
       create.mutate({
-        title: titleForGuide(gameId, title.trim()),
+        title: sessionTitle,
         status: 'active',
         players: withPhotos,
       });

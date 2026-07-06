@@ -1,10 +1,11 @@
 import type { GameId } from '@/content/game-guides';
+import { startingScoreForGame } from '@/content/game-guides';
 import type { Player, ScoreEvent, Session } from '@oche/shared';
 
 const CHECKOUT_ZONE = 170;
 
 export function get501StartScore(title: string): number {
-  return title.toLowerCase().includes('301') ? 301 : 501;
+  return startingScoreForGame('501', title);
 }
 
 export type PlayerProgress = {

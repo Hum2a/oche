@@ -1,5 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { resolveGameId } from './game-guides.js';
+import { resolveGameId, startingScoreForGame } from './game-guides.js';
+
+describe('startingScoreForGame', () => {
+  it('starts 501 legs at 501 (or 301 when titled)', () => {
+    expect(startingScoreForGame('501', 'Friday Night 501')).toBe(501);
+    expect(startingScoreForGame('501', 'Quick 301 leg')).toBe(301);
+  });
+
+  it('starts cumulative modes at zero', () => {
+    expect(startingScoreForGame('around-the-clock', 'Birthday Bash')).toBe(0);
+    expect(startingScoreForGame('cricket', 'League Night')).toBe(0);
+  });
+});
 
 describe('resolveGameId', () => {
   it('detects 501 from title', () => {
