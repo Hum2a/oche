@@ -56,7 +56,7 @@ Run this checklist before sharing the repo or doing the live walkthrough. Tick w
 | [ ] | Pages project        | `oche-staging`                            | `oche`                      |                                                              |
 | [ ] | Pages custom domain  | `oche-staging.humza-butt.space`           | `oche.humza-butt.space`     | `npm run pages:domains`                                      |
 | [ ] | DNS CNAMEs           | 4 records                                 |                             | See [ENVIRONMENTS.md](../ENVIRONMENTS.md)                    |
-| [ ] | Wrangler secret      | `MEDIA_SIGNING_SECRET`                    | same                        | `npx wrangler secret put MEDIA_SIGNING_SECRET --env staging` |
+| [ ] | Wrangler / Pages secrets | `MEDIA_SIGNING_SECRET`, `OCHE_JWT_SECRET` | same                        | `npm run cf:sync` (from `.env`)                              |
 | [ ] | GitHub secrets       | `CLOUDFLARE_*`, `DATABASE_URL_*`          |                             | For CI deploy workflows                                      |
 
 ---

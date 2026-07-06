@@ -11,7 +11,7 @@
    - Staging app: `oche-staging.humza-butt.space` on project `oche-staging`
    - Run locally: `npm run pages:domains` (needs `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN` in `.env`)
 6. **DNS**: add the four CNAMEs (see ENVIRONMENTS.md). With the zone on Cloudflare, attaching the custom domain in Pages usually creates the record automatically.
-7. **Secrets** (GitHub → repo settings): `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `DATABASE_URL_STAGING`, `DATABASE_URL_PROD`. Worker runtime secrets via `wrangler secret put`.
+7. **Secrets** (GitHub → repo settings): `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `DATABASE_URL_STAGING`, `DATABASE_URL_PROD`. Worker/Pages runtime secrets from local files: `npm run cf:sync` (reads `.env` + `apps/api/.dev.vars`, uploads via Wrangler + Pages API). Plain Worker vars (`APP_ORIGIN`) stay in `wrangler.toml`.
 8. **Migrations**: `npm run db:migrate:staging` and `:prod`, then apply `zzzz_force_rls.sql` to each branch.
 
 After deploy, CI runs `npm run verify:urls` to confirm the app loads at the custom domains (not only `*.pages.dev`).
