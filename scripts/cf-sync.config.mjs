@@ -1,5 +1,7 @@
 /** What to push from local files → Cloudflare (see scripts/cf-sync-env.mjs). */
 
+import { API_URLS, APP_URLS } from './domains.mjs';
+
 export const WORKER_TARGETS = {
   staging: {
     label: 'Worker staging (oche-api-staging)',
@@ -20,7 +22,10 @@ export const WORKER_TARGETS = {
   },
 };
 
-/** Pages build/runtime variables (Vite `VITE_*` + optional analytics). */
+/**
+ * Pages build-time variables (Vite `VITE_*`).
+ * `fallback` is used when no local .env value is set (canonical URLs from domains.mjs).
+ */
 export const PAGES_TARGETS = {
   staging: {
     label: 'Pages staging (oche-staging)',
@@ -28,9 +33,17 @@ export const PAGES_TARGETS = {
     /** Vars on the project's production branch config. */
     deploymentConfig: 'production',
     vars: {
-      VITE_API_BASE: ['VITE_API_BASE_STAGING', 'VITE_API_BASE'],
-      VITE_APP_ORIGIN: ['APP_ORIGIN_STAGING', 'APP_ORIGIN'],
-      VITE_PLAUSIBLE_DOMAIN: ['VITE_PLAUSIBLE_DOMAIN_STAGING', 'VITE_PLAUSIBLE_DOMAIN'],
+      VITE_API_BASE: {
+        candidates: ['VITE_API_BASE_STAGING', 'VITE_API_BASE'],
+        fallback: API_URLS.staging,
+      },
+      VITE_APP_ORIGIN: {
+        candidates: ['VITE_APP_ORIGIN_STAGING', 'APP_ORIGIN_STAGING', 'APP_ORIGIN', 'VITE_APP_ORIGIN'],
+        fallback: APP_URLS.staging,
+      },
+      VITE_PLAUSIBLE_DOMAIN: {
+        candidates: ['VITE_PLAUSIBLE_DOMAIN_STAGING', 'VITE_PLAUSIBLE_DOMAIN'],
+      },
     },
     secrets: {
       VITE_CF_WEB_ANALYTICS_TOKEN: ['VITE_CF_WEB_ANALYTICS_TOKEN_STAGING', 'VITE_CF_WEB_ANALYTICS_TOKEN'],
@@ -41,9 +54,17 @@ export const PAGES_TARGETS = {
     project: 'oche',
     deploymentConfig: 'production',
     vars: {
-      VITE_API_BASE: ['VITE_API_BASE_PROD', 'VITE_API_BASE'],
-      VITE_APP_ORIGIN: ['APP_ORIGIN_PROD', 'APP_ORIGIN'],
-      VITE_PLAUSIBLE_DOMAIN: ['VITE_PLAUSIBLE_DOMAIN_PROD', 'VITE_PLAUSIBLE_DOMAIN'],
+      VITE_API_BASE: {
+        candidates: ['VITE_API_BASE_PROD', 'VITE_API_BASE'],
+        fallback: API_URLS.production,
+      },
+      VITE_APP_ORIGIN: {
+        candidates: ['VITE_APP_ORIGIN_PROD', 'APP_ORIGIN_PROD', 'APP_ORIGIN', 'VITE_APP_ORIGIN'],
+        fallback: APP_URLS.production,
+      },
+      VITE_PLAUSIBLE_DOMAIN: {
+        candidates: ['VITE_PLAUSIBLE_DOMAIN_PROD', 'VITE_PLAUSIBLE_DOMAIN'],
+      },
     },
     secrets: {
       VITE_CF_WEB_ANALYTICS_TOKEN: ['VITE_CF_WEB_ANALYTICS_TOKEN_PROD', 'VITE_CF_WEB_ANALYTICS_TOKEN'],
