@@ -38,7 +38,7 @@ Run this checklist before sharing the repo or doing the live walkthrough. Tick w
 
 |     | Step       | Command               |
 | --- | ---------- | --------------------- |
-| [ ] | Full check | `npm run check`       |
+| [x] | Full check | `npm run check`       |
 | [ ] | RLS proof  | `npm run test:rls`    |
 | [ ] | E2E        | `npm run test:e2e`    |
 | [ ] | Rules sync | `npm run rules:check` |
