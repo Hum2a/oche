@@ -20,6 +20,7 @@ export function ScoreShortcutsHelp({ open, onClose }: ScoreShortcutsHelpProps) {
 
   return (
     <div
+      id="score-shortcuts-dialog"
       className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center"
       role="dialog"
       aria-modal="true"

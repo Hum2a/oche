@@ -39,7 +39,8 @@
     "shareBoard": "Share board",
     "linkCopied": "Link copied",
     "undoLastVisit": "Undo last visit",
-    "shortcutsHint": "Press ? for keyboard shortcuts",
+    "shortcutsHint": "Keyboard shortcuts",
+    "shortcutsHintAria": "Show keyboard shortcuts. Press question mark when not typing in a field.",
     "shortcuts": {
       "title": "Keyboard shortcuts",
       "close": "Close",

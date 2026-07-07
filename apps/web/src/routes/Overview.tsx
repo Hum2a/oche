@@ -433,7 +433,16 @@ function SessionPanel({ id }: { id: string }) {
           >
             {t('overview.undoLastVisit')}
           </Button>
-          <p className="text-[10px] text-[var(--color-muted)]">{t('overview.shortcutsHint')}</p>
+          <button
+            type="button"
+            className="rounded-sm text-[10px] text-[var(--color-muted)] underline-offset-2 hover:text-[var(--color-chalk)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-oche)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-canvas)]"
+            onClick={() => setShortcutsOpen(true)}
+            aria-expanded={shortcutsOpen}
+            aria-controls="score-shortcuts-dialog"
+            aria-label={t('overview.shortcutsHintAria')}
+          >
+            {t('overview.shortcutsHint')}
+          </button>
         </div>
       ) : null}
 
