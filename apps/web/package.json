@@ -27,7 +27,7 @@
     "react-dom": "^19.0.0",
     "react-i18next": "^17.0.8",
     "react-router-dom": "^7.18.1",
-    "tailwind-merge": "^2.6.0"
+    "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.0",
