@@ -9,7 +9,7 @@ Built for the **501 Entertainment Cloud Developer** take-home - the same domain 
 [![CI](https://github.com/Hum2a/oche/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/Hum2a/oche/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/Hum2a/oche/actions/workflows/codeql.yml/badge.svg?branch=master)](https://github.com/Hum2a/oche/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%3E%3D22-339933?logo=node.js&logoColor=white)](package.json)
+[![Node](https://img.shields.io/badge/node-22.13%2B%20%7C%2024%2B-339933?logo=node.js&logoColor=white)](package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
 [![Neon Postgres](https://img.shields.io/badge/Neon-Postgres-00E599?logo=postgresql&logoColor=white)](https://neon.tech/)

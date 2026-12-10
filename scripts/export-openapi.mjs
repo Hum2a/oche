@@ -16,9 +16,10 @@ import { openApiDocument } from './apps/api/src/openapi/spec.ts';
 process.stdout.write(JSON.stringify(openApiDocument, null, 2));
 `;
 
-// Do not set shell:true. The -e program is multiline, and /bin/sh would
-// parse `import` as a command (this is what broke Cloudflare Pages builds).
-const result = spawnSync('npx', ['tsx', '-e', inline], {
+// Run tsx via this Node binary. A shell would parse the multiline -e program
+// (`import` becomes a command; that failed Cloudflare Pages). `npx` without a
+// shell cannot launch npx.cmd on Windows.
+const result = spawnSync(process.execPath, ['--import', 'tsx', '-e', inline], {
   cwd: repoRoot,
   encoding: 'utf8',
 });
