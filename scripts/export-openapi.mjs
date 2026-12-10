@@ -16,10 +16,12 @@ import { openApiDocument } from './apps/api/src/openapi/spec.ts';
 process.stdout.write(JSON.stringify(openApiDocument, null, 2));
 `;
 
-const result = spawnSync('npx', ['tsx', '-e', inline], {
+// Run tsx via this Node binary. A shell would parse the multiline -e program
+// (`import` becomes a command; that failed Cloudflare Pages). `npx` without a
+// shell cannot launch npx.cmd on Windows.
+const result = spawnSync(process.execPath, ['--import', 'tsx', '-e', inline], {
   cwd: repoRoot,
   encoding: 'utf8',
-  shell: true,
 });
 
 if (result.status !== 0) {
@@ -29,4 +31,17 @@ if (result.status !== 0) {
 
 mkdirSync(outDir, { recursive: true });
 writeFileSync(outFile, result.stdout.trim() + '\n', 'utf8');
+
+// JSON.stringify does not match Prettier (short arrays stay expanded).
+// Format in place so `export:openapi` and `format:check` agree.
+const pretty = spawnSync(
+  process.execPath,
+  [resolve(repoRoot, 'node_modules/prettier/bin/prettier.cjs'), '--write', outFile],
+  { cwd: repoRoot, encoding: 'utf8' },
+);
+if (pretty.status !== 0) {
+  console.error(pretty.stderr || pretty.stdout);
+  process.exit(pretty.status ?? 1);
+}
+
 console.log(`→ wrote ${outFile}`);
