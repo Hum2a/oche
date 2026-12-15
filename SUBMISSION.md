@@ -17,8 +17,6 @@
 
 ---
 
-
-
 ## What this is
 
 Oche is a React dashboard for competitive-socialising game sessions (darts, golf, and similar): operators see **session ID**, **players with photos and scores**, and **active/completed status**; they can **edit scores** and watch updates arrive in **real time**; they can browse **match history**, open a session, and **play back the game video**. A Hono REST API backs the SPA; data lives in **Neon Postgres** with **row-level security** on every table. The stack runs on **Cloudflare** (Workers, Pages, R2, Durable Objects) with **isolated staging and production** environments.
@@ -27,10 +25,7 @@ It maps directly to the homework brief and is designed to be **walked through an
 
 ---
 
-
-
 ## Live demo
-
 
 | Environment        | URL                                                                                    |
 | ------------------ | -------------------------------------------------------------------------------------- |
@@ -41,19 +36,13 @@ It maps directly to the homework brief and is designed to be **walked through an
 | **OpenAPI docs**   | [https://oche.humza-butt.space/docs/](https://oche.humza-butt.space/docs/)             |
 | **Repository**     | [https://github.com/Hum2a/oche](https://github.com/Hum2a/oche)                         |
 
-
 **Quick demo path (~2 min):** open production → edit a score → expand **Live analytics** → **Share board** (full URL for a second device) → second tab for WebSocket sync → **End session** → completion panel + final analytics → `/history` → use **filters/search** on tagged session cards → session detail → **Back**, video + timeline seek → **Export scorecard** (preview modal) → switch **Venue A/B** (full-screen transition, owner-scoped data).
 
 ---
 
-
-
 ## Homework requirements - coverage
 
-
-
 ### Session overview ✓
-
 
 | Requirement                 | Implementation                                                                                    |
 | --------------------------- | ------------------------------------------------------------------------------------------------- |
@@ -65,11 +54,7 @@ It maps directly to the homework brief and is designed to be **walked through an
 | Update player scores        | `PATCH /sessions/:id` + optimistic UI with rollback                                               |
 | Real-time updates           | WebSocket via SQLite Durable Object; 5 s polling fallback                                         |
 
-
-
-
 ### Match history ✓
-
 
 | Requirement            | Implementation                                                                                                                        |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
@@ -79,11 +64,7 @@ It maps directly to the homework brief and is designed to be **walked through an
 | Plays video of game    | `<video>` with MP4 byte-range seek; optional HLS source; timeline click seeks proportionally                                          |
 | Export scorecard       | Preview modal (`ScorecardPreviewModal`) then print/save PDF - no surprise new tab                                                     |
 
-
-
-
 ### API ✓
-
 
 | Method | Path            | Purpose                                                               |
 | ------ | --------------- | --------------------------------------------------------------------- |
@@ -91,7 +72,6 @@ It maps directly to the homework brief and is designed to be **walked through an
 | GET    | `/sessions/:id` | One session + players + score events                                  |
 | POST   | `/sessions`     | Create session with players                                           |
 | PATCH  | `/sessions/:id` | Update scores and/or status; broadcasts live                          |
-
 
 All bodies validated with Zod (strict). Every DB call runs inside `withPrincipal()` so RLS enforces per-owner isolation.
 
@@ -101,12 +81,9 @@ Neon Postgres · Drizzle ORM · versioned migrations · seed script · RLS enabl
 
 ---
 
-
-
 ## README graded answers
 
 The brief asks for short explanations on five topics. Each is in [README.md](README.md) with deeper detail in `docs/`.
-
 
 | Topic                      | Summary                                                                                                                                      | Read more                                                         |
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -116,15 +93,11 @@ The brief asks for short explanations on five topics. Each is in [README.md](REA
 | **Security concerns**      | Input validation, RLS, XSS/CORS/CSP, signed media, PII/GDPR, secret isolation                                                                | [SECURITY.md](SECURITY.md) · [RLS.md](docs/RLS.md)                |
 | **Production mitigations** | JWT auth path, WAF, rotation, monitoring, backups, least-privilege tokens, dependency scanning                                               | [SECURITY.md](SECURITY.md) · [AUTH.md](docs/AUTH.md)              |
 
-
 ---
-
-
 
 ## Alignment with the Cloud Developer role
 
 501’s job spec emphasises web mastery, media formats, security, SQL, and cloud - not just the homework bullets.
-
 
 | Skill area                      | How Oche demonstrates it                                                                                         |
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
@@ -136,13 +109,9 @@ The brief asks for short explanations on five topics. Each is in [README.md](REA
 | **Security-minded**             | RLS on every table (proven by tests), no stack traces to clients, staging/prod secret isolation                  |
 | **Communicative / trustworthy** | ADRs, diagrams, runbooks, honest gap list - see [03-known-gaps.md](docs/checklists/03-known-gaps.md)             |
 
-
 ---
 
-
-
 ## Notable extras (beyond the brief)
-
 
 | Extra                            | Why it matters for 501                                                                               |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------- |
@@ -160,12 +129,9 @@ The brief asks for short explanations on five topics. Each is in [README.md](REA
 | **Multi-venue demo**             | Owner switcher with full-screen transition, query cache reset, owner-scoped React Query keys         |
 | **Analytics seed + charts**      | Rich interleaved score events in seed; SVG race chart path animation fix                             |
 
-
 Full tier list: [docs/ROADMAP.md](docs/ROADMAP.md) · [docs/EXTRAS.md](docs/EXTRAS.md).
 
 ---
-
-
 
 ## Run locally (reviewer quick start)
 
@@ -186,10 +152,7 @@ Windows-friendly - no manual `cp` or `psql` required. See [README.md](README.md)
 
 ---
 
-
-
 ## Honest limitations
-
 
 | Topic          | Take-home choice                                                                                                              | Production path                                                  |
 | -------------- | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
@@ -198,15 +161,11 @@ Windows-friendly - no manual `cp` or `psql` required. See [README.md](README.md)
 | Transcoding    | Offline FFmpeg script; seed uses MP4                                                                                          | R2 event → Queue → Container worker with retries/DLQ             |
 | Rate limiting  | In-memory per isolate                                                                                                         | Durable Object or Cloudflare rate limit rules                    |
 
-
 Details: [docs/checklists/03-known-gaps.md](docs/checklists/03-known-gaps.md) · [docs/INTERVIEW.md](docs/INTERVIEW.md).
 
 ---
 
-
-
 ## Documentation index
-
 
 | Doc                                                                            | Purpose                                         |
 | ------------------------------------------------------------------------------ | ----------------------------------------------- |
@@ -219,6 +178,4 @@ Details: [docs/checklists/03-known-gaps.md](docs/checklists/03-known-gaps.md) ·
 | [docs/checklists/01-homework-rubric.md](docs/checklists/01-homework-rubric.md) | Rubric tick-list                                |
 | [docs/checklists/02-pre-submission.md](docs/checklists/02-pre-submission.md)   | Deploy verification                             |
 
-
 ---
-

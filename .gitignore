@@ -67,10 +67,6 @@ playwright/.cache/
 # --- Generated documentation ---
 docs/api/
 
-# --- Agent rule mirrors (source of truth: .cursor/rules - sync via npm run rules:sync) ---
-.claude/rules/
-.agents/rules/
-
 # --- Logs & debug ---
 logs/
 *.log

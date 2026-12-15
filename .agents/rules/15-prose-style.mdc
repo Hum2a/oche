@@ -1,0 +1,22 @@
+---
+description: Prose and copy style - no em dashes
+alwaysApply: true
+---
+# Prose style (no em dashes)
+
+Do **not** use the em dash character (U+2014, the long dash) anywhere in this repo: UI copy, comments, docs, tests, or commit messages.
+
+It reads like generic LLM output. Use plain alternatives instead:
+
+| Instead of | Use |
+|------------|-----|
+| Clause break between words | `Word. Word` or `Word, word` |
+| Title plus subtitle | `Title: subtitle` or `Title · subtitle` |
+| Empty / missing value | `'-'` or `'N/A'` |
+| JSDoc summary | `Foo: bar` or `Foo - bar` (ASCII hyphen) |
+
+ASCII hyphen-minus (`-`) and en dash (`–`) in ranges like `0–21` are fine; em dash is not.
+
+Before finishing copy edits, search the repo for U+2014 and remove any matches.
+
+CI enforces this via `npm run prose:check` (also part of `npm run check`).

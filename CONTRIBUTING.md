@@ -64,7 +64,7 @@ chore(deps): bump wrangler
 - **Tests** - add or update unit tests for behaviour you change; see [.cursor/rules/80-testing.mdc](.cursor/rules/80-testing.mdc).
 - **Accessibility** - form fields use `TextField` / `FileField` with tooltips; see [docs/FIELD-TOOLTIPS.md](docs/FIELD-TOOLTIPS.md).
 
-Agent-facing rules live in [`.cursor/rules/`](.cursor/rules/) (synced to `.claude/rules` via `npm run rules:sync`).
+Agent-facing rules live in [`.cursor/rules/`](.cursor/rules/), the single source of truth. `npm run rules:sync` mirrors them to `.claude/rules/` and `.agents/rules/`. The mirrors are committed. After editing a rule, run `npm run rules:sync` and commit the mirrors in the same change. CI's **Agent rules in sync** step (`npm run rules:check`) fails if a mirror is missing or differs from its source.
 
 ## Reporting issues
 
