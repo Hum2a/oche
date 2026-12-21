@@ -22,7 +22,7 @@
   "dependencies": {
     "@oche/shared": "*",
     "drizzle-orm": "^0.38.0",
-    "postgres": "^3.4.5"
+    "postgres": "^4.3.0"
   },
   "devDependencies": {
     "dotenv": "^17.4.2",
